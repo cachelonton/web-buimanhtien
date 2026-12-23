@@ -459,3 +459,24 @@ footer .small { font-size: 13px; margin-top: 6px; }
     radial-gradient(ellipse 90% 70% at 50% 30%, rgba(10, 14, 23, .18), rgba(10, 14, 23, .62) 78%),
     linear-gradient(180deg, rgba(10, 14, 23, .30), rgba(10, 14, 23, .78));
 }
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Chỉ để nhạc, ẩn khung hình video */
+.music-body { position: relative; width: 244px; max-width: 78vw; }
+.music-body iframe {
+  position: absolute;
+  width: 200px; height: 113px;
+  left: 0; top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.music-player.size-small .music-body { width: 190px; }
+.music-player.size-large .music-body { width: min(360px, 86vw); }
+.music-progress { margin-top: 4px; }
