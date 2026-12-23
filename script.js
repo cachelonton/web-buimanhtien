@@ -1,64 +1,3 @@
-// Nút sao chép địa chỉ server
-document.getElementById("copy-btn").addEventListener("click", async function () {
-  const ip = document.getElementById("server-ip").textContent.trim();
-  try {
-    await navigator.clipboard.writeText(ip);
-    this.textContent = "Đã sao chép ✓";
-  } catch (e) {
-    this.textContent = ip;
-  }
-  setTimeout(() => { this.textContent = "Sao chép địa chỉ server"; }, 2000);
-});
-
-// Kiểm tra trạng thái server Minecraft qua API công khai
-async function checkStatus() {
-  const dot = document.querySelector(".dot");
-  const text = document.getElementById("status-text");
-  try {
-    const res = await fetch("https://api.mcsrvstat.us/3/sothusmp.cv");
-    const data = await res.json();
-    if (data.online) {
-      dot.className = "dot dot-online";
-      const players = data.players ? data.players.online + "/" + data.players.max : "?";
-      text.textContent = "Máy chủ đang mở — " + players + " người đang chơi";
-    } else {
-      dot.className = "dot dot-offline";
-      text.textContent = "Máy chủ đang tắt — chờ admin bật lại nhé";
-    }
-  } catch (e) {
-    dot.className = "dot dot-offline";
-    text.textContent = "Không kiểm tra được trạng thái máy chủ";
-  }
-}
-
-checkStatus();
-setInterval(checkStatus, 60000);
-
-// Hiệu ứng gõ chữ
-const phrases = [
-  "admin server Sở Thú SMP",
-  "người dựng plugin Tu Tiên",
-  "chủ cộng đồng Discord sở thú",
-  "game thủ Minecraft & PUBG Mobile"
-];
-const typingEl = document.getElementById("typing");
-let phraseIdx = 0, charIdx = 0, deleting = false;
-
-function typeLoop() {
-  const word = phrases[phraseIdx];
-  charIdx += deleting ? -1 : 1;
-  typingEl.textContent = word.slice(0, charIdx);
-  let delay = deleting ? 38 : 78;
-  if (!deleting && charIdx === word.length) { delay = 1900; deleting = true; }
-  else if (deleting && charIdx === 0) {
-    deleting = false;
-    phraseIdx = (phraseIdx + 1) % phrases.length;
-    delay = 420;
-  }
-  setTimeout(typeLoop, delay);
-}
-typeLoop();
-
 // Hiện dần khi cuộn tới
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -70,17 +9,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-// Thẻ nghiêng 3D theo chuột
-document.querySelectorAll(".card").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-5px)`;
-  });
-  card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-});
 
 // Hạt sáng bay nền
 const canvas = document.getElementById("particles");
