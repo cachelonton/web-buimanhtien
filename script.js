@@ -170,3 +170,167 @@ sizeBtn.addEventListener("click", () => {
   sizeIdx = (sizeIdx + 1) % sizeClasses.length;
   if (sizeClasses[sizeIdx]) musicPlayer.classList.add(sizeClasses[sizeIdx]);
 });
+
+// Trợ lý AI (Gemini) — khóa API do người dùng tự nhập, lưu trong trình duyệt
+(function () {
+  const KEY_STORAGE = "bmt_gemini_api_key";
+  const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const SYSTEM_PROMPT = [
+    "Bạn là trợ lý AI thân thiện trên trang cá nhân của Bùi Mạnh Tiến, trả lời bằng tiếng Việt, ngắn gọn dễ hiểu, xưng hô thân mật.",
+    "Thông tin công khai bạn được phép dùng: chủ trang là Bùi Mạnh Tiến; Discord: cachelonton; Facebook: Bùi Mạnh Tiến;",
+    "server Minecraft Sở Thú SMP địa chỉ sothusmp.cv, phong cách Tu Tiên, server chạy trên điện thoại của chủ trang nên chỉ mở khi chủ trang bật, thấy ngoại tuyến thì chờ mở lại.",
+    "Khi được hỏi về Bùi Mạnh Tiến hay server, chỉ dùng thông tin công khai ở trên, không bịa thêm thông tin cá nhân.",
+    "Câu hỏi ngoài phạm vi này cứ trả lời bình thường như một trợ lý AI."
+  ].join(" ");
+
+  const chatEl = document.getElementById("ai-chat");
+  const formEl = document.getElementById("ai-form");
+  const inputEl = document.getElementById("ai-input");
+  const sendBtn = document.getElementById("ai-send");
+  const statusEl = document.getElementById("ai-status");
+  const keyInput = document.getElementById("ai-key");
+  const keyState = document.getElementById("ai-key-state");
+  if (!chatEl || !formEl) return;
+
+  const history = [];
+  let busy = false;
+
+  function refreshKeyState() {
+    const has = !!localStorage.getItem(KEY_STORAGE);
+    keyState.textContent = has
+      ? "Đã lưu khóa trên trình duyệt này. Cứ hỏi AI thoải mái."
+      : "Chưa có khóa. Nhập khóa một lần, trang tự nhớ trên trình duyệt này.";
+    keyState.classList.toggle("ok", has);
+  }
+
+  document.getElementById("ai-key-save").addEventListener("click", () => {
+    const key = keyInput.value.trim();
+    if (!key) { keyState.textContent = "Ô khóa đang trống, dán khóa Gemini vào rồi bấm Lưu khóa."; return; }
+    localStorage.setItem(KEY_STORAGE, key);
+    keyInput.value = "";
+    refreshKeyState();
+    addMessage("Đã lưu khóa rồi, hỏi t gì cũng được!", "bot");
+  });
+
+  document.getElementById("ai-key-clear").addEventListener("click", () => {
+    localStorage.removeItem(KEY_STORAGE);
+    keyInput.value = "";
+    refreshKeyState();
+  });
+
+  document.getElementById("ai-clear").addEventListener("click", () => {
+    history.length = 0;
+    chatEl.innerHTML = "";
+    addMessage("Đã xóa hội thoại. Hỏi câu mới đi bạn!", "bot");
+    statusEl.textContent = "";
+  });
+
+  function addMessage(text, who) {
+    const div = document.createElement("div");
+    div.className = "ai-msg " + (who === "user" ? "ai-msg-user" : who === "error" ? "ai-msg-error" : "ai-msg-bot");
+    div.textContent = text;
+    chatEl.appendChild(div);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    return div;
+  }
+
+  function friendlyError(status, detail) {
+    if (status === 400 || status === 401 || status === 403) {
+      return "Khóa API có vẻ sai hoặc chưa được kích hoạt. Kiểm tra lại khóa ở aistudio.google.com/apikey rồi lưu lại nhé.";
+    }
+    if (status === 429) {
+      return "Khóa của bạn đã hết lượt miễn phí trong lúc này. Chờ một lát rồi hỏi lại, hoặc tạo khóa khác.";
+    }
+    if (status === 404) {
+      return "Model AI hiện không khả dụng với khóa này. Thử lại sau ít phút nhé.";
+    }
+    if (status >= 500) {
+      return "Máy chủ Google đang trục trặc. Chờ ít phút rồi hỏi lại nhé.";
+    }
+    return "Có lỗi khi gọi AI" + (detail ? " (" + detail + ")" : "") + ". Thử lại sau nhé.";
+  }
+
+  async function askGemini(apiKey) {
+    const body = {
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: history.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+      generationConfig: { temperature: 0.8, maxOutputTokens: 2048 }
+    };
+    let lastError = null;
+    for (const model of MODELS) {
+      const res = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify(body)
+        }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const parts = data && data.candidates && data.candidates[0] &&
+          data.candidates[0].content && data.candidates[0].content.parts;
+        const text = parts ? parts.map((p) => p.text || "").join("").trim() : "";
+        if (text) return text;
+        throw new Error("AI không trả về nội dung, thử hỏi lại câu khác nhé.");
+      }
+      let detail = "";
+      try {
+        const err = await res.json();
+        detail = err && err.error && err.error.message ? err.error.message : "";
+      } catch (e) { /* bỏ qua */ }
+      lastError = new Error(friendlyError(res.status, ""));
+      lastError.status = res.status;
+      lastError.detail = detail;
+      if (res.status !== 404) throw lastError; // chỉ thử model dự phòng khi model không tồn tại
+    }
+    throw lastError || new Error("Không gọi được AI, thử lại sau nhé.");
+  }
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const question = inputEl.value.trim();
+    if (!question) return;
+    const apiKey = localStorage.getItem(KEY_STORAGE);
+    if (!apiKey) {
+      addMessage(question, "user");
+      addMessage("Bạn chưa nhập khóa API Gemini. Dán khóa vào ô phía trên, bấm Lưu khóa rồi hỏi lại nhé. Chưa có khóa thì mở mục \"Cách lấy khóa Gemini miễn phí\" để xem hướng dẫn.", "error");
+      inputEl.value = "";
+      return;
+    }
+    busy = true;
+    sendBtn.disabled = true;
+    inputEl.value = "";
+    addMessage(question, "user");
+    history.push({ role: "user", text: question });
+    statusEl.textContent = "AI đang suy nghĩ…";
+    try {
+      const answer = await askGemini(apiKey);
+      history.push({ role: "model", text: answer });
+      if (history.length > 40) history.splice(0, history.length - 40);
+      addMessage(answer, "bot");
+      statusEl.textContent = "";
+    } catch (err) {
+      history.pop();
+      const msg = err instanceof TypeError
+        ? "Không kết nối được tới Google. Kiểm tra mạng rồi thử lại nhé."
+        : (err.message || "Có lỗi khi gọi AI, thử lại sau nhé.");
+      addMessage(msg, "error");
+      statusEl.textContent = "";
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  });
+
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      formEl.requestSubmit();
+    }
+  });
+
+  refreshKeyState();
+})();

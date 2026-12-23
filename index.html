@@ -28,13 +28,51 @@
     <ul class="rules">
       <li>Facebook: <a class="fb-link" href="https://www.facebook.com/share/1F6Cem2mEs/" target="_blank" rel="noopener"><strong>Bùi Mạnh Tiến</strong> ↗</a></li>
       <li>Discord: <code>cachelonton</code></li>
+      <li>Server Minecraft: <code>sothusmp.cv</code></li>
     </ul>
+  </section>
+
+  <section class="reveal" id="ai-section">
+    <h2>🤖 Trợ lý AI</h2>
+    <div class="ai-card">
+      <p class="ai-intro">Hỏi gì cũng được: giới thiệu về Bùi Mạnh Tiến, server Sở Thú SMP, Minecraft Tu Tiên, hoặc trò chuyện vui. AI chạy bằng Gemini, dùng khóa API của chính bạn nên không ai dùng ké được.</p>
+
+      <div class="ai-key-row">
+        <input id="ai-key" type="password" placeholder="Dán khóa API Gemini của bạn vào đây" autocomplete="off" spellcheck="false" aria-label="Khóa API Gemini">
+        <button id="ai-key-save" type="button">Lưu khóa</button>
+        <button id="ai-key-clear" type="button" class="ai-btn-ghost">Xóa khóa</button>
+      </div>
+      <p class="ai-key-state" id="ai-key-state">Chưa có khóa. Nhập khóa một lần, trang tự nhớ trên trình duyệt này.</p>
+
+      <details class="ai-help">
+        <summary>Cách lấy khóa Gemini miễn phí</summary>
+        <ol>
+          <li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> và đăng nhập tài khoản Google.</li>
+          <li>Bấm <strong>Create API key</strong> (Tạo khóa API), chọn hoặc tạo một dự án bất kỳ.</li>
+          <li>Sao chép khóa vừa tạo, dán vào ô phía trên rồi bấm <strong>Lưu khóa</strong>.</li>
+          <li>Khóa chỉ lưu trong trình duyệt của bạn, không gửi đi đâu ngoài Google khi hỏi AI. Đừng chia sẻ khóa cho người khác.</li>
+        </ol>
+      </details>
+
+      <div class="ai-chat" id="ai-chat" aria-live="polite">
+        <div class="ai-msg ai-msg-bot">Chào bạn! T là trợ lý AI trên trang của Bùi Mạnh Tiến. Hỏi t về server Sở Thú SMP <code>sothusmp.cv</code> hoặc bất cứ thứ gì bạn muốn nhé.</div>
+      </div>
+      <p class="ai-status" id="ai-status"></p>
+
+      <form class="ai-form" id="ai-form">
+        <textarea id="ai-input" rows="2" placeholder="Nhập câu hỏi rồi bấm Gửi, Enter để gửi nhanh" aria-label="Câu hỏi cho AI"></textarea>
+        <div class="ai-form-btns">
+          <button id="ai-send" type="submit">Gửi</button>
+          <button id="ai-clear" type="button" class="ai-btn-ghost">Xóa hội thoại</button>
+        </div>
+      </form>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>Bùi Mạnh Tiến</p>
-  <p class="small">Helo.</p>
+  <p>Bùi Mạnh Tiến — <code>sothusmp.cv</code></p>
+  <p class="small">Server chạy trên điện thoại của t nên chỉ mở khi t bật. Thấy ngoại tuyến thì chờ t mở lại nhé.</p>
 </footer>
 
 
