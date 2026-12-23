@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bùi Mạnh Tiến</title>
+<meta name="description" content="Trang cá nhân của Bùi Mạnh Tiến — Minecraft, Tu Tiên, server Sở Thú SMP sothusmp.cv">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>">
+</head>
+<body>
+<div class="anime-bg"></div>
+<div class="anime-overlay"></div>
+<div class="aurora"></div>
+<canvas id="particles"></canvas>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="avatar reveal" style="--i:0">BMT</div>
+    <div class="badge reveal" style="--i:1">🦁 XIN CHÀO, T LÀ</div>
+    <h1 class="reveal" style="--i:2">Bùi Mạnh Tiến</h1>
+    <p class="typing-line reveal" style="--i:3">T là <span id="typing"></span><span class="cursor"></span></p>
+    <p class="sub reveal" style="--i:4">Học sinh lớp 12, mê Minecraft và tự dựng server cho bạn bè chơi. Đang vận hành server Tu Tiên <strong>Sở Thú SMP</strong>.</p>
+
+    <div class="ip-box reveal" style="--i:5">
+      <code id="server-ip">sothusmp.cv</code>
+      <button id="copy-btn" type="button">Sao chép địa chỉ server</button>
+    </div>
+    <p class="hint reveal" style="--i:6">Vào game Minecraft bản Java, thêm máy chủ rồi dán địa chỉ trên là chơi.</p>
+
+    <div class="status reveal" style="--i:7" id="status">
+      <span class="dot dot-loading"></span>
+      <span id="status-text">Đang kiểm tra máy chủ…</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="reveal">
+    <h2>Giới thiệu</h2>
+    <p class="about">T là Tiến, đang học lớp 12. Ngoài giờ học t thích vọc công nghệ: dựng server Minecraft, làm plugin Tu Tiên, chỉnh app chạy server trên điện thoại và xây cộng đồng Discord <strong>sở thú</strong> cho bạn bè. Mục tiêu là làm một server thật vui để cả nhóm chơi lâu dài.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>T đang làm gì?</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon">🧘</div>
+        <h3>Server Tu Tiên</h3>
+        <p>Sở Thú SMP với 50 cảnh giới tu luyện, 100 pháp bảo, tông môn và thiên kiếp. Chơi được cả Java lẫn PE.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🛠️</div>
+        <h3>Plugin &amp; app</h3>
+        <p>Tự làm plugin Minecraft và chỉnh app chạy server ngay trên điện thoại, có cửa hàng plugin và mẫu server cài một chạm.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🦁</div>
+        <h3>Cộng đồng sở thú</h3>
+        <p>Server Discord sở thú cho bạn bè: chọn vai con vật, chơi game, nghe nhạc và hẹn nhau vào Minecraft.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🎮</div>
+        <h3>Game</h3>
+        <p>Ngoài Minecraft còn chơi PUBG Mobile bố cục 4 ngón. Rảnh là test game mới với bạn bè.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Liên hệ</h2>
+    <ul class="rules">
+      <li>Facebook: <a class="fb-link" href="https://www.facebook.com/share/1F6Cem2mEs/" target="_blank" rel="noopener"><strong>Bùi Mạnh Tiến</strong> ↗</a></li>
+      <li>Discord: <code>cachelonton</code></li>
+      <li>Server Minecraft: <code>sothusmp.cv</code></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Bùi Mạnh Tiến — <code>sothusmp.cv</code></p>
+  <p class="small">Server chạy trên điện thoại của t nên chỉ mở khi t bật. Thấy ngoại tuyến thì chờ t mở lại nhé.</p>
+</footer>
+
+
+<div class="music-player" id="music-player">
+  <button class="music-disc" id="music-btn" type="button" aria-label="Phát hoặc dừng nhạc">🎵</button>
+  <div class="music-body">
+    <div class="music-title">Nhạc nền</div>
+    <div class="music-state" id="music-state">Bấm đĩa nhạc để phát</div>
+    <div id="yt-player"></div>
+    <div class="music-progress" id="music-progress" title="Bấm để tua nhạc">
+      <div class="music-progress-fill" id="music-progress-fill"></div>
+      <div class="music-progress-dot" id="music-progress-dot"></div>
+    </div>
+    <div class="music-time">
+      <span id="music-current">0:00</span>
+      <span id="music-duration">0:00</span>
+    </div>
+    <div class="music-controls">
+      <button class="music-icon-btn" id="music-mute" type="button" aria-label="Tắt hoặc bật tiếng">🔊</button>
+      <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="80" aria-label="Âm lượng">
+      <button class="music-icon-btn" id="music-size" type="button" aria-label="Phóng to hoặc thu nhỏ khung nhạc">⛶</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
