@@ -99,6 +99,10 @@ h1::after{right:0;animation-delay:.9s}
 .lyric-line{font-size:15.5px;font-weight:700;line-height:1.5;color:#e9b8f5;opacity:.16;filter:blur(1.1px);transform:scale(.96);transform-origin:left center;transition:opacity .4s ease,filter .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1),font-size .4s ease,color .4s ease,text-shadow .4s ease;text-shadow:none;padding:4px 8px;border-radius:12px}
 .lyric-line.near{opacity:.42;filter:blur(.45px);transform:scale(.985);font-size:16px;color:#f0abfc;text-shadow:0 0 8px rgba(232,121,249,.45)}
 .lyric-line.active{opacity:1;filter:none;font-size:21.5px;font-weight:900;line-height:1.42;color:#fff;transform:scale(1.045) translateY(-2px);background:none;box-shadow:none;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 18px rgba(255,95,210,1),0 0 34px rgba(232,121,249,.9),0 2px 8px rgba(0,0,0,.5)}
+.volume-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 6px}
+.volume-row button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,95,210,.16);color:#f5d0fe;font-size:17px;cursor:pointer}
+.volume-row input[type=range]{flex:1;accent-color:#ff5fd2;height:28px;cursor:pointer}
+.volume-val{flex:none;min-width:42px;text-align:right;font-size:12px;font-weight:800;color:#f5d0fe}
 .playlist{margin-top:14px;text-align:left;max-height:212px;overflow-y:auto;scrollbar-width:none;border-top:1px solid rgba(216,180,254,.3);padding-top:8px}
 .playlist::-webkit-scrollbar{display:none}
 .playlist-title{font-size:13px;font-weight:800;letter-spacing:1px;color:#f5d0fe;text-transform:uppercase;margin:2px 4px 8px;text-shadow:0 0 8px rgba(232,121,249,.7)}
@@ -349,13 +353,18 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
         <button class="ctrl play" id="btn-play" type="button" aria-label="Phát hoặc dừng nhạc"><svg class="icon-play" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L9.8 4.4C9 3.9 8 4.5 8 5.4z"/></svg><svg class="icon-pause" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></svg></button>
         <button class="ctrl" id="btn-fwd" type="button" aria-label="Bài tiếp theo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.8v12.4c0 .9 1 1.5 1.8 1L15 13a1.25 1.25 0 0 0 0-2L6.3 4.8c-.8-.5-1.8.1-1.8 1z"/><rect x="16.9" y="5.5" width="2.6" height="13" rx="1.3"/></svg></button>
       </div>
+      <div class="volume-row">
+        <button type="button" id="btn-volume" aria-label="Tắt hoặc bật tiếng">🔊</button>
+        <input type="range" id="volume-slider" min="0" max="100" step="1" value="100" aria-label="Âm lượng bài hát">
+        <span class="volume-val" id="volume-val">100%</span>
+      </div>
       <div class="lyrics" id="lyrics" aria-hidden="true">
         <div class="lyric-line">-don me (ain't), -don me (yeah)</div>
         <div class="lyric-line active">Don me, called on me, called on me</div>
         <div class="lyric-line">Doing like 95 on the interstate</div>
       </div>
       <div class="lyrics-note" id="lyrics-note">Đang tải lời đầy đủ…</div>
-      <div class="playlist" id="playlist"><div class="playlist-title">Danh sách phát · 11 bài</div></div>
+      <div class="playlist" id="playlist"><div class="playlist-title">Danh sách phát · 110 bài</div></div>
       <div id="yt-player"></div>
     </div>
   </section>
@@ -493,17 +502,130 @@ var SONGS=[
  {title:'APT.',artist:'ROSÉ & Bruno Mars',track:'Apt.',videoId:'ekr2nIex040',duration:173},
  {title:'golden hour',artist:'JVKE',track:'golden hour',videoId:'8XZ7dKan--4',duration:211},
  {title:'Heather',artist:'Conan Gray',track:'Heather',videoId:'24u3NoPvgMw',duration:205},
- {title:'Someone You Loved',artist:'Lewis Capaldi',track:'Someone You Loved',videoId:'zABLecsR5UE',duration:185}
+ {title:'Someone You Loved',artist:'Lewis Capaldi',track:'Someone You Loved',videoId:'zABLecsR5UE',duration:185},
+ {title: "Seven (feat. Latto)", artist: "Jung Kook, Latto", track: "Seven (feat. Latto)", videoId: "QU9c0053UAU", duration: 204},
+ {title: "Tìm Em (feat. Bảo Anh)", artist: "Hngle, Bảo Anh", track: "Tìm Em (feat. Bảo Anh)", videoId: "gJAbDSse5WM", duration: 272},
+ {title: "để dành cho em", artist: "Dangrangto, DONAL", track: "để dành cho em", videoId: "QxXYWMIQAcQ", duration: 294, lrcArtist: "Dangrangto"},
+ {title: "xương rồng (intro)", artist: "Dangrangto, DONAL", track: "xương rồng (intro)", videoId: "4jjOH2FR6-E", duration: 245},
+ {title: "Love is Blind", artist: "CODE KUNST, Jung Kook", track: "Love is Blind", videoId: "12s3TIigzeI", duration: 198},
+ {title: "Không Buông", artist: "Hngle, Ari", track: "Không Buông", videoId: "9UcQ7ddVjoc", duration: 175},
+ {title: "dự báo thời tiết hôm nay mưa", artist: "GREY D", track: "dự báo thời tiết hôm nay mưa", videoId: "heMYSOZoT3c", duration: 282},
+ {title: "chờ chút... (feat. CONGB)", artist: "TINH HÀ \"SAY HI\", CONGB", track: "chờ chút... (feat. CONGB)", videoId: "GczyPW3vbrc", duration: 224, lrcArtist: "TINH HÀ \"SAY HI\"", lrcTrack: "chờ chút..."},
+ {title: "thế giới của anh", artist: "Dangrangto, DONAL", track: "thế giới của anh", videoId: "E27ET_lINRo", duration: 264},
+ {title: "vết thương", artist: "Fishy", track: "vết thương", videoId: "LIKOvbJ-DZg", duration: 258},
+ {title: "Như Một Người Rưng", artist: "Osad, Hà An Huy", track: "Như Một Người Rưng", videoId: "hGu7BVQy5G0", duration: 177},
+ {title: "In Love", artist: "Low G, JustaTee", track: "In Love", videoId: "T7ksmtaVeOk", duration: 201},
+ {title: "Nếu Ngày Ấy", artist: "SOOBIN", track: "Nếu Ngày Ấy", videoId: "BMtaUb-E5Uc", duration: 293},
+ {title: "Exit Sign", artist: "HIEUTHUHAI, marzuz", track: "Exit Sign", videoId: "sJt_i0hOugA", duration: 202},
+ {title: "Bông Hoa Đẹp Nhất", artist: "Quân A.P", track: "Bông Hoa Đẹp Nhất", videoId: "e2Xx7WcvEns", duration: 315},
+ {title: "Thành Đô", artist: "GUrbane", track: "Thành Đô", videoId: "GyZQVegGqD0", duration: 302},
+ {title: "chẳng phải tình đầu sao đau đến thế", artist: "MIN, Dangrangto, antransax", track: "chẳng phải tình đầu sao đau đến thế", videoId: "rLNvDu59ffI", duration: 284, lrcArtist: "MIN, Dangrangto"},
+ {title: "She Neva Knows", artist: "JustaTee", track: "She Neva Knows", videoId: "GJgyNpBkiqg", duration: 293},
+ {title: "THẾ NÀO LÀ ĐÚNG?", artist: "Bảo Anh", track: "THẾ NÀO LÀ ĐÚNG?", videoId: "jQjQ3afYm9E", duration: 234},
+ {title: "Anh Muốn Nhìn Thấy Em", artist: "The Wind, Dangrangto", track: "Anh Muốn Nhìn Thấy Em", videoId: "U5B4IKKjkJA", duration: 212},
+ {title: "Wrong Times", artist: "YoungPuppy, Dangrangto", track: "Wrong Times", videoId: "O3pj32O5WN4", duration: 213},
+ {title: "Em Đừng Khóc", artist: "Chillies", track: "Em Đừng Khóc", videoId: "zZWICdCVKXo", duration: 284},
+ {title: "Tình Mình Lạ Kì", artist: "Lil Zpoet", track: "Tình Mình Lạ Kì", videoId: "WqYjmjtXMwQ", duration: 301},
+ {title: "Bạn Đời", artist: "Karik, GDucky", track: "Bạn Đời", videoId: "h7cOOfpdEfk", duration: 301},
+ {title: "Người Im Lặng Gặp Người Hay Nói", artist: "HIEUTHUHAI", track: "Người Im Lặng Gặp Người Hay Nói", videoId: "8sVtL0o-v7U", duration: 256},
+ {title: "Anh Vẫn Ở Đây", artist: "Quang Đăng Trần, ViAM", track: "Anh Vẫn Ở Đây", videoId: "BrEjVCWVzCo", duration: 274},
+ {title: "Âm Thầm Bên Em", artist: "Sơn Tùng M-TP", track: "Âm Thầm Bên Em", videoId: "30KI5SuECuc", duration: 291},
+ {title: "Mơ", artist: "Vũ Cát Tường", track: "Mơ", videoId: "2YM4j-oP_qQ", duration: 261},
+ {title: "Hư không", artist: "Kha", track: "Hư không", videoId: "35iQw6K_ty8", duration: 355},
+ {title: "bình yên", artist: "Vũ., Binz", track: "bình yên", videoId: "f9P7_qWrf38", duration: 203},
+ {title: "Wrong Times (Remake)", artist: "YoungPuppy, Dangrangto", track: "Wrong Times (Remake)", videoId: "h4xDaP2EiuU", duration: 214},
+ {title: "Vùng An Toàn", artist: "B Ray, V#", track: "Vùng An Toàn", videoId: "_XX248bq6Pw", duration: 266, lrcArtist: "B Ray"},
+ {title: "Và Thế Giới Đã Mất Đi Một Người Cô Đơn", artist: "marzuz, Changg", track: "Và Thế Giới Đã Mất Đi Một Người Cô Đơn", videoId: "o1dVTgUa_HA", duration: 202},
+ {title: "PHẢI LỚN RỒI", artist: "Orange", track: "PHẢI LỚN RỒI", videoId: "3fK0-qnCoes", duration: 218},
+ {title: "Đã Lỡ Yêu Em Nhiều", artist: "JustaTee", track: "Đã Lỡ Yêu Em Nhiều", videoId: "KhTCatAKVpk", duration: 261},
+ {title: "Ngày Rời Chuyến Bay", artist: "Minh Huy, Pinny", track: "Ngày Rời Chuyến Bay", videoId: "sPQXOA6pzOg", duration: 229},
+ {title: "Để Dành Khi Thức Giấc", artist: "SIVAN", track: "Để Dành Khi Thức Giấc", videoId: "50f8SU5n7p8", duration: 214},
+ {title: "Thiên Mệnh", artist: "Quân A.P, Hải Đăng Doo", track: "Thiên Mệnh", videoId: "CdRyfr7WAGs", duration: 254},
+ {title: "ex's hate me, Pt.2", artist: "AMEE", track: "ex's hate me, Pt.2", videoId: "86htdJAHF-E", duration: 216},
+ {title: "24h", artist: "Lyly", track: "24h", videoId: "IpniN1Wq68Y", duration: 258},
+ {title: "HONGKONG1", artist: "Nguyễn Trọng Tài, Don Raemo, Double X", track: "HONGKONG1", videoId: "t7tZFq29lis", duration: 265, lrcArtist: "Nguyễn Trọng Tài"},
+ {title: "Vết Mưa", artist: "Vũ Cát Tường", track: "Vết Mưa", videoId: "jAKQSm9PiSQ", duration: 209},
+ {title: "Sinh Ra Đã Là Thứ Đối Lập Nhau (feat. Badbies)", artist: "Emcee L (Da LAB), Da LAB, Badbies", track: "Sinh Ra Đã Là Thứ Đối Lập Nhau (feat. Badbies)", videoId: "redFrGBZoJY", duration: 234},
+ {title: "Anh Đã Quen Với Cô Đơn", artist: "SOOBIN", track: "Anh Đã Quen Với Cô Đơn", videoId: "X7sSE3yCNLI", duration: 268},
+ {title: "một đời", artist: "14 Casper, Bon Nghiêm, buitruonglinh", track: "một đời", videoId: "JgTZvDbaTtg", duration: 328},
+ {title: "Nơi Này Có Anh", artist: "Sơn Tùng M-TP", track: "Nơi Này Có Anh", videoId: "FN7ALfpGxiI", duration: 278},
+ {title: "Chuyện Đôi Ta (feat. Muộii)", artist: "Emcee L (Da LAB), Da LAB, Muộii", track: "Chuyện Đôi Ta (feat. Muộii)", videoId: "6eONmnFB9sw", duration: 208, lrcArtist: "Emcee L (Da LAB)", lrcTrack: "Chuyện Đôi Ta"},
+ {title: "Em (feat. SOOBIN)", artist: "Binz, SOOBIN", track: "Em (feat. SOOBIN)", videoId: "6uVJqD2hSGQ", duration: 297},
+ {title: "Dạo Này", artist: "Obito", track: "Dạo Này", videoId: "Bb5Qb7ziIig", duration: 284},
+ {title: "Nước Mắt Em Lau Bằng Tình Yêu Mới", artist: "Da LAB, Tóc Tiên", track: "Nước Mắt Em Lau Bằng Tình Yêu Mới", videoId: "GQ4F9k4USfA", duration: 285},
+ {title: "Last Christmas", artist: "Wham!", track: "Last Christmas", videoId: "E8gmARGvPlI", duration: 263},
+ {title: "All I Want for Christmas Is You", artist: "Mariah Carey", track: "All I Want for Christmas Is You", videoId: "yXQViqx6GMY", duration: 242},
+ {title: "Jingle Bell Rock", artist: "Bobby Helms", track: "Jingle Bell Rock", videoId: "ZnDmmiiFSUU", duration: 131},
+ {title: "Rockin' Around The Christmas Tree", artist: "Brenda Lee", track: "Rockin' Around The Christmas Tree", videoId: "TFsZy9t-qDc", duration: 122},
+ {title: "Santa Tell Me", artist: "Ariana Grande", track: "Santa Tell Me", videoId: "nlR0MkrRklg", duration: 204},
+ {title: "Snowman", artist: "Sia", track: "Snowman", videoId: "gset79KMmt0", duration: 166},
+ {title: "Underneath the Tree", artist: "Kelly Clarkson", track: "Underneath the Tree", videoId: "EM2Fnp_qnE8", duration: 230},
+ {title: "Stop The Wedding!", artist: "Ashe", track: "Stop The Wedding!", videoId: "DLV8FpyxZPQ", duration: 199},
+ {title: "BbY WOW", artist: "KAROL G, Judeline, rusowsky", track: "BbY WOW", videoId: "fRIhCiUVaKs", duration: 226, lrcArtist: "KAROL G"},
+ {title: "Feliz Navidad", artist: "José Feliciano", track: "Feliz Navidad", videoId: "N8NcQzMQN_U", duration: 192},
+ {title: "It's the Most Wonderful Time of the Year", artist: "Andy Williams", track: "It's the Most Wonderful Time of the Year", videoId: "AN_R4pR1hck", duration: 152},
+ {title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin", track: "Let It Snow! Let It Snow! Let It Snow!", videoId: "2TA3IKH8Y5c", duration: 117},
+ {title: "Flower In A Hurricane", artist: "Justice, Tame Impala, SZA", track: "Flower In A Hurricane", videoId: "5dPwBWvmcbQ", duration: 225, lrcArtist: "Justice"},
+ {title: "Sleigh Ride", artist: "The Ronettes", track: "Sleigh Ride", videoId: "XZTzai1H9DM", duration: 181},
+ {title: "It's Beginning to Look a Lot like Christmas", artist: "Michael Bublé", track: "It's Beginning to Look a Lot like Christmas", videoId: "QJ5DOWPGxwg", duration: 207},
+ {title: "the cure", artist: "Olivia Rodrigo", track: "the cure", videoId: "B402rKl4bUg", duration: 297},
+ {title: "Babydoll", artist: "Jamie Miller", track: "Babydoll", videoId: "HQoB61gvVOw", duration: 178},
+ {title: "Housewife", artist: "Tate McRae", track: "Housewife", videoId: "DPEodkHzH-s", duration: 209},
+ {title: "Holly Jolly Christmas", artist: "Michael Bublé", track: "Holly Jolly Christmas", videoId: "Dkq3LD-4pmM", duration: 122},
+ {title: "Mistletoe", artist: "Justin Bieber", track: "Mistletoe", videoId: "LUjn3RpkcKY", duration: 183},
+ {title: "back to friends", artist: "sombr", track: "back to friends", videoId: "c8zq4kAn_O0", duration: 200},
+ {title: "Christmas (Baby Please Come Home)", artist: "Darlene Love", track: "Christmas (Baby Please Come Home)", videoId: "vf4ZXBzbAio", duration: 170},
+ {title: "The Christmas Song", artist: "Nat King Cole", track: "The Christmas Song", videoId: "wKhRnZZ0cJI", duration: 198},
+ {title: "Ain't In LA", artist: "ADÉLA", track: "Ain't In LA", videoId: "0ijm2Xui5N8", duration: 185},
+ {title: "Happy Xmas (War Is Over)", artist: "John Lennon, Yoko Ono", track: "Happy Xmas (War Is Over)", videoId: "yN4Uu0OlmTg", duration: 216, lrcArtist: "John Lennon"},
+ {title: "Nicole Kidman", artist: "ADÉLA", track: "Nicole Kidman", videoId: "3sB4Iv_tM7U", duration: 181},
+ {title: "Resenha 011", artist: "DG e Batidão Stronda", track: "Resenha 011", videoId: "im45iuYwIZg", duration: 489},
+ {title: "The One That Got Away", artist: "Katy Perry", track: "The One That Got Away", videoId: "Ahha3Cqe_fk", duration: 227},
+ {title: "Olimpo", artist: "Neton Vega, Fuerza Regida", track: "Olimpo", videoId: "37kT408ETtg", duration: 150},
+ {title: "Beauty And A Beat", artist: "Justin Bieber, Nicki Minaj", track: "Beauty And A Beat", videoId: "Ys7-6_t7OEQ", duration: 228},
+ {title: "Suzuki", artist: "Fuerza Regida", track: "Suzuki", videoId: "eHeZ354hKsE", duration: 112},
+ {title: "Man I Need", artist: "Olivia Dean", track: "Man I Need", videoId: "oIv_Y2RPQ_A", duration: 184},
+ {title: "Wonderful Christmastime", artist: "Paul McCartney", track: "Wonderful Christmastime", videoId: "94Ye-3C1FC8", duration: 226},
+ {title: "Iris", artist: "The Goo Goo Dolls", track: "Iris", videoId: "NdYWuo9OFAw", duration: 290},
+ {title: "VOGUE", artist: "Don Toliver, Tame Impala, FKA twigs", track: "VOGUE", videoId: "1QVc2oudTYU", duration: 187},
+ {title: "Earrings", artist: "Malcolm Todd", track: "Earrings", videoId: "a4tdS3IB294", duration: 152},
+ {title: "Sweater Weather", artist: "The Neighbourhood", track: "Sweater Weather", videoId: "GCdwKhTtNNw", duration: 240},
+ {title: "Merry Christmas Everyone", artist: "Shakin' Stevens", track: "Merry Christmas Everyone", videoId: "N-PyWfVkjZc", duration: 220},
+ {title: "stupid song", artist: "Olivia Rodrigo", track: "stupid song", videoId: "Rt9tW3cMLhI", duration: 208},
+ {title: "Just Give Me a Reason", artist: "P!nk, Nate Ruess", track: "Just Give Me a Reason", videoId: "OpQFFLBMEPI", duration: 243},
+ {title: "End of Beginning", artist: "Djo", track: "End of Beginning", videoId: "oXSw8DGjf5E", duration: 159},
+ {title: "Santa, Can't You Hear Me", artist: "Kelly Clarkson, Ariana Grande", track: "Santa, Can't You Hear Me", videoId: "G7461Gf60ug", duration: 243},
+ {title: "Treat You Better", artist: "Shawn Mendes", track: "Treat You Better", videoId: "lY2yjAdbvdQ", duration: 188},
+ {title: "Self Aware", artist: "Temper City", track: "Self Aware", videoId: "mh4AQkw4Jjc", duration: 181},
+ {title: "Step Into Christmas", artist: "Elton John", track: "Step Into Christmas", videoId: "IbRtGMm96F8", duration: 261},
+ {title: "Sailor Song", artist: "Gigi Perez", track: "Sailor Song", videoId: "1lrFsXkT_rM", duration: 211},
+ {title: "It's Beginning to Look a Lot Like Christmas", artist: "Perry Como", track: "It's Beginning to Look a Lot Like Christmas", videoId: "SnunPV-XTbA", duration: 162},
+ {title: "Run Rudolph Run", artist: "Chuck Berry", track: "Run Rudolph Run", videoId: "YiadNVhaGwk", duration: 166},
+ {title: "Love Me Not", artist: "Ravyn Lenae", track: "Love Me Not", videoId: "cswfR85D7jM", duration: 214}
 ];
 var currentSong=0;
 var ytPlayer=null,ytReady=false,muted=false;
+var volumeLevel=parseInt(localStorage.getItem('bmt-volume')||'100',10);
+if(isNaN(volumeLevel))volumeLevel=100;volumeLevel=Math.max(0,Math.min(100,volumeLevel));
+function applyVolume(){
+  var s=document.getElementById('volume-slider'),v=document.getElementById('volume-val'),b=document.getElementById('btn-volume');
+  if(s)s.value=volumeLevel;if(v)v.textContent=volumeLevel+'%';
+  if(b)b.textContent=(muted||volumeLevel===0)?'🔇':'🔊';
+  if(ytReady&&ytPlayer){ytPlayer.setVolume(volumeLevel);if(muted||volumeLevel===0)ytPlayer.mute();else ytPlayer.unMute()}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  applyVolume();
+  var s=document.getElementById('volume-slider'),b=document.getElementById('btn-volume');
+  if(s)s.addEventListener('input',function(){volumeLevel=parseInt(s.value,10)||0;muted=false;localStorage.setItem('bmt-volume',String(volumeLevel));applyVolume()});
+  if(b)b.addEventListener('click',function(){muted=!muted;if(!muted&&volumeLevel===0){volumeLevel=50;localStorage.setItem('bmt-volume','50')}applyVolume()});
+});
 var playerEl=document.getElementById('player'),playBtn=document.getElementById('btn-play');
 var fill=document.getElementById('progress-fill'),dot=document.getElementById('progress-dot');
 var tCur=document.getElementById('time-current'),tDur=document.getElementById('time-duration');
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 window.onYouTubeIframeAPIReady=function(){
   ytPlayer=new YT.Player('yt-player',{videoId:SONGS[0].videoId,playerVars:{playsinline:1,rel:0},events:{
-    onReady:function(){ytReady=true;if(muted)ytPlayer.mute();tDur.textContent=fmt(ytPlayer.getDuration()||SONGS[currentSong].duration)},
+    onReady:function(){ytReady=true;applyVolume();tDur.textContent=fmt(ytPlayer.getDuration()||SONGS[currentSong].duration)},
     onStateChange:function(e){
       var playing=e.data===YT.PlayerState.PLAYING;
       playerEl.classList.toggle('playing',playing);playBtn.classList.toggle('is-playing',playing);playBtn.setAttribute('aria-label',playing?'Tạm dừng nhạc':'Phát nhạc');
@@ -543,10 +665,20 @@ var lyricsCache={};
 function loadLyrics(song){
   lyricsNote.textContent='Đang tải lời bài '+song.title+'…';
   if(lyricsCache[song.videoId]){applyLyrics(song,lyricsCache[song.videoId]);return}
-  fetch('https://lrclib.net/api/get?artist_name='+encodeURIComponent(song.artist)+'&track_name='+encodeURIComponent(song.track)+'&duration='+song.duration)
+  fetch('https://lrclib.net/api/get?artist_name='+encodeURIComponent(song.lrcArtist||song.artist)+'&track_name='+encodeURIComponent(song.lrcTrack||song.track)+'&duration='+song.duration)
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(data){
-      if(!data||!data.syncedLyrics)throw new Error('no synced lyrics');
+      if(data&&data.syncedLyrics)return data;
+      return fetch('https://lrclib.net/api/search?artist_name='+encodeURIComponent(song.lrcArtist||song.artist)+'&track_name='+encodeURIComponent(song.lrcTrack||song.track))
+        .then(function(r){return r.ok?r.json():[]})
+        .then(function(list){
+          var best=null;
+          (list||[]).forEach(function(x){if(x.syncedLyrics&&(!best||Math.abs((x.duration||0)-song.duration)<Math.abs((best.duration||0)-song.duration)))best=x});
+          if(!best)throw new Error('no synced lyrics');
+          return best;
+        });
+    })
+    .then(function(data){
       var parsed=parseLrc(data.syncedLyrics);
       if(!parsed.length)throw new Error('empty lyrics');
       lyricsCache[song.videoId]=parsed;
