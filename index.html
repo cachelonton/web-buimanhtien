@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bùi Mạnh Tiến</title>
-<meta name="description" content="Trang cá nhân của Bùi Mạnh Tiến — Discord cachelonton">
+<meta name="description" content="Trang cá nhân của Bùi Mạnh Tiến">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
@@ -316,7 +316,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
       <a class="social-btn" href="https://www.facebook.com/share/1F6Cem2mEs/" target="_blank" rel="noopener" aria-label="Facebook Bùi Mạnh Tiến" title="Facebook">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
       </a>
-      <a class="social-btn" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener" aria-label="Trang Discord của Bùi Mạnh Tiến" title="Discord: cachelonton">
+      <a class="social-btn" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener" aria-label="Trang Discord của Bùi Mạnh Tiến">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
       </a>
       <a class="social-btn donate-btn" href="https://zypage.com/tienlonton" target="_blank" rel="noopener" aria-label="Donate ủng hộ Bùi Mạnh Tiến qua ZyPage" title="donate">
@@ -385,7 +385,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
-        <p class="owner-guide">File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại). Tải lên, sửa giá/mã và xóa file đều qua máy chủ Giaulink, chỉ cần đăng nhập admin, không cần khóa GitHub nữa. Admin thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
+        <p class="owner-guide">File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại). Tải lên, sửa giá/mã và xóa file đều qua máy chủ Giaulink, chỉ cần đăng nhập admin, không cần khóa riêng nữa. Admin thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
         <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 10 GB)</label>
         <input id="file-input" type="file" hidden>
         <div class="seg">
@@ -835,12 +835,9 @@ setInterval(function(){
 </script>
 <script>
 (function(){
-  var REPO='cachelonton/web-buimanhtien';
-  /* Dia chi dich vu giau link tren Railway, vd 'https://ten-gi-do.up.railway.app'.
-     De trong = tai truc tiep tu GitHub nhu cu. Dien vao la nut tai di qua Railway,
-     nguoi tai khong thay link GitHub, file tra phi duoc kiem tra ma tren may chu. */
+  /* Dia chi dich vu giau link Giaulink: danh sach, tai len, tai xuong,
+     sua gia/ma va xoa file deu di qua day, trang khong goi thang kho chua. */
   var FILE_PROXY_URL='https://giaulink.up.railway.app';
-  var API='https://api.github.com/repos/'+REPO;
   var MAX_SIZE=10*1024*1024*1024; /* 10 GB tong, tren 1 GB tu tach phan */
   var PART_SIZE=512*1024*1024; /* moi phan 512 MB khi tach file lon */
   var splitCfg={},allAssets=[];
@@ -874,96 +871,8 @@ setInterval(function(){
       return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
     });
   }
-  function normalizeCfg(data){
-    var out={};
-    if(!data)return out;
-    var src=data.files||data;
-    if(Array.isArray(src)){src.forEach(function(it){if(it&&it.name)out[it.name]={price:it.price,hash:it.hash||it.codeHash,codeEnc:it.codeEnc||null}})}
-    else if(typeof src==='object'){Object.keys(src).forEach(function(k){var v=src[k]||{};out[k]={price:v.price,hash:v.hash||v.codeHash,codeEnc:v.codeEnc||null}})}
-    return out;
-  }
-  function loadPaidCfg(){
-    return fetch('https://raw.githubusercontent.com/'+REPO+'/main/paid-files.json?t='+Date.now())
-      .then(function(r){if(!r.ok)return {};return r.json()})
-      .then(function(d){paidCfg=normalizeCfg(d)})
-      .catch(function(){paidCfg={}});
-  }
   var downloadCounts={};
-  function loadDownloadCounts(){
-    return fetch('https://raw.githubusercontent.com/'+REPO+'/main/download-counts.json?t='+Date.now())
-      .then(function(r){if(!r.ok)return {};return r.json()})
-      .then(function(d){
-        downloadCounts={};
-        var src=(d&&d.files)||{};
-        Object.keys(src).forEach(function(k){downloadCounts[k]=Number(src[k])||0});
-      })
-      .catch(function(){downloadCounts={}});
-  }
-  function loadSplitCfg(){
-    return fetch('https://raw.githubusercontent.com/'+REPO+'/main/split-files.json?t='+Date.now())
-      .then(function(r){if(!r.ok)return {};return r.json()})
-      .then(function(d){splitCfg=(d&&d.files)||{}})
-      .catch(function(){splitCfg={}});
-  }
   var listWarnings=[];
-  function loadAssets(){
-    var fromRepo=fetch(API+'/contents/files?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){
-        if(r.status===404)return [];
-        if(!r.ok){listWarnings.push('GitHub giới hạn lượt gọi danh sách file (lỗi '+r.status+')');return []}
-        return r.json();
-      })
-      .catch(function(){listWarnings.push('Không gọi được GitHub để lấy danh sách file cũ');return []})
-      .then(function(items){
-        if(!Array.isArray(items))return [];
-        return items.filter(function(it){return it.type==='file'}).map(function(it){
-          return {name:it.name,size:it.size,id:it.sha,sha:it.sha,source:'repo',created_at:0,
-            browser_download_url:it.download_url||('https://raw.githubusercontent.com/'+REPO+'/main/files/'+encodeURIComponent(it.name))};
-        });
-      });
-    var fromRelease=fetch(API+'/releases/tags/files?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){
-        if(r.status===404)return [];
-        if(!r.ok){listWarnings.push('GitHub giới hạn lượt gọi kho file lớn (lỗi '+r.status+')');return []}
-        return r.json();
-      })
-      .then(function(rel){
-        if(!rel||!rel.assets_url)return [];
-        var all=[],page=1;
-        function next(){
-          return fetch(rel.assets_url+'?per_page=100&page='+page)
-            .then(function(r){if(!r.ok)return all;return r.json()})
-            .then(function(items){
-              if(!Array.isArray(items))return all;
-              items.forEach(function(it){it.source='release'});
-              all=all.concat(items);
-              if(items.length===100){page++;return next()}
-              return all;
-            });
-        }
-        return next();
-      }).catch(function(){return []});
-    return Promise.all([fromRepo,fromRelease]).then(function(parts){
-      var seen={},merged=[];
-      parts[0].concat(parts[1]).forEach(function(a){
-        if(seen[a.name])return;seen[a.name]=1;merged.push(a);
-      });
-      allAssets=merged;
-      /* File tach phan: an tung phan, chi hien mot file goc duy nhat
-         voi dung luong goc. */
-      var partNames={},splitEntries=[];
-      Object.keys(splitCfg).forEach(function(orig){
-        var e=splitCfg[orig]||{};
-        if(!Array.isArray(e.parts)||!e.parts.length)return;
-        e.parts.forEach(function(pn){partNames[pn]=1});
-        if(!e.parts.some(function(pn){return merged.some(function(a){return a.name===pn})}))return;
-        splitEntries.push({name:orig,size:e.size||0,source:'split',parts:e.parts.slice(),created_at:0});
-      });
-      assets=merged.filter(function(a){return !partNames[a.name]&&!splitCfg[a.name]})
-        .concat(splitEntries)
-        .sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
-    });
-  }
   /* Trang thai mo khoa gan rieng tung tai khoan tren trinh duyet nay:
      tai khoan A mo khoa khong lam tai khoan B hay khach duoc mo san,
      quay lai A thi van mo nhu cu. Khoa cu dang dung chung (bmt-unlock:<ten>
@@ -1019,7 +928,7 @@ setInterval(function(){
       var btn=document.createElement('button');btn.type='button';btn.className='file-btn';btn.textContent='🔒 Mở khóa';
       btn.addEventListener('click',function(){openUnlock(asset)});
       row.appendChild(btn);
-    }else if(FILE_PROXY_URL&&paid){
+    }else if(paid){
       var pb=document.createElement('button');pb.type='button';pb.className='file-btn';pb.textContent='Tải xuống';
       pb.addEventListener('click',function(){
         var code=localStorage.getItem(codeKey(asset.name))||'';
@@ -1033,7 +942,7 @@ setInterval(function(){
       row.appendChild(pb);
     }else{
       var a=document.createElement('a');a.className='file-btn';a.textContent='Tải xuống';
-      a.href=FILE_PROXY_URL?FILE_PROXY_URL.replace(/\/+$/,'')+'/download?name='+encodeURIComponent(asset.name):asset.browser_download_url;
+      a.href=FILE_PROXY_URL.replace(/\/+$/,'')+'/download?name='+encodeURIComponent(asset.name);
       a.target='_blank';a.rel='noopener';
       row.appendChild(a);
     }
@@ -1092,22 +1001,15 @@ setInterval(function(){
     updateEditBlock();
   }
   function refresh(){
-    /* Uu tien lay danh sach qua Giaulink: may chu dung khoa GitHub phia
-       may chu nen khong bi gioi han 60 luot/gio theo IP nhu trinh duyet
-       goi GitHub khong khoa (nguyen nhan mat danh sach truoc day).
-       Giaulink loi thi moi lui ve goi GitHub truc tiep, loi tung nguon
-       chi thanh canh bao chu khong lam mat toan bo danh sach. */
+    /* Danh sach file chi lay qua Giaulink. Giaulink loi thi hien thong bao
+       tieng Viet kem nut Thu lai, khong goi thang kho chua nua. */
     listWarnings=[];
-    function direct(){
-      return Promise.all([loadPaidCfg(),loadSplitCfg(),loadDownloadCounts()]).then(loadAssets);
-    }
     function viaProxy(){
-      if(!FILE_PROXY_URL)return Promise.reject(new Error('no proxy'));
       return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/list?t='+Date.now(),{cache:'no-store'})
         .then(function(r){
           return r.json().catch(function(){return null}).then(function(d){
             if(!r.ok||!d||!Array.isArray(d.files)){
-              throw new Error((d&&d.error)||('Giaulink trả lỗi '+r.status));
+              throw new Error((d&&d.error)||('Máy chủ Giaulink trả lỗi '+r.status+', thử lại sau nha'));
             }
             return d;
           });
@@ -1124,7 +1026,7 @@ setInterval(function(){
         });
     }
     function fetchAdminCodes(){
-      if(!window.__bmtIsAdmin||!window.__bmtAccessToken||!FILE_PROXY_URL){adminCodes=null;return Promise.resolve()}
+      if(!window.__bmtIsAdmin||!window.__bmtAccessToken){adminCodes=null;return Promise.resolve()}
       return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-codes?t='+Date.now(),
         {cache:'no-store',headers:{'Authorization':'Bearer '+window.__bmtAccessToken}})
         .then(function(r){return r.json().catch(function(){return null}).then(function(d){
@@ -1132,14 +1034,13 @@ setInterval(function(){
         })})
         .catch(function(){adminCodes={}});
     }
-    return viaProxy().catch(function(proxyErr){
-      listWarnings.push('Chưa lấy được danh sách qua Giaulink ('+((proxyErr&&proxyErr.message)||'lỗi mạng')+'), đang thử đường dự phòng');
-      return direct();
-    }).then(fetchAdminCodes).then(function(){
+    return viaProxy().then(fetchAdminCodes).then(function(){
       filesLoaded=true;render();
       if(listWarnings.length&&assets.length)showToast(listWarnings[0]);
     }).catch(function(err){
-      var msg='Chưa tải được danh sách file: '+((err&&err.message)||listWarnings[0]||'kiểm tra mạng rồi tải lại trang nha');
+      var detail=(err&&err.message)||'';
+      if(/Failed to fetch|NetworkError|Load failed/i.test(detail))detail='không gọi được máy chủ Giaulink, kiểm tra mạng rồi thử lại nha';
+      var msg='Chưa tải được danh sách file: '+(detail||listWarnings[0]||'kiểm tra mạng rồi thử lại nha');
       freeList.innerHTML='';paidList.innerHTML='';
       [freeList,paidList].forEach(function(el){
         var d=document.createElement('div');d.className='files-empty';d.textContent=msg;
@@ -1206,7 +1107,7 @@ setInterval(function(){
   function uploadBlob(blob,name,price,hash,part,onProgress,code){
     /* Tai len qua proxy Giaulink: trinh duyet gui thang file (stream),
        proxy xac thuc admin bang phien dang nhap Supabase roi day len
-       GitHub Releases. File tren 1 GB duoc cat thanh phan 512 MB gui
+       kho chua. File tren 1 GB duoc cat thanh phan 512 MB gui
        lan luot kem thong tin phan may/tong may phan. Gia/hash tra phi
        gui kem de proxy luu vao paid-files.json phia may chu. */
     return new Promise(function(resolve,reject){
@@ -1292,8 +1193,8 @@ setInterval(function(){
     status('Đang xóa file '+asset.name+'…');
 
     /* Xoa qua Giaulink: may chu xac thuc admin bang phien dang nhap
-       Supabase roi tu xoa bang khoa GitHub phia may chu, trinh duyet
-       khong can khoa GitHub nua. */
+       Supabase roi tu xoa bang khoa phia may chu, trinh duyet
+       khong can khoa rieng nua. */
     fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/delete-file',{
       method:'POST',cache:'no-store',
       headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
