@@ -187,6 +187,8 @@ h1::after{right:0;animation-delay:.9s}
 .up-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff5fd2,#c084fc);transition:width .2s ease}
 .owner-status{display:none;margin-top:9px;font-size:12.5px;line-height:1.5;color:#f5d0fe;text-align:center}
 .owner-status.show{display:block}
+#edit-paid-block{display:none}
+#edit-paid-block.show{display:block}
 .owner-sub{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;color:#ffd7f2}
 select.owner-input{appearance:none}
 .owner-warn{margin-top:12px;font-size:11px;line-height:1.5;color:rgba(233,213,255,.6)}
@@ -386,7 +388,8 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
         <button class="owner-upload" id="btn-upload" type="button">Tải lên</button>
         <div class="up-progress" id="up-progress"><div class="up-bar" id="up-bar"></div></div>
         <p class="owner-status" id="owner-status"></p>
-        <p class="owner-sub">✏️ Sửa giá / mã cho file đã up</p>
+        <div id="edit-paid-block">
+        <p class="owner-sub">✏️ Sửa giá / mã cho file trả phí</p>
         <div class="owner-row">
           <select class="owner-input" id="edit-select"><option value="">— chọn file —</option></select>
         </div>
@@ -397,6 +400,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
         <div class="owner-row">
           <button class="owner-btn" id="edit-save" type="button" style="flex:1">Lưu trả phí</button>
           <button class="owner-btn ghost" id="edit-free" type="button" style="flex:1">Chuyển miễn phí</button>
+        </div>
         </div>
         <p class="owner-warn">Lưu ý: đây là khóa mềm trên web tĩnh, ai có link GitHub trực tiếp vẫn tải được. Muốn khóa cứng tuyệt đối cần máy chủ riêng/cổng thanh toán.</p>
       </div>
@@ -680,6 +684,11 @@ setInterval(function(){
   var API='https://api.github.com/repos/'+REPO;
   var MAX_SIZE=2*1024*1024*1024;
   var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
+  var currentFileTab='free',paidAssetCount=0;
+  function updateEditBlock(){
+    var block=document.getElementById('edit-paid-block');
+    if(block)block.classList.toggle('show',currentFileTab==='paid'&&paidAssetCount>0);
+  }
   var freeList=document.getElementById('free-list'),paidList=document.getElementById('paid-list');
   var freeCount=document.getElementById('free-count'),paidCount=document.getElementById('paid-count');
   var statusEl=document.getElementById('owner-status');
@@ -771,14 +780,16 @@ setInterval(function(){
     else free.forEach(function(a){freeList.appendChild(rowFor(a,false))});
     if(!paid.length)paidList.innerHTML='<div class="files-empty">Chưa có file nào</div>';
     else paid.forEach(function(a){paidList.appendChild(rowFor(a,true))});
+    paidAssetCount=paid.length;
     var sel=document.getElementById('edit-select');
-    var cur=sel.value;sel.innerHTML='<option value="">— chọn file —</option>';
-    assets.forEach(function(a){
+    var cur=sel.value;sel.innerHTML='<option value="">— chọn file trả phí —</option>';
+    paid.forEach(function(a){
       var o=document.createElement('option');o.value=a.name;
-      o.textContent=a.name+(paidCfg[a.name]?' · '+fmtPrice(paidCfg[a.name].price):' · miễn phí');
+      o.textContent=a.name+' · '+fmtPrice(paidCfg[a.name].price);
       sel.appendChild(o);
     });
-    sel.value=cur;
+    sel.value=paidCfg[cur]?cur:'';
+    updateEditBlock();
   }
   function refresh(){
     return Promise.all([loadPaidCfg(),loadAssets()])
@@ -978,9 +989,11 @@ setInterval(function(){
   var tabFree=document.getElementById('tab-free'),tabPaid=document.getElementById('tab-paid');
   function setFileTab(tab){
     var paid=tab==='paid';
+    currentFileTab=paid?'paid':'free';
     tabFree.classList.toggle('on',!paid);tabPaid.classList.toggle('on',paid);
     document.getElementById('files-free').style.display=paid?'none':'';
     document.getElementById('files-paid').style.display=paid?'':'none';
+    updateEditBlock();
   }
   function openFiles(tab){
     document.body.classList.add('files-view');setFileTab(tab);window.scrollTo({top:0,behavior:'smooth'});
