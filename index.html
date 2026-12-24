@@ -741,9 +741,15 @@ setInterval(function(){
       .then(function(d){splitCfg=(d&&d.files)||{}})
       .catch(function(){splitCfg={}});
   }
+  var listWarnings=[];
   function loadAssets(){
     var fromRepo=fetch(API+'/contents/files?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){if(r.status===404)return [];if(!r.ok)throw new Error('api');return r.json()})
+      .then(function(r){
+        if(r.status===404)return [];
+        if(!r.ok){listWarnings.push('GitHub giới hạn lượt gọi danh sách file (lỗi '+r.status+')');return []}
+        return r.json();
+      })
+      .catch(function(){listWarnings.push('Không gọi được GitHub để lấy danh sách file cũ');return []})
       .then(function(items){
         if(!Array.isArray(items))return [];
         return items.filter(function(it){return it.type==='file'}).map(function(it){
@@ -752,7 +758,11 @@ setInterval(function(){
         });
       });
     var fromRelease=fetch(API+'/releases/tags/files?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){if(r.status===404)return [];if(!r.ok)return [];return r.json()})
+      .then(function(r){
+        if(r.status===404)return [];
+        if(!r.ok){listWarnings.push('GitHub giới hạn lượt gọi kho file lớn (lỗi '+r.status+')');return []}
+        return r.json();
+      })
       .then(function(rel){
         if(!rel||!rel.assets_url)return [];
         var all=[],page=1;
@@ -782,6 +792,7 @@ setInterval(function(){
         var e=splitCfg[orig]||{};
         if(!Array.isArray(e.parts)||!e.parts.length)return;
         e.parts.forEach(function(pn){partNames[pn]=1});
+        if(!e.parts.some(function(pn){return merged.some(function(a){return a.name===pn})}))return;
         splitEntries.push({name:orig,size:e.size||0,source:'split',parts:e.parts.slice(),created_at:0});
       });
       assets=merged.filter(function(a){return !partNames[a.name]&&!splitCfg[a.name]})
@@ -859,12 +870,54 @@ setInterval(function(){
     updateEditBlock();
   }
   function refresh(){
-    return Promise.all([loadPaidCfg(),loadSplitCfg()]).then(loadAssets)
-      .then(function(){filesLoaded=true;render()})
-      .catch(function(){
-        freeList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
-        paidList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
+    /* Uu tien lay danh sach qua Giaulink: may chu dung khoa GitHub phia
+       may chu nen khong bi gioi han 60 luot/gio theo IP nhu trinh duyet
+       goi GitHub khong khoa (nguyen nhan mat danh sach truoc day).
+       Giaulink loi thi moi lui ve goi GitHub truc tiep, loi tung nguon
+       chi thanh canh bao chu khong lam mat toan bo danh sach. */
+    listWarnings=[];
+    function direct(){
+      return Promise.all([loadPaidCfg(),loadSplitCfg()]).then(loadAssets);
+    }
+    function viaProxy(){
+      if(!FILE_PROXY_URL)return Promise.reject(new Error('no proxy'));
+      return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/list?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){
+          return r.json().catch(function(){return null}).then(function(d){
+            if(!r.ok||!d||!Array.isArray(d.files)){
+              throw new Error((d&&d.error)||('Giaulink trả lỗi '+r.status));
+            }
+            return d;
+          });
+        })
+        .then(function(d){
+          assets=d.files;
+          allAssets=Array.isArray(d.allAssets)?d.allAssets:d.files;
+          paidCfg={};splitCfg={};
+          d.files.forEach(function(a){
+            if(a.paid&&a.paid.hash)paidCfg[a.name]={price:a.paid.price,hash:a.paid.hash};
+            if(a.source==='split'&&a.parts)splitCfg[a.name]={size:a.size,parts:a.parts};
+          });
+          if(Array.isArray(d.warnings))listWarnings=listWarnings.concat(d.warnings);
+        });
+    }
+    return viaProxy().catch(function(proxyErr){
+      listWarnings.push('Chưa lấy được danh sách qua Giaulink ('+((proxyErr&&proxyErr.message)||'lỗi mạng')+'), đang thử đường dự phòng');
+      return direct();
+    }).then(function(){
+      filesLoaded=true;render();
+      if(listWarnings.length&&assets.length)showToast(listWarnings[0]);
+    }).catch(function(err){
+      var msg='Chưa tải được danh sách file: '+((err&&err.message)||listWarnings[0]||'kiểm tra mạng rồi tải lại trang nha');
+      freeList.innerHTML='';paidList.innerHTML='';
+      [freeList,paidList].forEach(function(el){
+        var d=document.createElement('div');d.className='files-empty';d.textContent=msg;
+        var b=document.createElement('button');b.type='button';b.className='file-btn';
+        b.textContent='Thử lại';b.style.marginLeft='8px';
+        b.addEventListener('click',function(){refresh()});
+        d.appendChild(b);el.appendChild(d);
       });
+    });
   }
   /* Đăng nhập/đăng xuất xong thì vẽ lại danh sách để nút Xóa
      chỉ xuất hiện với admin và biến mất ngay khi không còn là admin. */
@@ -1206,6 +1259,7 @@ setInterval(function(){
   }
   function openFiles(tab){
     document.body.classList.add('files-view');setFileTab(tab);window.scrollTo({top:0,behavior:'smooth'});
+    refresh();
   }
   function closeFiles(){document.body.classList.remove('files-view')}
   tabFree.addEventListener('click',function(){setFileTab('free')});
