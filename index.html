@@ -369,13 +369,13 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
-        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>2 GB</b>.</p>
+        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>95 MB</b>.</p>
         <div class="owner-row">
           <input class="owner-input" id="gh-token" type="password" placeholder="Dán khóa GitHub" autocomplete="off">
           <button class="owner-btn" id="token-save" type="button">Lưu khóa</button>
           <button class="owner-btn ghost" id="token-del" type="button">Xóa</button>
         </div>
-        <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 2 GB)</label>
+        <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 95 MB)</label>
         <input id="file-input" type="file" hidden>
         <div class="seg">
           <button type="button" id="seg-free" class="on">🆓 Miễn phí</button>
@@ -682,7 +682,7 @@ setInterval(function(){
 (function(){
   var REPO='cachelonton/web-buimanhtien';
   var API='https://api.github.com/repos/'+REPO;
-  var MAX_SIZE=2*1024*1024*1024;
+  var MAX_SIZE=95*1024*1024; /* GitHub Contents API toi da 100MB/file */
   var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
   var currentFileTab='free',paidAssetCount=0;
   function updateEditBlock(){
@@ -727,22 +727,39 @@ setInterval(function(){
       .catch(function(){paidCfg={}});
   }
   function loadAssets(){
-    return fetch(API+'/releases/tags/files')
-      .then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('api');return r.json()})
+    var fromRepo=fetch(API+'/contents/files')
+      .then(function(r){if(r.status===404)return [];if(!r.ok)throw new Error('api');return r.json()})
+      .then(function(items){
+        if(!Array.isArray(items))return [];
+        return items.filter(function(it){return it.type==='file'}).map(function(it){
+          return {name:it.name,size:it.size,id:it.sha,created_at:0,
+            browser_download_url:it.download_url||('https://raw.githubusercontent.com/'+REPO+'/main/files/'+encodeURIComponent(it.name))};
+        });
+      });
+    var fromRelease=fetch(API+'/releases/tags/files')
+      .then(function(r){if(r.status===404)return [];if(!r.ok)return [];return r.json()})
       .then(function(rel){
-        if(!rel){assets=[];return}
+        if(!rel||!rel.assets_url)return [];
         var all=[],page=1;
         function next(){
           return fetch(rel.assets_url+'?per_page=100&page='+page)
-            .then(function(r){if(!r.ok)throw new Error('api');return r.json()})
+            .then(function(r){if(!r.ok)return all;return r.json()})
             .then(function(items){
+              if(!Array.isArray(items))return all;
               all=all.concat(items);
               if(items.length===100){page++;return next()}
-              assets=all.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+              return all;
             });
         }
         return next();
+      }).catch(function(){return []});
+    return Promise.all([fromRepo,fromRelease]).then(function(parts){
+      var seen={},merged=[];
+      parts[0].concat(parts[1]).forEach(function(a){
+        if(seen[a.name])return;seen[a.name]=1;merged.push(a);
       });
+      assets=merged.sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
+    });
   }
   function isUnlocked(asset){
     var cfg=paidCfg[asset.name];
@@ -859,21 +876,23 @@ setInterval(function(){
   var fileInput=document.getElementById('file-input');
   fileInput.addEventListener('change',function(){
     var f=fileInput.files[0];
-    document.getElementById('pick-label').textContent=f?('📄 '+f.name+' · '+fmtSize(f.size)):'📤 Bấm để chọn file tải lên (tối đa 2 GB)';
+    document.getElementById('pick-label').textContent=f?('📄 '+f.name+' · '+fmtSize(f.size)):'📤 Bấm để chọn file tải lên (tối đa 95 MB)';
   });
-  function gh(path,opts){
-    opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'},opts.headers||{});
-    return fetch(API+path,opts).then(function(r){
-      if(r.status===401||r.status===403)throw new Error('Khóa GitHub sai hoặc chưa đủ quyền Contents: Read and write');
-      return r;
+  function ghError(r,what){
+    return r.clone().json().catch(function(){return {}}).then(function(d){
+      var detail=(d&&d.message)?(' GitHub báo: '+d.message):'';
+      if(r.status===401)throw new Error(what+': khóa GitHub sai hoặc đã hết hạn (lỗi 401).'+detail);
+      if(r.status===403)throw new Error(what+': khóa chưa đủ quyền Contents: Read and write, hoặc bị giới hạn lượt gọi (lỗi 403).'+detail);
+      if(r.status===404)throw new Error(what+': không tìm thấy (lỗi 404), kiểm tra khóa có đúng kho web-buimanhtien không.'+detail);
+      if(r.status===409)throw new Error(what+': file vừa bị sửa ở nơi khác (lỗi 409), thử lại nha.'+detail);
+      if(r.status===422)throw new Error(what+': GitHub từ chối dữ liệu (lỗi 422).'+detail);
+      throw new Error(what+' chưa được (lỗi '+r.status+').'+detail);
     });
   }
-  function ensureRelease(){
-    return gh('/releases/tags/files').then(function(r){
-      if(r.ok)return r.json();
-      if(r.status!==404)throw new Error('Không kiểm tra được mục phát hành, thử lại nha');
-      return gh('/releases',{method:'POST',body:JSON.stringify({tag_name:'files',name:'File chia sẻ'})})
-        .then(function(r2){if(!r2.ok)throw new Error('Không tạo được mục phát hành, kiểm tra lại khóa nha');return r2.json()});
+  function gh(path,opts){
+    opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'},opts.headers||{});
+    return fetch(API+path,opts).catch(function(){
+      throw new Error('Không gọi được GitHub, kiểm tra mạng rồi thử lại nha');
     });
   }
   function b64encodeUtf8(s){return btoa(unescape(encodeURIComponent(s)))}
@@ -881,7 +900,7 @@ setInterval(function(){
   function updatePaidCfg(mutator){
     return gh('/contents/paid-files.json').then(function(r){
       if(r.status===404)return {cfg:{},sha:null};
-      if(!r.ok)throw new Error('Không đọc được cấu hình giá/mã');
+      if(!r.ok)return ghError(r,'Đọc cấu hình giá/mã');
       return r.json().then(function(d){return {cfg:normalizeCfg(JSON.parse(b64decodeUtf8(d.content))),sha:d.sha}});
     }).then(function(state){
       mutator(state.cfg);
@@ -889,32 +908,54 @@ setInterval(function(){
       if(state.sha)body.sha=state.sha;
       return gh('/contents/paid-files.json',{method:'PUT',body:JSON.stringify(body)});
     }).then(function(r){
-      if(!r.ok)throw new Error('Lưu giá/mã chưa được, kiểm tra lại khóa nha');
+      if(!r.ok)return ghError(r,'Lưu giá/mã');
     });
   }
-  function uploadAsset(release,file){
-    return new Promise(function(resolve,reject){
-      var xhr=new XMLHttpRequest();
-      var bar=document.getElementById('up-bar'),wrap=document.getElementById('up-progress');
-      wrap.classList.add('show');bar.style.width='0%';
-      xhr.open('POST','https://uploads.github.com/repos/'+REPO+'/releases/'+release.id+'/assets?name='+encodeURIComponent(file.name));
-      xhr.setRequestHeader('Authorization','Bearer '+token());
-      xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
-      xhr.upload.onprogress=function(e){
-        if(!e.lengthComputable)return;
-        var pct=Math.round(e.loaded/e.total*100);
-        bar.style.width=pct+'%';
-        status('Đang tải lên '+pct+'% · '+fmtSize(e.loaded)+' / '+fmtSize(e.total)+' — giữ trang mở nha');
-      };
-      xhr.onload=function(){
-        wrap.classList.remove('show');
-        if(xhr.status>=200&&xhr.status<300)resolve();
-        else if(xhr.status===401||xhr.status===403)reject(new Error('Khóa GitHub sai hoặc chưa đủ quyền'));
-        else if(xhr.status===422)reject(new Error('File trùng tên chưa xóa được, thử lại nha'));
-        else reject(new Error('Tải lên chưa được (lỗi '+xhr.status+'), thử lại nha'));
-      };
-      xhr.onerror=function(){wrap.classList.remove('show');reject(new Error('Mất mạng khi tải lên, thử lại nha'))};
-      xhr.send(file);
+  function uploadAsset(file){
+    var path='/contents/files/'+encodeURIComponent(file.name);
+    return gh(path).then(function(r){
+      if(r.status===404)return null;
+      if(!r.ok)return ghError(r,'Kiểm tra file cũ trùng tên');
+      return r.json().then(function(d){return d.sha||null});
+    }).then(function(oldSha){
+      return new Promise(function(resolve,reject){
+        var reader=new FileReader();
+        reader.onerror=function(){reject(new Error('Không đọc được file trên máy, chọn lại file nha'))};
+        reader.onload=function(){
+          var b64=String(reader.result).split(',')[1]||'';
+          var body={message:'Tải file '+file.name,content:b64};
+          if(oldSha)body.sha=oldSha;
+          var xhr=new XMLHttpRequest();
+          var bar=document.getElementById('up-bar'),wrap=document.getElementById('up-progress');
+          wrap.classList.add('show');bar.style.width='0%';
+          xhr.open('PUT',API+path);
+          xhr.setRequestHeader('Authorization','Bearer '+token());
+          xhr.setRequestHeader('Accept','application/vnd.github+json');
+          xhr.setRequestHeader('Content-Type','application/json');
+          xhr.upload.onprogress=function(e){
+            if(!e.lengthComputable)return;
+            var pct=Math.round(e.loaded/e.total*100);
+            bar.style.width=pct+'%';
+            status('Đang tải lên '+pct+'% · '+fmtSize(Math.min(e.loaded,file.size))+' / '+fmtSize(file.size)+' — giữ trang mở nha');
+          };
+          xhr.onload=function(){
+            wrap.classList.remove('show');
+            if(xhr.status>=200&&xhr.status<300){resolve();return}
+            var detail='';
+            try{var d=JSON.parse(xhr.responseText);if(d&&d.message)detail=' GitHub báo: '+d.message}catch(e){}
+            if(xhr.status===401)reject(new Error('Tải lên: khóa GitHub sai hoặc đã hết hạn (lỗi 401).'+detail));
+            else if(xhr.status===403)reject(new Error('Tải lên: khóa chưa đủ quyền Contents: Read and write (lỗi 403).'+detail));
+            else if(xhr.status===404)reject(new Error('Tải lên: không tìm thấy kho (lỗi 404), kiểm tra khóa có đúng kho web-buimanhtien không.'+detail));
+            else if(xhr.status===409)reject(new Error('Tải lên: file vừa bị sửa ở nơi khác (lỗi 409), bấm Tải lên lại nha.'+detail));
+            else if(xhr.status===413||xhr.status===422)reject(new Error('Tải lên: GitHub từ chối file (lỗi '+xhr.status+'), file có thể quá nặng, tối đa 95 MB.'+detail));
+            else reject(new Error('Tải lên chưa được (lỗi '+xhr.status+').'+detail));
+          };
+          xhr.onerror=function(){wrap.classList.remove('show');reject(new Error('Không gọi được GitHub khi tải lên, kiểm tra mạng rồi thử lại nha'))};
+          xhr.ontimeout=function(){wrap.classList.remove('show');reject(new Error('Tải lên quá lâu bị ngắt, thử lại với mạng khỏe hơn nha'))};
+          xhr.send(JSON.stringify(body));
+        };
+        reader.readAsDataURL(file);
+      });
     });
   }
   var uploadBtn=document.getElementById('btn-upload');
@@ -924,7 +965,7 @@ setInterval(function(){
     if(!token()){status('Lưu khóa GitHub trước đã nha');return}
     if(!file){status('Chọn file trước đã nha');return}
     if(file.size===0){status('File rỗng, chọn file khác nha');return}
-    if(file.size>=MAX_SIZE){status('File phải dưới 2 GB nha');return}
+    if(file.size>MAX_SIZE){status('File nặng '+fmtSize(file.size)+', tối đa 95 MB thôi nha (giới hạn của GitHub khi up qua web)');return}
     var price=0,code='';
     if(uploadPaid){
       price=parseInt(document.getElementById('up-price').value,10)||0;
@@ -933,16 +974,7 @@ setInterval(function(){
       if(!code){status('Đặt mã mở khóa đã nha');return}
     }
     uploadBtn.disabled=true;status('Đang chuẩn bị tải lên…');
-    var dup=assets.filter(function(a){return a.name===file.name})[0];
-    var chain=Promise.resolve();
-    if(dup){
-      status('File trùng tên, đang xóa bản cũ…');
-      chain=gh('/releases/assets/'+dup.id,{method:'DELETE'}).then(function(r){
-        if(!r.ok&&r.status!==404)throw new Error('Chưa xóa được file cũ trùng tên');
-      });
-    }
-    chain.then(ensureRelease)
-      .then(function(release){return uploadAsset(release,file)})
+    uploadAsset(file)
       .then(function(){
         if(uploadPaid){
           return sha256(code).then(function(hash){
@@ -953,7 +985,7 @@ setInterval(function(){
       })
       .then(function(){
         status('Tải lên xong ✓ File đã hiện trong danh sách');
-        fileInput.value='';document.getElementById('pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 2 GB)';
+        fileInput.value='';document.getElementById('pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 95 MB)';
         return refresh();
       })
       .catch(function(err){status(err.message||'Có lỗi, thử lại nha')})
