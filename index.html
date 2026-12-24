@@ -376,12 +376,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
-        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại), tải lên qua máy chủ Giaulink (chỉ cần đăng nhập admin). Khóa GitHub ở ô dưới chỉ còn cần khi sửa giá/mã hoặc xóa file. Admin cũng thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
-        <div class="owner-row">
-          <input class="owner-input" id="gh-token" type="password" placeholder="Dán khóa GitHub" autocomplete="off">
-          <button class="owner-btn" id="token-save" type="button">Lưu khóa</button>
-          <button class="owner-btn ghost" id="token-del" type="button">Xóa</button>
-        </div>
+        <p class="owner-guide">File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại). Tải lên, sửa giá/mã và xóa file đều qua máy chủ Giaulink, chỉ cần đăng nhập admin, không cần khóa GitHub nữa. Admin thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
         <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 10 GB)</label>
         <input id="file-input" type="file" hidden>
         <div class="seg">
@@ -1029,20 +1024,6 @@ setInterval(function(){
     toggle.setAttribute('aria-expanded',open?'true':'false');
     toggle.textContent=open?'🔐 Chủ web: tải file lên ▴':'🔐 Chủ web: tải file lên ▾';
   });
-  var tokenInput=document.getElementById('gh-token');
-  if(localStorage.getItem('bmt-gh-token'))tokenInput.placeholder='Đã lưu khóa, dán khóa mới nếu muốn đổi';
-  document.getElementById('token-save').addEventListener('click',function(){
-    var t=tokenInput.value.trim();
-    if(!t){status('Dán khóa GitHub vào ô đã nha');return}
-    localStorage.setItem('bmt-gh-token',t);tokenInput.value='';
-    tokenInput.placeholder='Đã lưu khóa, dán khóa mới nếu muốn đổi';
-    status('Đã lưu khóa trên trình duyệt này ✓');
-  });
-  document.getElementById('token-del').addEventListener('click',function(){
-    localStorage.removeItem('bmt-gh-token');tokenInput.value='';tokenInput.placeholder='Dán khóa GitHub';
-    status('Đã xóa khóa khỏi trình duyệt này');
-  });
-  function token(){return localStorage.getItem('bmt-gh-token')||''}
   var segFree=document.getElementById('seg-free'),segPaid=document.getElementById('seg-paid');
   function setPaid(p){
     uploadPaid=p;
@@ -1056,58 +1037,6 @@ setInterval(function(){
     var f=fileInput.files[0];
     document.getElementById('pick-label').textContent=f?('📄 '+f.name+' · '+fmtSize(f.size)):'📤 Bấm để chọn file tải lên (tối đa 10 GB)';
   });
-  function ghError(r,what){
-    return r.clone().json().catch(function(){return {}}).then(function(d){
-      var detail=(d&&d.message)?(' GitHub báo: '+d.message):'';
-      if(r.status===401)throw new Error(what+': khóa GitHub sai hoặc đã hết hạn (lỗi 401).'+detail);
-      if(r.status===403)throw new Error(what+': khóa chưa đủ quyền Contents: Read and write, hoặc bị giới hạn lượt gọi (lỗi 403).'+detail);
-      if(r.status===404)throw new Error(what+': không tìm thấy (lỗi 404), kiểm tra khóa có đúng kho web-buimanhtien không.'+detail);
-      if(r.status===409)throw new Error(what+': file vừa bị sửa ở nơi khác (lỗi 409), thử lại nha.'+detail);
-      if(r.status===405)throw new Error(what+': GitHub không cho thực hiện thao tác này (lỗi 405).'+detail);
-      if(r.status===413)throw new Error(what+': dữ liệu quá nặng (lỗi 413).'+detail);
-      if(r.status===422)throw new Error(what+': GitHub từ chối dữ liệu (lỗi 422).'+detail);
-      throw new Error(what+' chưa được (lỗi '+r.status+').'+detail);
-    });
-  }
-  function gh(path,opts){
-    opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'},opts.headers||{});
-    return fetch(API+path,opts).catch(function(){
-      throw new Error('Không gọi được GitHub, kiểm tra mạng rồi thử lại nha');
-    });
-  }
-  function b64encodeUtf8(s){return btoa(unescape(encodeURIComponent(s)))}
-  function b64decodeUtf8(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
-  function updatePaidCfg(mutator){
-    return gh('/contents/paid-files.json').then(function(r){
-      if(r.status===404)return {cfg:{},sha:null};
-      if(!r.ok)return ghError(r,'Đọc cấu hình giá/mã');
-      return r.json().then(function(d){return {cfg:normalizeCfg(JSON.parse(b64decodeUtf8(d.content))),sha:d.sha}});
-    }).then(function(state){
-      mutator(state.cfg);
-      var body={message:'Cập nhật giá/mã file trả phí',content:b64encodeUtf8(JSON.stringify({files:state.cfg},null,2))};
-      if(state.sha)body.sha=state.sha;
-      return gh('/contents/paid-files.json',{method:'PUT',body:JSON.stringify(body)});
-    }).then(function(r){
-      if(!r.ok)return ghError(r,'Lưu giá/mã');
-    });
-  }
-  function updateSplitCfg(mutator){
-    return gh('/contents/split-files.json').then(function(r){
-      if(r.status===404)return {cfg:{},sha:null};
-      if(!r.ok)return ghError(r,'Đọc danh sách file tách phần');
-      return r.json().then(function(d){
-        var parsed={};try{parsed=JSON.parse(b64decodeUtf8(d.content))}catch(e){}
-        return {cfg:(parsed&&parsed.files)||{},sha:d.sha};
-      });
-    }).then(function(state){
-      mutator(state.cfg);
-      var body={message:'Cập nhật danh sách file tách phần',content:b64encodeUtf8(JSON.stringify({files:state.cfg},null,2))};
-      if(state.sha)body.sha=state.sha;
-      return gh('/contents/split-files.json',{method:'PUT',body:JSON.stringify(body)});
-    }).then(function(r){
-      if(!r.ok)return ghError(r,'Lưu danh sách file tách phần');
-    });
-  }
   function uploadBlob(blob,name,price,hash,part,onProgress,code){
     /* Tai len qua proxy Giaulink: trinh duyet gui thang file (stream),
        proxy xac thuc admin bang phien dang nhap Supabase roi day len
@@ -1176,18 +1105,18 @@ setInterval(function(){
       return;
     }
     if(deletingFileName)return;
-    if(!token()){
-      var noTokenMsg='Lưu khóa GitHub trước đã nha, chưa có khóa thì chưa xóa file được.';
-      status(noTokenMsg);showToast(noTokenMsg);
-      panel.classList.add('open');
-      toggle.setAttribute('aria-expanded','true');
-      toggle.textContent='🔐 Chủ web: tải file lên ▴';
-      tokenInput.focus();
+    if(!window.__bmtAccessToken){
+      var noLoginMsg='Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin rồi xóa nha';
+      status(noLoginMsg);showToast(noLoginMsg);
+      return;
+    }
+    if(!FILE_PROXY_URL){
+      status('Web chưa gắn địa chỉ máy chủ Giaulink nên chưa xóa file được');
       return;
     }
     var isPaid=!!(paid||paidCfg[asset.name]);
     var question='Xóa file "'+asset.name+'" khỏi web?\n\n'
-      +'File sẽ bị xóa khỏi GitHub và người khác không tải xuống được nữa.'
+      +'File sẽ bị xóa khỏi kho chứa và người khác không tải xuống được nữa.'
       +(isPaid?'\nGiá và mã mở khóa của file trả phí này cũng sẽ bị gỡ.':'')
       +'\n\nHành động này không hoàn tác trực tiếp trên web. M chắc chắn muốn xóa không?';
     if(!window.confirm(question))return;
@@ -1196,63 +1125,18 @@ setInterval(function(){
     render();
     status('Đang xóa file '+asset.name+'…');
 
-    var deleteRequest;
-    if(asset.source==='split'&&asset.parts){
-      /* File tach phan: xoa het cac phan roi go manifest. */
-      var chain=Promise.resolve();
-      asset.parts.forEach(function(partName){
-        chain=chain.then(function(){
-          var found=null;
-          allAssets.forEach(function(a){if(a.name===partName)found=a});
-          if(found&&found.source==='release'&&found.id){
-            return gh('/releases/assets/'+encodeURIComponent(found.id),{method:'DELETE'})
-              .then(function(r){if(r.status===404)return null;if(!r.ok)return ghError(r,'Xóa phần của file')});
-          }
-          var p='/contents/files/'+encodeURIComponent(partName);
-          return gh(p).then(function(r){
-            if(r.status===404)return null;
-            if(!r.ok)return ghError(r,'Tìm phần của file để xóa');
-            return r.json();
-          }).then(function(d){
-            if(!d||!d.sha)return null;
-            return gh(p,{method:'DELETE',headers:{'Content-Type':'application/json'},
-              body:JSON.stringify({message:'Xóa phần '+partName,sha:d.sha})});
-          }).then(function(r){if(!r||r.status===404)return null;if(!r.ok)return ghError(r,'Xóa phần của file')});
-        });
+    /* Xoa qua Giaulink: may chu xac thuc admin bang phien dang nhap
+       Supabase roi tu xoa bang khoa GitHub phia may chu, trinh duyet
+       khong can khoa GitHub nua. */
+    fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/delete-file',{
+      method:'POST',cache:'no-store',
+      headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
+      body:JSON.stringify({name:asset.name})
+    }).then(function(r){
+      return r.json().catch(function(){return null}).then(function(d){
+        if(!r.ok)throw new Error((d&&d.error)||('Xóa file chưa được (lỗi '+r.status+'), thử lại nha'));
+        return d;
       });
-      deleteRequest=chain.then(function(){
-        return updateSplitCfg(function(cfg){delete cfg[asset.name]});
-      });
-    }else if(asset.source==='release'&&asset.id){
-      /* File cũ nằm ở GitHub Releases thì xóa đúng asset đó. */
-      deleteRequest=gh('/releases/assets/'+encodeURIComponent(asset.id),{method:'DELETE'})
-        .then(function(r){if(r.status===404)return null;if(!r.ok)return ghError(r,'Xóa file')});
-    }else{
-      var path='/contents/files/'+encodeURIComponent(asset.name);
-      deleteRequest=gh(path)
-        .then(function(r){
-          if(r.status===404)return null; /* File đã bị xóa trước đó, coi như xong. */
-          if(!r.ok)return ghError(r,'Tìm file để xóa');
-          return r.json();
-        })
-        .then(function(d){
-          if(d===null)return null;
-          if(!d||!d.sha)throw new Error('Xóa file: GitHub không trả mã sha của file, tải lại trang rồi thử lại nha.');
-          return gh(path,{
-            method:'DELETE',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({message:'Xóa file '+asset.name,sha:d.sha})
-          });
-        })
-        .then(function(r){if(!r||r.status===404)return null;if(!r.ok)return ghError(r,'Xóa file')});
-    }
-
-    deleteRequest.then(function(){
-      if(!isPaid)return null;
-      return updatePaidCfg(function(cfg){delete cfg[asset.name]})
-        .catch(function(err){
-          throw new Error('Đã xóa file '+asset.name+' nhưng chưa gỡ được giá/mã trong paid-files.json: '+((err&&err.message)||'thử lại sau nha'));
-        });
     }).then(function(){
       clearUnlockForFile(asset.name);
       deletingFileName='';
@@ -1262,6 +1146,7 @@ setInterval(function(){
     }).catch(function(err){
       deletingFileName='';
       var msg=(err&&err.message)||'Xóa file chưa được, thử lại nha';
+      if(/Failed to fetch|NetworkError/i.test(msg))msg='Không gọi được máy chủ Giaulink để xóa file, kiểm tra mạng rồi thử lại nha';
       status(msg);showToast(msg);
       return refresh().then(function(){status(msg)});
     });
