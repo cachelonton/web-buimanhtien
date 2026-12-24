@@ -175,6 +175,35 @@ h1::after{right:0;animation-delay:.9s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #yt-player{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 @media (max-width:380px){.cover{height:110px}.avatar-wrap{width:112px;height:112px;margin-top:-56px}.discord-card,.player,.files-card{margin-left:14px;margin-right:14px}}
+
+.menu-btn{position:fixed;top:14px;left:14px;z-index:26;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:linear-gradient(145deg,rgba(255,95,210,.28),rgba(124,58,237,.28));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 18px rgba(255,95,210,.35),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:transform .18s ease,background .18s ease}
+.menu-btn:hover{background:linear-gradient(145deg,rgba(255,95,210,.42),rgba(124,58,237,.42))}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn span{display:block;width:20px;height:2.5px;border-radius:99px;background:#ffd7f2;box-shadow:0 0 8px rgba(255,143,216,.95);transition:transform .25s ease,opacity .2s ease}
+.menu-btn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(.35)}
+.menu-btn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu-backdrop{position:fixed;inset:0;z-index:24;background:rgba(12,4,30,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.menu-backdrop.show{opacity:1;pointer-events:auto}
+.side-menu{position:fixed;top:70px;left:14px;z-index:25;width:min(302px,calc(100vw - 28px));max-height:calc(100svh - 88px);overflow-y:auto;scrollbar-width:none;padding:16px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.30),rgba(76,29,149,.58) 58%,rgba(30,10,60,.68));border:1px solid rgba(240,171,252,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 34px rgba(255,95,210,.28),inset 0 1px 0 rgba(255,255,255,.32);opacity:0;visibility:hidden;transform:translateX(-18px) scale(.97);transform-origin:top left;transition:opacity .25s ease,transform .3s cubic-bezier(.34,1.4,.64,1),visibility .25s}
+.side-menu::-webkit-scrollbar{display:none}
+.side-menu.open{opacity:1;visibility:visible;transform:none}
+.menu-head{display:flex;align-items:center;gap:11px;padding:2px 2px 14px;border-bottom:1px solid rgba(255,255,255,.18)}
+.menu-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,215,242,.9);box-shadow:0 0 16px rgba(255,95,210,.65)}
+.menu-head-text{flex:1;min-width:0;text-align:left}
+.menu-head-text strong{display:block;font-size:16px;color:#ffd7f2;text-shadow:0 0 10px rgba(255,95,210,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-head-text span{display:block;font-size:12px;color:#e9d5ff;margin-top:2px}
+.menu-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.13);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.menu-close:active{transform:scale(.93)}
+.menu-list{display:flex;flex-direction:column;gap:7px;padding-top:13px}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:left;padding:12px 13px;cursor:pointer;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+.menu-item:hover{background:linear-gradient(90deg,rgba(255,95,210,.34),rgba(168,85,247,.28));border-color:rgba(240,171,252,.55);transform:translateX(3px)}
+.menu-item:active{transform:scale(.98)}
+.menu-icon{width:34px;height:34px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,95,210,.42),rgba(124,58,237,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 13px rgba(255,95,210,.3);font-size:17px;line-height:1}
+.menu-icon svg{width:19px;height:19px;fill:#ffd7f2;filter:drop-shadow(0 0 6px rgba(255,143,216,.9))}
+.menu-arrow{margin-left:auto;color:#f0abfc;font-size:20px;line-height:1;text-shadow:0 0 8px rgba(232,121,249,.9)}
+#profile,#player,#files-card,#paid-files-card{scroll-margin-top:76px}
+@media (prefers-reduced-motion:reduce){.menu-btn,.menu-btn span,.menu-backdrop,.side-menu,.menu-item{transition:none}}
 </style>
 </head>
 <body>
@@ -185,8 +214,26 @@ h1::after{right:0;animation-delay:.9s}
   <button class="top-btn" id="heart-btn" type="button" aria-label="Thả tim"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-heart" d="M12 20.7l-1.3-1.18C5.9 15.2 3 12.4 3 9.1 3 6.4 5 4.5 7.6 4.5c1.6 0 3.2.85 4.4 2.25 1.2-1.4 2.8-2.25 4.4-2.25C19 4.5 21 6.4 21 9.1c0 3.3-2.9 6.1-7.7 10.42L12 20.7z"/></svg></button>
   <button class="top-btn" id="sound-btn" type="button" aria-label="Bật hoặc tắt tiếng nhạc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-sound" d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sound-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
 </header>
+
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+<div class="menu-backdrop" id="menu-backdrop"></div>
+<nav class="side-menu" id="side-menu" aria-label="Menu trang" aria-hidden="true">
+  <div class="menu-head">
+    <img width="46" height="46" src="avatar.jpg" alt="">
+    <div class="menu-head-text"><strong>Bùi Mạnh Tiến</strong><span>✦ menu của Tiến ✦</span></div>
+    <button class="menu-close" id="menu-close" type="button" aria-label="Đóng menu">×</button>
+  </div>
+  <div class="menu-list">
+    <button class="menu-item" type="button" data-target="profile"><span class="menu-icon">👤</span><span>Hồ sơ</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" data-target="player"><span class="menu-icon">🎵</span><span>Nhạc</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" data-target="files-card"><span class="menu-icon">📁</span><span>File miễn phí</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" data-target="paid-files-card"><span class="menu-icon">💰</span><span>File trả phí</span><span class="menu-arrow">›</span></button>
+    <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
+    <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
+  </div>
+</nav>
 <main class="stage">
-  <section class="card">
+  <section class="card" id="profile">
     <div class="cover"></div>
     <div class="avatar-wrap">
       <div class="avatar-halo"></div>
@@ -877,6 +924,41 @@ document.getElementById('file-upload').addEventListener('click',function(){
     else uploadStatus.textContent='Tải lên lỗi, kiểm tra mạng/khóa rồi thử lại nha m';
   }).finally(function(){btn.disabled=false});
 });
+</script>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById('menu-btn');
+  var sideMenu=document.getElementById('side-menu');
+  var menuBackdrop=document.getElementById('menu-backdrop');
+  var menuClose=document.getElementById('menu-close');
+  if(!menuBtn||!sideMenu||!menuBackdrop)return;
+  function setMenu(open){
+    sideMenu.classList.toggle('open',open);
+    menuBackdrop.classList.toggle('show',open);
+    menuBtn.classList.toggle('open',open);
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.setAttribute('aria-label',open?'Đóng menu':'Mở menu');
+    sideMenu.setAttribute('aria-hidden',open?'false':'true');
+  }
+  function closeMenu(){setMenu(false)}
+  menuBtn.addEventListener('click',function(){setMenu(!sideMenu.classList.contains('open'))});
+  menuBackdrop.addEventListener('click',closeMenu);
+  if(menuClose)menuClose.addEventListener('click',closeMenu);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+  sideMenu.querySelectorAll('[data-target]').forEach(function(item){
+    item.addEventListener('click',function(){
+      var target=document.getElementById(item.getAttribute('data-target'));
+      closeMenu();
+      if(!target)return;
+      setTimeout(function(){
+        if(item.getAttribute('data-target')==='profile')window.scrollTo({top:0,behavior:'smooth'});
+        else target.scrollIntoView({behavior:'smooth',block:'start'});
+      },60);
+    });
+  });
+  sideMenu.querySelectorAll('a.menu-item').forEach(function(item){item.addEventListener('click',closeMenu)});
+})();
 </script>
 </body>
 </html>
