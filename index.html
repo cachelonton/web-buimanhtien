@@ -161,7 +161,8 @@ h1::after{right:0;animation-delay:.9s}
 .file-btn{flex:none;border:none;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:99px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 14px rgba(255,95,210,.45)}
 .file-btn:active{transform:scale(.95)}
 .files-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px 8px}
-.owner-card{margin:12px 20px 0;text-align:left}
+.owner-card{display:none;margin:12px 20px 0;text-align:left}
+.owner-card.show{display:block}
 .owner-toggle{width:100%;border:1px solid rgba(240,171,252,.35);background:rgba(255,255,255,.08);color:#f5d0fe;font-family:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:99px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .owner-panel{display:none;margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(150deg,rgba(76,29,149,.42),rgba(30,10,60,.5));border:1px solid rgba(240,171,252,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .owner-panel.open{display:block}
@@ -237,12 +238,14 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
 .auth-msg.show{display:block}
 .auth-msg.ok{background:rgba(52,211,153,.15);border-color:rgba(110,231,183,.5);color:#a7f3d0}
 .auth-switch{margin-top:14px;text-align:center;font-size:13px;color:#e9d5ff}
+.auth-hint{margin-top:6px;font-size:12px;line-height:1.5;color:rgba(233,213,255,.78)}
 .auth-switch button{border:none;background:none;color:#f0abfc;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0}
 .menu-user{display:none;align-items:center;gap:10px;margin-top:13px;padding:11px 12px;border-radius:15px;background:linear-gradient(90deg,rgba(255,95,210,.3),rgba(168,85,247,.24));border:1px solid rgba(240,171,252,.5)}
 .menu-user.show{display:flex}
 .menu-user-info{flex:1;min-width:0}
 .menu-user-info strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-user-info span{display:block;font-size:11px;color:#e9d5ff;margin-top:1px}
+.menu-admin-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ff5fd2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.4px;vertical-align:1px}
 .menu-logout{flex:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;cursor:pointer}
 
 </style>
@@ -275,7 +278,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
   </div>
   <div class="menu-user" id="menu-user">
     <span class="menu-icon">👤</span>
-    <div class="menu-user-info"><strong id="menu-user-email"></strong><span>Đã đăng nhập ✓</span></div>
+    <div class="menu-user-info"><strong><span id="menu-user-email"></span><span class="menu-admin-badge" id="menu-admin-badge" hidden>👑 ADMIN</span></strong><span id="menu-user-status">Đã đăng nhập ✓</span></div>
     <button class="menu-logout" id="menu-logout" type="button">Đăng xuất</button>
   </div>
 </nav>
@@ -361,7 +364,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
       <div class="files-head"><h2>💰 File trả phí</h2><span class="files-count" id="paid-count">0 file</span></div>
       <div class="files-list" id="paid-list"><div class="files-empty">Đang tải danh sách…</div></div>
     </div>
-    <div class="owner-card">
+    <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
         <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>2 GB</b>.</p>
@@ -409,6 +412,11 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
         <button type="button" id="auth-tab-signup">Tạo tài khoản</button>
       </div>
       <form id="auth-form" novalidate>
+        <div id="auth-username-wrap" hidden>
+          <label class="auth-label" for="auth-username">Tên tài khoản</label>
+          <input class="auth-input" id="auth-username" type="text" placeholder="vd: tien_cache" autocomplete="username" maxlength="20">
+          <p class="auth-hint">3–20 ký tự, chỉ chữ, số và dấu gạch dưới (_), không dấu cách. Mỗi tên chỉ một người dùng được, không trùng nhau.</p>
+        </div>
         <label class="auth-label" for="auth-email">Email</label>
         <input class="auth-input" id="auth-email" type="email" placeholder="vd: tenban@gmail.com" autocomplete="email">
         <label class="auth-label" for="auth-pass">Mật khẩu</label>
@@ -900,6 +908,7 @@ setInterval(function(){
   }
   var uploadBtn=document.getElementById('btn-upload');
   uploadBtn.addEventListener('click',function(){
+    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới tải file lên được nha');return}
     var file=fileInput.files[0];
     if(!token()){status('Lưu khóa GitHub trước đã nha');return}
     if(!file){status('Chọn file trước đã nha');return}
@@ -940,6 +949,7 @@ setInterval(function(){
       .then(function(){uploadBtn.disabled=false});
   });
   document.getElementById('edit-save').addEventListener('click',function(){
+    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá/mã được nha');return}
     var name=document.getElementById('edit-select').value;
     var price=parseInt(document.getElementById('edit-price').value,10)||0;
     var code=document.getElementById('edit-code').value.trim();
@@ -954,6 +964,7 @@ setInterval(function(){
       .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
   });
   document.getElementById('edit-free').addEventListener('click',function(){
+    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá/mã được nha');return}
     var name=document.getElementById('edit-select').value;
     if(!token()){status('Lưu khóa GitHub trước đã nha');return}
     if(!name){status('Chọn file cần chuyển đã nha');return}
@@ -1005,15 +1016,22 @@ setInterval(function(){
      bằng RLS phía Supabase). Tuyệt đối KHÔNG dán khóa "service_role" vào đây. */
   var SUPABASE_URL='';
   var SUPABASE_ANON_KEY='';
+  /* Email tài khoản ADMIN: chỉ tài khoản đăng nhập bằng đúng email này
+     mới thấy và dùng được phần "Chủ web: tải file lên".
+     Muốn đổi admin thì sửa email ở dòng dưới. */
+  var ADMIN_EMAIL='buimanhtien201209@gmail.com';
   /* ============================================================ */
 
   var mode='login';
   var tabLogin=document.getElementById('auth-tab-login'),tabSignup=document.getElementById('auth-tab-signup');
   var title=document.getElementById('auth-title'),submit=document.getElementById('auth-submit');
   var emailEl=document.getElementById('auth-email'),passEl=document.getElementById('auth-pass');
+  var usernameEl=document.getElementById('auth-username'),usernameWrap=document.getElementById('auth-username-wrap');
   var msg=document.getElementById('auth-msg'),switchText=document.getElementById('auth-switch');
   var menuAuth=document.getElementById('menu-auth'),menuUser=document.getElementById('menu-user');
   var menuEmail=document.getElementById('menu-user-email'),menuLogout=document.getElementById('menu-logout');
+  var menuStatus=document.getElementById('menu-user-status'),adminBadge=document.getElementById('menu-admin-badge');
+  var ownerCard=document.getElementById('owner-card');
   var configured=!!(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase);
   var sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 
@@ -1024,6 +1042,7 @@ setInterval(function(){
     title.textContent=login?'🔑 Đăng nhập':'✨ Tạo tài khoản';
     submit.textContent=login?'Đăng nhập':'Tạo tài khoản';
     passEl.setAttribute('autocomplete',login?'current-password':'new-password');
+    usernameWrap.hidden=login;
     switchText.innerHTML=login?'Chưa có tài khoản? <button type="button" id="auth-switch-btn">Tạo tài khoản</button>'
                               :'Đã có tài khoản? <button type="button" id="auth-switch-btn">Đăng nhập</button>';
     document.getElementById('auth-switch-btn').addEventListener('click',function(){setMode(login?'signup':'login');showMsg('')});
@@ -1051,11 +1070,50 @@ setInterval(function(){
     item.addEventListener('click',closeAuth);
   });
 
+  function isAdmin(user){
+    return !!(user&&user.email&&ADMIN_EMAIL&&user.email.trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
+  }
   function renderUser(user){
-    var logged=!!user;
+    var logged=!!user,admin=isAdmin(user);
+    window.__bmtIsAdmin=admin;
     menuUser.classList.toggle('show',logged);
     menuAuth.style.display=logged?'none':'';
-    if(logged)menuEmail.textContent=user.email||'Tài khoản của bạn';
+    if(logged)menuEmail.textContent=metaUsername(user)||user.email||'Tài khoản của bạn';
+    adminBadge.hidden=!admin;
+    menuStatus.textContent=admin?'👑 Admin · Đã đăng nhập ✓':(metaUsername(user)&&user.email?user.email:'Đã đăng nhập ✓');
+    if(logged)syncProfile(user);else profileCheckedFor='';
+    /* Phần chủ web tải file lên chỉ hiện với tài khoản admin;
+       chưa đăng nhập / tài khoản khác / đăng xuất là ẩn hoàn toàn. */
+    if(ownerCard)ownerCard.classList.toggle('show',admin);
+    if(!admin){
+      var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
+      if(panel)panel.classList.remove('open');
+      if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='🔐 Chủ web: tải file lên ▾'}
+    }
+  }
+  function isProfilesMissing(err){
+    var m=((err&&err.message)||'').toLowerCase(),code=(err&&err.code)||'';
+    return code==='PGRST205'||code==='42P01'||m.indexOf('profiles')>-1&&(m.indexOf('does not exist')>-1||m.indexOf('schema cache')>-1||m.indexOf('could not find')>-1);
+  }
+  function metaUsername(user){
+    return (user&&user.user_metadata&&user.user_metadata.username)||'';
+  }
+  var profileCheckedFor='';
+  /* Lấy tên tài khoản từ bảng profiles để hiện trong menu;
+     tài khoản tạo lúc chưa xác nhận email thì lần đăng nhập đầu
+     sẽ tự ghi tên vào bảng profiles tại đây. */
+  function syncProfile(user){
+    if(!sb||!user||profileCheckedFor===user.id)return;
+    profileCheckedFor=user.id;
+    sb.from('profiles').select('username').eq('id',user.id).maybeSingle().then(function(res){
+      if(res.error)return; /* bảng chưa tạo thì thôi, vẫn hiện tên từ metadata */
+      if(res.data&&res.data.username){
+        if(menuEmail.textContent!==res.data.username)menuEmail.textContent=res.data.username;
+        return;
+      }
+      var name=metaUsername(user);
+      if(name)sb.from('profiles').upsert({id:user.id,username:name,email:user.email||null},{onConflict:'id',ignoreDuplicates:true}).then(function(){},function(){});
+    }).catch(function(){});
   }
   function friendlyError(err){
     var m=((err&&err.message)||'').toLowerCase();
@@ -1064,6 +1122,8 @@ setInterval(function(){
     if(m.indexOf('password')>-1&&(m.indexOf('weak')>-1||m.indexOf('at least')>-1||m.indexOf('short')>-1))return 'Mật khẩu yếu quá, đặt ít nhất 6 ký tự nha.';
     if(m.indexOf('email not confirmed')>-1)return 'Email chưa được xác nhận. Mở hộp thư bấm link xác nhận rồi đăng nhập lại nha.';
     if(m.indexOf('invalid email')>-1||m.indexOf('unable to validate email')>-1)return 'Email này không hợp lệ, kiểm tra lại nha.';
+    if(m.indexOf('duplicate')>-1||m.indexOf('unique')>-1||m.indexOf('23505')>-1)return 'Tên tài khoản đã có người dùng, chọn tên khác nha.';
+    if(isProfilesMissing(err))return 'Chủ web chưa bật đủ đăng nhập (thiếu bảng tên tài khoản). Quay lại sau nha!';
     if(m.indexOf('rate limit')>-1||m.indexOf('too many')>-1)return 'Thử nhiều lần quá rồi, chờ một lát rồi thử lại nha.';
     if(m.indexOf('fetch')>-1||m.indexOf('network')>-1)return 'Mạng đang lỗi, kiểm tra kết nối rồi thử lại nha.';
     return 'Có lỗi rồi: '+((err&&err.message)||'thử lại sau nha');
@@ -1086,17 +1146,45 @@ setInterval(function(){
         setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
       }).catch(function(err){done();showMsg(friendlyError(err))});
     }else{
-      sb.auth.signUp({email:email,password:pass}).then(function(res){
-        done();
-        if(res.error){showMsg(friendlyError(res.error));return}
-        if(res.data&&res.data.session){
-          renderUser(res.data.user);
-          showMsg('Tạo tài khoản thành công ✓ Đăng nhập luôn rồi đó!',true);
-          setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
-        }else{
-          showMsg('Tạo tài khoản xong ✓ Mở hộp thư '+email+' bấm link xác nhận, rồi quay lại đăng nhập nha.',true);
-          setMode('login');
-        }
+      var username=usernameEl.value.trim();
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+        submit.disabled=false;submit.textContent='Tạo tài khoản';
+        showMsg('Tên tài khoản phải 3–20 ký tự, chỉ chữ, số và dấu gạch dưới (_), không dấu cách nha.');
+        return;
+      }
+      /* Kiểm tra trùng tên (không phân biệt hoa thường) trước khi tạo.
+         Dấu _ là ký tự đại diện trong LIKE nên phải thoát trước khi ilike. */
+      var pattern=username.replace(/[%_\\]/g,'\\$&');
+      sb.from('profiles').select('username').ilike('username',pattern).limit(5).then(function(check){
+        if(check.error){done();showMsg(friendlyError(check.error));return}
+        var taken=(check.data||[]).some(function(r){return r.username&&r.username.toLowerCase()===username.toLowerCase()});
+        if(taken){done();showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');return}
+        sb.auth.signUp({email:email,password:pass,options:{data:{username:username}}}).then(function(res){
+          if(res.error){done();showMsg(friendlyError(res.error));return}
+          var user=res.data&&res.data.user;
+          var finishSignup=function(){
+            done();
+            if(res.data&&res.data.session){
+              renderUser(user);
+              showMsg('Tạo tài khoản thành công ✓ Chào '+username+'!',true);
+              setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+            }else{
+              showMsg('Tạo tài khoản xong ✓ Mở hộp thư '+email+' bấm link xác nhận, rồi quay lại đăng nhập nha.',true);
+              setMode('login');
+            }
+          };
+          if(user&&res.data.session){
+            /* Ghi tên vào bảng profiles để giữ chỗ, không ai lấy trùng được. */
+            sb.from('profiles').upsert({id:user.id,username:username,email:email},{onConflict:'id',ignoreDuplicates:true}).then(function(ins){
+              if(ins.error&&(ins.error.code==='23505'||/duplicate|unique/i.test(ins.error.message||''))){
+                done();renderUser(user);
+                showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');
+                return;
+              }
+              finishSignup();
+            }).catch(finishSignup);
+          }else finishSignup();
+        }).catch(function(err){done();showMsg(friendlyError(err))});
       }).catch(function(err){done();showMsg(friendlyError(err))});
     }
   });
@@ -1107,6 +1195,7 @@ setInterval(function(){
   });
 
   setMode('login');
+  renderUser(null);
   if(sb){
     sb.auth.getSession().then(function(res){renderUser(res.data&&res.data.session?res.data.session.user:null)});
     sb.auth.onAuthStateChange(function(_event,session){renderUser(session?session.user:null)});
