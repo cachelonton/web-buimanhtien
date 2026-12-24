@@ -213,6 +213,38 @@ body.files-view .stage{align-items:flex-start;padding-top:76px}
 .files-screen .files-card{margin:0 0 14px}
 .files-screen .owner-card{margin:0}
 .files-screen .files-list{max-height:46svh}
+.auth-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.auth-view #profile,body.auth-view .files-screen{display:none}
+body.auth-view .auth-screen{display:block}
+body.auth-view .stage{align-items:flex-start;padding-top:76px}
+.auth-card{padding:20px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.24),rgba(76,29,149,.5) 60%,rgba(30,10,60,.62));border:1px solid rgba(240,171,252,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 30px rgba(255,95,210,.25),inset 0 1px 0 rgba(255,255,255,.3);text-align:left}
+.auth-card h2{font-size:20px;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.8);text-align:center}
+.auth-sub{margin-top:6px;font-size:12.5px;color:#e9d5ff;text-align:center;line-height:1.5}
+.auth-tabs{display:flex;gap:8px;margin:16px 0 4px;padding:6px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(240,171,252,.35)}
+.auth-tabs button{flex:1;border:none;background:none;color:#e9d5ff;font-family:inherit;font-size:14px;font-weight:800;padding:11px 6px;border-radius:12px;cursor:pointer}
+.auth-tabs button.on{background:linear-gradient(135deg,#ff5fd2,#a855f7);color:#fff;box-shadow:0 0 16px rgba(255,95,210,.5)}
+.auth-label{display:block;margin-top:14px;font-size:12.5px;font-weight:800;color:#f5d0fe}
+.auth-input{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid rgba(240,171,252,.45);background:rgba(20,8,40,.55);color:#fff;border-radius:13px;padding:12px 14px;font-family:inherit;font-size:14.5px;outline:none}
+.auth-input:focus{border-color:#f0abfc;box-shadow:0 0 0 3px rgba(255,95,210,.25)}
+.auth-input::placeholder{color:rgba(233,213,255,.5)}
+.auth-pass-row{position:relative}
+.auth-pass-row .auth-input{padding-right:52px}
+.auth-eye{position:absolute;right:6px;top:50%;transform:translateY(-38%);border:none;background:rgba(255,255,255,.12);color:#ffd7f2;font-family:inherit;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:99px;cursor:pointer}
+.auth-submit{width:100%;margin-top:18px;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;padding:14px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 22px rgba(255,95,210,.55)}
+.auth-submit:disabled{opacity:.55;cursor:wait}
+.auth-submit:active{transform:scale(.98)}
+.auth-msg{display:none;margin-top:13px;font-size:13px;line-height:1.55;text-align:center;padding:11px 13px;border-radius:13px;background:rgba(255,95,210,.14);border:1px solid rgba(240,171,252,.4);color:#ffd7f2}
+.auth-msg.show{display:block}
+.auth-msg.ok{background:rgba(52,211,153,.15);border-color:rgba(110,231,183,.5);color:#a7f3d0}
+.auth-switch{margin-top:14px;text-align:center;font-size:13px;color:#e9d5ff}
+.auth-switch button{border:none;background:none;color:#f0abfc;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0}
+.menu-user{display:none;align-items:center;gap:10px;margin-top:13px;padding:11px 12px;border-radius:15px;background:linear-gradient(90deg,rgba(255,95,210,.3),rgba(168,85,247,.24));border:1px solid rgba(240,171,252,.5)}
+.menu-user.show{display:flex}
+.menu-user-info{flex:1;min-width:0}
+.menu-user-info strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-user-info span{display:block;font-size:11px;color:#e9d5ff;margin-top:1px}
+.menu-logout{flex:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -239,6 +271,12 @@ body.files-view .stage{align-items:flex-start;padding-top:76px}
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>File trả phí</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
+    <button class="menu-item" type="button" id="menu-auth"><span class="menu-icon">🔑</span><span>Đăng nhập / Tạo tài khoản</span><span class="menu-arrow">›</span></button>
+  </div>
+  <div class="menu-user" id="menu-user">
+    <span class="menu-icon">👤</span>
+    <div class="menu-user-info"><strong id="menu-user-email"></strong><span>Đã đăng nhập ✓</span></div>
+    <button class="menu-logout" id="menu-logout" type="button">Đăng xuất</button>
   </div>
 </nav>
 <main class="stage">
@@ -359,6 +397,29 @@ body.files-view .stage{align-items:flex-start;padding-top:76px}
         </div>
         <p class="owner-warn">Lưu ý: đây là khóa mềm trên web tĩnh, ai có link GitHub trực tiếp vẫn tải được. Muốn khóa cứng tuyệt đối cần máy chủ riêng/cổng thanh toán.</p>
       </div>
+    </div>
+  </section>
+  <section class="auth-screen" id="auth-screen" aria-label="Đăng nhập và tạo tài khoản">
+    <button class="files-back" id="auth-back" type="button">← Quay lại hồ sơ</button>
+    <div class="auth-card">
+      <h2 id="auth-title">🔑 Đăng nhập</h2>
+      <p class="auth-sub">Tài khoản dùng được trên mọi máy, đăng nhập một lần là web nhớ luôn.</p>
+      <div class="auth-tabs">
+        <button type="button" id="auth-tab-login" class="on">Đăng nhập</button>
+        <button type="button" id="auth-tab-signup">Tạo tài khoản</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label class="auth-label" for="auth-email">Email</label>
+        <input class="auth-input" id="auth-email" type="email" placeholder="vd: tenban@gmail.com" autocomplete="email">
+        <label class="auth-label" for="auth-pass">Mật khẩu</label>
+        <div class="auth-pass-row">
+          <input class="auth-input" id="auth-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="current-password">
+          <button class="auth-eye" id="auth-eye" type="button">Hiện</button>
+        </div>
+        <button class="auth-submit" id="auth-submit" type="submit">Đăng nhập</button>
+      </form>
+      <p class="auth-msg" id="auth-msg"></p>
+      <p class="auth-switch" id="auth-switch">Chưa có tài khoản? <button type="button" id="auth-switch-btn">Tạo tài khoản</button></p>
     </div>
   </section>
 </main>
@@ -930,6 +991,126 @@ setInterval(function(){
   });
   setFileTab('free');
   refresh();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  /* ===== CẤU HÌNH ĐĂNG NHẬP SUPABASE (chủ web dán vào đây) =====
+     1) Vào supabase.com tạo dự án miễn phí.
+     2) Trong dự án: Settings -> API, sao chép "Project URL" dán vào SUPABASE_URL.
+     3) Sao chép khóa "anon public" dán vào SUPABASE_ANON_KEY.
+     Khóa anon là khóa CÔNG KHAI, dán vào web là an toàn (dữ liệu được bảo vệ
+     bằng RLS phía Supabase). Tuyệt đối KHÔNG dán khóa "service_role" vào đây. */
+  var SUPABASE_URL='';
+  var SUPABASE_ANON_KEY='';
+  /* ============================================================ */
+
+  var mode='login';
+  var tabLogin=document.getElementById('auth-tab-login'),tabSignup=document.getElementById('auth-tab-signup');
+  var title=document.getElementById('auth-title'),submit=document.getElementById('auth-submit');
+  var emailEl=document.getElementById('auth-email'),passEl=document.getElementById('auth-pass');
+  var msg=document.getElementById('auth-msg'),switchText=document.getElementById('auth-switch');
+  var menuAuth=document.getElementById('menu-auth'),menuUser=document.getElementById('menu-user');
+  var menuEmail=document.getElementById('menu-user-email'),menuLogout=document.getElementById('menu-logout');
+  var configured=!!(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase);
+  var sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+
+  function showMsg(text,ok){msg.textContent=text||'';msg.classList.toggle('show',!!text);msg.classList.toggle('ok',!!ok)}
+  function setMode(m){
+    mode=m;var login=m==='login';
+    tabLogin.classList.toggle('on',login);tabSignup.classList.toggle('on',!login);
+    title.textContent=login?'🔑 Đăng nhập':'✨ Tạo tài khoản';
+    submit.textContent=login?'Đăng nhập':'Tạo tài khoản';
+    passEl.setAttribute('autocomplete',login?'current-password':'new-password');
+    switchText.innerHTML=login?'Chưa có tài khoản? <button type="button" id="auth-switch-btn">Tạo tài khoản</button>'
+                              :'Đã có tài khoản? <button type="button" id="auth-switch-btn">Đăng nhập</button>';
+    document.getElementById('auth-switch-btn').addEventListener('click',function(){setMode(login?'signup':'login');showMsg('')});
+    if(!configured)showMsg('Chủ web chưa bật đăng nhập. Quay lại sau nha!');
+  }
+  tabLogin.addEventListener('click',function(){setMode('login');showMsg(configured?'':msg.textContent)});
+  tabSignup.addEventListener('click',function(){setMode('signup');showMsg(configured?'':msg.textContent)});
+
+  document.getElementById('auth-eye').addEventListener('click',function(){
+    var show=passEl.type==='password';passEl.type=show?'text':'password';this.textContent=show?'Ẩn':'Hiện';
+  });
+
+  function openAuth(){
+    document.body.classList.remove('files-view');document.body.classList.add('auth-view');
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(!configured)showMsg('Chủ web chưa bật đăng nhập. Quay lại sau nha!');
+  }
+  function closeAuth(){document.body.classList.remove('auth-view')}
+  menuAuth.addEventListener('click',openAuth);
+  document.getElementById('auth-back').addEventListener('click',function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})});
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab]').forEach(function(item){
+    item.addEventListener('click',closeAuth);
+  });
+
+  function renderUser(user){
+    var logged=!!user;
+    menuUser.classList.toggle('show',logged);
+    menuAuth.style.display=logged?'none':'';
+    if(logged)menuEmail.textContent=user.email||'Tài khoản của bạn';
+  }
+  function friendlyError(err){
+    var m=((err&&err.message)||'').toLowerCase();
+    if(m.indexOf('invalid login credentials')>-1)return 'Sai email hoặc mật khẩu rồi, kiểm tra lại nha.';
+    if(m.indexOf('already registered')>-1||m.indexOf('already exists')>-1)return 'Email này đã có tài khoản rồi, bấm Đăng nhập nha.';
+    if(m.indexOf('password')>-1&&(m.indexOf('weak')>-1||m.indexOf('at least')>-1||m.indexOf('short')>-1))return 'Mật khẩu yếu quá, đặt ít nhất 6 ký tự nha.';
+    if(m.indexOf('email not confirmed')>-1)return 'Email chưa được xác nhận. Mở hộp thư bấm link xác nhận rồi đăng nhập lại nha.';
+    if(m.indexOf('invalid email')>-1||m.indexOf('unable to validate email')>-1)return 'Email này không hợp lệ, kiểm tra lại nha.';
+    if(m.indexOf('rate limit')>-1||m.indexOf('too many')>-1)return 'Thử nhiều lần quá rồi, chờ một lát rồi thử lại nha.';
+    if(m.indexOf('fetch')>-1||m.indexOf('network')>-1)return 'Mạng đang lỗi, kiểm tra kết nối rồi thử lại nha.';
+    return 'Có lỗi rồi: '+((err&&err.message)||'thử lại sau nha');
+  }
+
+  document.getElementById('auth-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!configured){showMsg('Chủ web chưa bật đăng nhập. Quay lại sau nha!');return}
+    var email=emailEl.value.trim(),pass=passEl.value;
+    if(!email||email.indexOf('@')<1){showMsg('Nhập email đúng định dạng nha, vd: tenban@gmail.com');return}
+    if(!pass||pass.length<6){showMsg('Mật khẩu ít nhất 6 ký tự nha.');return}
+    submit.disabled=true;submit.textContent='Đang xử lý…';showMsg('');
+    var done=function(){submit.disabled=false;submit.textContent=mode==='login'?'Đăng nhập':'Tạo tài khoản'};
+    if(mode==='login'){
+      sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
+        done();
+        if(res.error){showMsg(friendlyError(res.error));return}
+        renderUser(res.data.user);
+        showMsg('Đăng nhập thành công ✓ Chào '+email+'!',true);
+        setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+      }).catch(function(err){done();showMsg(friendlyError(err))});
+    }else{
+      sb.auth.signUp({email:email,password:pass}).then(function(res){
+        done();
+        if(res.error){showMsg(friendlyError(res.error));return}
+        if(res.data&&res.data.session){
+          renderUser(res.data.user);
+          showMsg('Tạo tài khoản thành công ✓ Đăng nhập luôn rồi đó!',true);
+          setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+        }else{
+          showMsg('Tạo tài khoản xong ✓ Mở hộp thư '+email+' bấm link xác nhận, rồi quay lại đăng nhập nha.',true);
+          setMode('login');
+        }
+      }).catch(function(err){done();showMsg(friendlyError(err))});
+    }
+  });
+
+  menuLogout.addEventListener('click',function(){
+    function finish(){renderUser(null);document.getElementById('side-menu').classList.remove('open');document.getElementById('menu-backdrop').classList.remove('show');document.getElementById('menu-btn').classList.remove('open')}
+    if(sb)sb.auth.signOut().then(finish).catch(finish);else finish();
+  });
+
+  setMode('login');
+  if(sb){
+    sb.auth.getSession().then(function(res){renderUser(res.data&&res.data.session?res.data.session.user:null)});
+    sb.auth.onAuthStateChange(function(_event,session){renderUser(session?session.user:null)});
+  }
 })();
 </script>
 </body>
