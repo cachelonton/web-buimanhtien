@@ -160,6 +160,9 @@ h1::after{right:0;animation-delay:.9s}
 .file-price{color:#fde68a;font-weight:800}
 .file-btn{flex:none;border:none;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:99px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 14px rgba(255,95,210,.45)}
 .file-btn:active{transform:scale(.95)}
+.file-delete-btn{flex:none;border:1px solid rgba(248,113,113,.7);cursor:pointer;color:#fecaca;font-family:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:99px;background:rgba(239,68,68,.18);box-shadow:0 0 12px rgba(239,68,68,.22)}
+.file-delete-btn:active{transform:scale(.95)}
+.file-delete-btn:disabled{opacity:.55;cursor:wait}
 .files-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px 8px}
 .owner-card{display:none;margin:12px 20px 0;text-align:left}
 .owner-card.show{display:block}
@@ -369,7 +372,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
-        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>95 MB</b>.</p>
+        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>95 MB</b>. Admin cũng thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
         <div class="owner-row">
           <input class="owner-input" id="gh-token" type="password" placeholder="Dán khóa GitHub" autocomplete="off">
           <button class="owner-btn" id="token-save" type="button">Lưu khóa</button>
@@ -688,7 +691,7 @@ setInterval(function(){
   var API='https://api.github.com/repos/'+REPO;
   var MAX_SIZE=95*1024*1024; /* GitHub Contents API toi da 100MB/file */
   var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
-  var currentFileTab='free',paidAssetCount=0;
+  var currentFileTab='free',paidAssetCount=0,filesLoaded=false,deletingFileName='';
   function updateEditBlock(){
     var block=document.getElementById('edit-paid-block');
     if(block)block.classList.toggle('show',currentFileTab==='paid'&&paidAssetCount>0);
@@ -736,7 +739,7 @@ setInterval(function(){
       .then(function(items){
         if(!Array.isArray(items))return [];
         return items.filter(function(it){return it.type==='file'}).map(function(it){
-          return {name:it.name,size:it.size,id:it.sha,created_at:0,
+          return {name:it.name,size:it.size,id:it.sha,sha:it.sha,source:'repo',created_at:0,
             browser_download_url:it.download_url||('https://raw.githubusercontent.com/'+REPO+'/main/files/'+encodeURIComponent(it.name))};
         });
       });
@@ -750,6 +753,7 @@ setInterval(function(){
             .then(function(r){if(!r.ok)return all;return r.json()})
             .then(function(items){
               if(!Array.isArray(items))return all;
+              items.forEach(function(it){it.source='release'});
               all=all.concat(items);
               if(items.length===100){page++;return next()}
               return all;
@@ -803,6 +807,15 @@ setInterval(function(){
       a.target='_blank';a.rel='noopener';
       row.appendChild(a);
     }
+    if(window.__bmtIsAdmin){
+      var del=document.createElement('button');del.type='button';del.className='file-delete-btn';
+      del.textContent=deletingFileName===asset.name?'Đang xóa…':'🗑 Xóa';
+      del.disabled=!!deletingFileName;
+      del.title='Xóa file '+asset.name;
+      del.setAttribute('aria-label','Xóa file '+asset.name);
+      del.addEventListener('click',function(){deleteAsset(asset,paid,del)});
+      row.appendChild(del);
+    }
     return row;
   }
   function render(){
@@ -827,12 +840,15 @@ setInterval(function(){
   }
   function refresh(){
     return Promise.all([loadPaidCfg(),loadAssets()])
-      .then(render)
+      .then(function(){filesLoaded=true;render()})
       .catch(function(){
         freeList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
         paidList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
       });
   }
+  /* Đăng nhập/đăng xuất xong thì vẽ lại danh sách để nút Xóa
+     chỉ xuất hiện với admin và biến mất ngay khi không còn là admin. */
+  window.__bmtRenderFiles=function(){if(filesLoaded)render()};
   /* Mở khóa */
   var backdrop=document.getElementById('unlock-backdrop');
   function openUnlock(asset){
@@ -903,6 +919,8 @@ setInterval(function(){
       if(r.status===403)throw new Error(what+': khóa chưa đủ quyền Contents: Read and write, hoặc bị giới hạn lượt gọi (lỗi 403).'+detail);
       if(r.status===404)throw new Error(what+': không tìm thấy (lỗi 404), kiểm tra khóa có đúng kho web-buimanhtien không.'+detail);
       if(r.status===409)throw new Error(what+': file vừa bị sửa ở nơi khác (lỗi 409), thử lại nha.'+detail);
+      if(r.status===405)throw new Error(what+': GitHub không cho thực hiện thao tác này (lỗi 405).'+detail);
+      if(r.status===413)throw new Error(what+': dữ liệu quá nặng (lỗi 413).'+detail);
       if(r.status===422)throw new Error(what+': GitHub từ chối dữ liệu (lỗi 422).'+detail);
       throw new Error(what+' chưa được (lỗi '+r.status+').'+detail);
     });
@@ -974,6 +992,76 @@ setInterval(function(){
         };
         reader.readAsDataURL(file);
       });
+    });
+  }
+  function deleteAsset(asset,paid,btn){
+    if(!window.__bmtIsAdmin){
+      status('Chỉ tài khoản admin mới xóa file được nha');
+      showToast('Chỉ tài khoản admin mới xóa file được nha');
+      return;
+    }
+    if(deletingFileName)return;
+    if(!token()){
+      var noTokenMsg='Lưu khóa GitHub trước đã nha, chưa có khóa thì chưa xóa file được.';
+      status(noTokenMsg);showToast(noTokenMsg);
+      panel.classList.add('open');
+      toggle.setAttribute('aria-expanded','true');
+      toggle.textContent='🔐 Chủ web: tải file lên ▴';
+      tokenInput.focus();
+      return;
+    }
+    var isPaid=!!(paid||paidCfg[asset.name]);
+    var question='Xóa file "'+asset.name+'" khỏi web?\n\n'
+      +'File sẽ bị xóa khỏi GitHub và người khác không tải xuống được nữa.'
+      +(isPaid?'\nGiá và mã mở khóa của file trả phí này cũng sẽ bị gỡ.':'')
+      +'\n\nHành động này không hoàn tác trực tiếp trên web. M chắc chắn muốn xóa không?';
+    if(!window.confirm(question))return;
+
+    deletingFileName=asset.name;
+    render();
+    status('Đang xóa file '+asset.name+'…');
+
+    var deleteRequest;
+    if(asset.source==='release'&&asset.id){
+      /* File cũ nằm ở GitHub Releases thì xóa đúng asset đó. */
+      deleteRequest=gh('/releases/assets/'+encodeURIComponent(asset.id),{method:'DELETE'})
+        .then(function(r){if(!r.ok)return ghError(r,'Xóa file')});
+    }else{
+      var path='/contents/files/'+encodeURIComponent(asset.name);
+      deleteRequest=gh(path)
+        .then(function(r){
+          if(!r.ok)return ghError(r,'Tìm file để xóa');
+          return r.json();
+        })
+        .then(function(d){
+          if(!d||!d.sha)throw new Error('Xóa file: GitHub không trả mã sha của file, tải lại trang rồi thử lại nha.');
+          return gh(path,{
+            method:'DELETE',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({message:'Xóa file '+asset.name,sha:d.sha})
+          });
+        })
+        .then(function(r){if(!r.ok)return ghError(r,'Xóa file')});
+    }
+
+    deleteRequest.then(function(){
+      if(!isPaid)return null;
+      return updatePaidCfg(function(cfg){delete cfg[asset.name]})
+        .catch(function(err){
+          throw new Error('Đã xóa file '+asset.name+' nhưng chưa gỡ được giá/mã trong paid-files.json: '+((err&&err.message)||'thử lại sau nha'));
+        });
+    }).then(function(){
+      localStorage.removeItem('bmt-unlock:'+asset.name);
+      localStorage.removeItem('bmt-code:'+asset.name);
+      deletingFileName='';
+      status('Đã xóa file '+asset.name+' ✓ Danh sách đã cập nhật');
+      showToast('Đã xóa file '+asset.name+' ✓');
+      return refresh();
+    }).catch(function(err){
+      deletingFileName='';
+      var msg=(err&&err.message)||'Xóa file chưa được, thử lại nha';
+      status(msg);showToast(msg);
+      return refresh().then(function(){status(msg)});
     });
   }
   var uploadBtn=document.getElementById('btn-upload');
@@ -1148,6 +1236,7 @@ setInterval(function(){
     /* Phần chủ web tải file lên chỉ hiện với tài khoản admin;
        chưa đăng nhập / tài khoản khác / đăng xuất là ẩn hoàn toàn. */
     if(ownerCard)ownerCard.classList.toggle('show',admin);
+    if(window.__bmtRenderFiles)window.__bmtRenderFiles();
     if(!admin){
       var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
       if(panel)panel.classList.remove('open');
