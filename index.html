@@ -163,6 +163,9 @@ h1::after{right:0;animation-delay:.9s}
 .file-delete-btn{flex:none;border:1px solid rgba(248,113,113,.7);cursor:pointer;color:#fecaca;font-family:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:99px;background:rgba(239,68,68,.18);box-shadow:0 0 12px rgba(239,68,68,.22)}
 .file-delete-btn:active{transform:scale(.95)}
 .file-delete-btn:disabled{opacity:.55;cursor:wait}
+.file-admin-code{display:flex;align-items:center;gap:8px;margin-top:5px;padding:7px 10px;border-radius:11px;background:rgba(253,230,138,.1);border:1px dashed rgba(253,230,138,.45);font-size:12px;color:#fde68a}
+.file-admin-code b{font-weight:800;word-break:break-all}
+.file-admin-code .copy-btn{flex:none;margin-left:auto;border:1px solid rgba(253,230,138,.6);cursor:pointer;color:#fde68a;font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(253,230,138,.12)}
 .files-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px 8px}
 .owner-card{display:none;margin:12px 20px 0;text-align:left}
 .owner-card.show{display:block}
@@ -693,6 +696,7 @@ setInterval(function(){
   var PART_SIZE=512*1024*1024; /* moi phan 512 MB khi tach file lon */
   var splitCfg={},allAssets=[];
   var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
+  var adminCodes=null; /* ma mo khoa goc, chi admin lay duoc tu Giaulink */
   var currentFileTab='free',paidAssetCount=0,filesLoaded=false,deletingFileName='';
   function updateEditBlock(){
     var block=document.getElementById('edit-paid-block');
@@ -725,8 +729,8 @@ setInterval(function(){
     var out={};
     if(!data)return out;
     var src=data.files||data;
-    if(Array.isArray(src)){src.forEach(function(it){if(it&&it.name)out[it.name]={price:it.price,hash:it.hash||it.codeHash}})}
-    else if(typeof src==='object'){Object.keys(src).forEach(function(k){var v=src[k]||{};out[k]={price:v.price,hash:v.hash||v.codeHash}})}
+    if(Array.isArray(src)){src.forEach(function(it){if(it&&it.name)out[it.name]={price:it.price,hash:it.hash||it.codeHash,codeEnc:it.codeEnc||null}})}
+    else if(typeof src==='object'){Object.keys(src).forEach(function(k){var v=src[k]||{};out[k]={price:v.price,hash:v.hash||v.codeHash,codeEnc:v.codeEnc||null}})}
     return out;
   }
   function loadPaidCfg(){
@@ -847,6 +851,29 @@ setInterval(function(){
       del.addEventListener('click',function(){deleteAsset(asset,paid,del)});
       row.appendChild(del);
     }
+    if(paid&&window.__bmtIsAdmin){
+      var wrap=document.createElement('div');
+      wrap.appendChild(row);
+      var codeLine=document.createElement('div');codeLine.className='file-admin-code';
+      var known=adminCodes&&Object.prototype.hasOwnProperty.call(adminCodes,asset.name)?adminCodes[asset.name]:undefined;
+      if(known){
+        var label=document.createElement('span');label.textContent='🔑 Mã mở khóa: ';
+        var codeEl=document.createElement('b');codeEl.textContent=known;
+        var copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='copy-btn';copyBtn.textContent='Sao chép';
+        copyBtn.addEventListener('click',function(){
+          function done(){showToast('Đã sao chép mã mở khóa ✓')}
+          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(known).then(done,function(){showToast('Chưa sao chép được, m tự chép mã nha')});
+          else showToast('Chưa sao chép được, m tự chép mã nha');
+        });
+        codeLine.appendChild(label);codeLine.appendChild(codeEl);codeLine.appendChild(copyBtn);
+      }else if(adminCodes){
+        codeLine.textContent='🔑 File cũ chưa lưu mã mở khóa, sửa mã ở phần dưới hoặc tải lên lại để hiện mã nha.';
+      }else{
+        codeLine.textContent='🔑 Đang lấy mã mở khóa…';
+      }
+      wrap.appendChild(codeLine);
+      return wrap;
+    }
     return row;
   }
   function render(){
@@ -901,10 +928,19 @@ setInterval(function(){
           if(Array.isArray(d.warnings))listWarnings=listWarnings.concat(d.warnings);
         });
     }
+    function fetchAdminCodes(){
+      if(!window.__bmtIsAdmin||!window.__bmtAccessToken||!FILE_PROXY_URL){adminCodes=null;return Promise.resolve()}
+      return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-codes?t='+Date.now(),
+        {cache:'no-store',headers:{'Authorization':'Bearer '+window.__bmtAccessToken}})
+        .then(function(r){return r.json().catch(function(){return null}).then(function(d){
+          adminCodes=(r.ok&&d&&d.codes)?d.codes:{};
+        })})
+        .catch(function(){adminCodes={}});
+    }
     return viaProxy().catch(function(proxyErr){
       listWarnings.push('Chưa lấy được danh sách qua Giaulink ('+((proxyErr&&proxyErr.message)||'lỗi mạng')+'), đang thử đường dự phòng');
       return direct();
-    }).then(function(){
+    }).then(fetchAdminCodes).then(function(){
       filesLoaded=true;render();
       if(listWarnings.length&&assets.length)showToast(listWarnings[0]);
     }).catch(function(err){
@@ -1037,7 +1073,7 @@ setInterval(function(){
       if(!r.ok)return ghError(r,'Lưu danh sách file tách phần');
     });
   }
-  function uploadBlob(blob,name,price,hash,part,onProgress){
+  function uploadBlob(blob,name,price,hash,part,onProgress,code){
     /* Tai len qua proxy Giaulink: trinh duyet gui thang file (stream),
        proxy xac thuc admin bang phien dang nhap Supabase roi day len
        GitHub Releases. File tren 1 GB duoc cat thanh phan 512 MB gui
@@ -1050,7 +1086,7 @@ setInterval(function(){
       xhr.open('POST',FILE_PROXY_URL.replace(/\/+$/,'')+'/upload?name='+encodeURIComponent(name));
       xhr.setRequestHeader('Authorization','Bearer '+window.__bmtAccessToken);
       xhr.setRequestHeader('Content-Type',blob.type||'application/octet-stream');
-      if(price>0&&hash){xhr.setRequestHeader('X-File-Price',String(price));xhr.setRequestHeader('X-File-Hash',hash)}
+      if(price>0&&hash){xhr.setRequestHeader('X-File-Price',String(price));xhr.setRequestHeader('X-File-Hash',hash);if(code)xhr.setRequestHeader('X-File-Code',encodeURIComponent(code))}
       if(part){
         xhr.setRequestHeader('X-Part-Index',String(part.index));
         xhr.setRequestHeader('X-Part-Total',String(part.total));
@@ -1068,7 +1104,7 @@ setInterval(function(){
       xhr.send(blob);
     });
   }
-  function uploadAsset(file,price,hash){
+  function uploadAsset(file,price,hash,code){
     var bar=document.getElementById('up-bar'),wrap=document.getElementById('up-progress');
     wrap.classList.add('show');bar.style.width='0%';
     function progress(loaded){
@@ -1079,7 +1115,7 @@ setInterval(function(){
     function done(result){wrap.classList.remove('show');return result}
     function fail(err){wrap.classList.remove('show');throw err}
     if(file.size<=1024*1024*1024){
-      return uploadBlob(file,file.name,price,hash,null,progress).then(done,fail);
+      return uploadBlob(file,file.name,price,hash,null,progress,code).then(done,fail);
     }
     /* File tren 1 GB: cat thanh cac phan 512 MB, gui lan luot,
        thanh tien trinh tinh tong the tren ca file. */
@@ -1093,7 +1129,7 @@ setInterval(function(){
       status('Đang tải phần '+index+'/'+total+' của file '+file.name+'…');
       return uploadBlob(blob,partName,price,hash,
         {index:index,total:total,originalName:file.name,originalSize:file.size},
-        function(loaded){progress(start+loaded)})
+        function(loaded){progress(start+loaded)},code)
         .then(function(result){lastResult=result;return next()});
     }
     return next().then(done,fail);
@@ -1212,7 +1248,7 @@ setInterval(function(){
     }
     uploadBtn.disabled=true;status('Đang chuẩn bị tải lên…');
     (uploadPaid?sha256(code):Promise.resolve(''))
-      .then(function(hash){return uploadAsset(file,uploadPaid?price:0,hash)})
+      .then(function(hash){return uploadAsset(file,uploadPaid?price:0,hash,uploadPaid?code:'')})
       .then(function(result){
         status(result&&result.warning?result.warning:'Tải lên xong ✓ File đã hiện trong danh sách');
         fileInput.value='';document.getElementById('pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 10 GB)';
@@ -1226,23 +1262,37 @@ setInterval(function(){
     var name=document.getElementById('edit-select').value;
     var price=parseInt(document.getElementById('edit-price').value,10)||0;
     var code=document.getElementById('edit-code').value.trim();
-    if(!token()){status('Lưu khóa GitHub trước đã nha');return}
     if(!name){status('Chọn file cần sửa đã nha');return}
     if(price<1000){status('Giá tối thiểu 1.000đ nha');return}
     if(!code){status('Nhập mã mở khóa mới đã nha');return}
+    if(!window.__bmtAccessToken){status('Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin nha');return}
     status('Đang lưu giá/mã…');
-    sha256(code).then(function(hash){
-      return updatePaidCfg(function(cfg){cfg[name]={price:price,hash:hash}});
+    fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-config',{
+      method:'POST',cache:'no-store',
+      headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,price:price,code:code})
+    }).then(function(r){
+      return r.json().catch(function(){return null}).then(function(d){
+        if(!r.ok)throw new Error((d&&d.error)||('Lưu giá/mã chưa được (lỗi '+r.status+')'));
+      });
     }).then(function(){status('Đã lưu giá/mã cho '+name+' ✓');return refresh()})
       .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
   });
   document.getElementById('edit-free').addEventListener('click',function(){
     if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá/mã được nha');return}
     var name=document.getElementById('edit-select').value;
-    if(!token()){status('Lưu khóa GitHub trước đã nha');return}
     if(!name){status('Chọn file cần chuyển đã nha');return}
+    if(!window.__bmtAccessToken){status('Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin nha');return}
     status('Đang chuyển thành miễn phí…');
-    updatePaidCfg(function(cfg){delete cfg[name]})
+    fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-config',{
+      method:'POST',cache:'no-store',
+      headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,free:true})
+    }).then(function(r){
+      return r.json().catch(function(){return null}).then(function(d){
+        if(!r.ok)throw new Error((d&&d.error)||('Chuyển thành miễn phí chưa được (lỗi '+r.status+')'));
+      });
+    })
       .then(function(){status('Đã chuyển '+name+' thành miễn phí ✓');return refresh()})
       .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
   });
