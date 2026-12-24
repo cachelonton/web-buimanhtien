@@ -312,7 +312,7 @@ function applyLyrics(song,parsed){
     lyricsBox.appendChild(div);
   });
   lyricsBox.scrollTop=0;
-  lyricsNote.textContent='Lời đồng bộ riêng của bài '+song.title+' · nguồn LRCLIB';
+  lyricsNote.textContent='nguồn LRCLIB';
   updateLyrics(ytReady?ytPlayer.getCurrentTime():0);
 }
 var playlistEl=document.getElementById('playlist'),songRows=[];
