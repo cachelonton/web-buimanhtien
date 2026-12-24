@@ -113,6 +113,7 @@ h1::after{right:0;animation-delay:.9s}
 .song-row.active .song-num{color:#fff;text-shadow:0 0 9px rgba(255,95,210,1)}
 .lyrics-note{margin-top:8px;font-size:11.5px;color:rgba(233,213,255,.55);text-align:left}
 .files-card{margin:16px 20px 0;padding:16px;border-radius:22px;background:linear-gradient(150deg,rgba(255,95,210,.16),rgba(76,29,149,.34));border:1px solid rgba(240,171,252,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);text-align:left}
+.paid-card{border-color:rgba(253,230,138,.6);background:linear-gradient(150deg,rgba(245,158,11,.18),rgba(76,29,149,.36))}
 .files-title{font-size:19px;font-weight:800;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.85)}
 .files-sub{font-size:12.5px;color:#e9d5ff;margin-top:3px}
 .file-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:264px;overflow-y:auto;scrollbar-width:none}
@@ -144,6 +145,32 @@ h1::after{right:0;animation-delay:.9s}
 .upload-progress{display:none;height:10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(240,171,252,.45);overflow:hidden;margin-top:10px}
 .upload-progress.show{display:block}
 .upload-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff5fd2,#a855f7,#67e8f9);box-shadow:0 0 14px rgba(255,95,210,.75);transition:width .25s ease}
+.file-price{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:800;color:#fde68a;background:rgba(245,158,11,.22);border:1px solid rgba(253,230,138,.55);border-radius:99px;padding:2px 8px}
+.file-dl.locked{background:linear-gradient(135deg,rgba(245,158,11,.95),rgba(236,72,153,.95));border:none;cursor:pointer;font-family:inherit}
+.pay-choice{display:flex;gap:8px;margin-top:10px}
+.pay-choice label{flex:1;text-align:center;cursor:pointer;border:1px solid rgba(240,171,252,.5);border-radius:11px;padding:10px 6px;font-size:13.5px;font-weight:700;color:#f5d0fe;background:rgba(0,0,0,.25)}
+.pay-choice input{display:none}
+.pay-choice label:has(input:checked){background:linear-gradient(135deg,rgba(255,95,210,.85),rgba(168,85,247,.85));color:#fff;box-shadow:0 0 14px rgba(255,95,210,.5)}
+.pay-fields{display:none}
+.pay-fields.show{display:block}
+.pay-fields input,.manage-box select,.manage-box input{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid rgba(240,171,252,.5);background:rgba(0,0,0,.3);color:#fff;border-radius:11px;padding:10px 12px;font-size:13.5px;font-family:inherit;outline:none}
+.manage-box{margin-top:14px;border-top:1px dashed rgba(216,180,254,.35);padding-top:12px}
+.manage-title{font-size:13.5px;font-weight:800;color:#f5d0fe}
+.warn-note{font-size:12px;line-height:1.55;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(253,230,138,.4);border-radius:11px;padding:9px 11px;margin-top:10px}
+.unlock-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,4,28,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.unlock-overlay.show{display:flex}
+.unlock-box{width:min(400px,100%);box-sizing:border-box;border-radius:24px;padding:22px;background:linear-gradient(155deg,rgba(255,95,210,.28),rgba(76,29,149,.55));border:1px solid rgba(240,171,252,.65);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);color:#fff;text-align:center}
+.unlock-box h2{margin:0 0 6px;font-size:21px;color:#ffd7f2;text-shadow:0 0 14px rgba(255,95,210,.9)}
+.unlock-file{font-weight:700;word-break:break-all}
+.unlock-price{font-size:26px;font-weight:900;color:#fde68a;text-shadow:0 0 14px rgba(245,158,11,.8);margin:8px 0}
+.unlock-box p{font-size:13.5px;line-height:1.6;color:#f3e8ff;margin:8px 0}
+.unlock-box a{color:#ffd7f2;font-weight:800}
+.unlock-donate{display:block;text-decoration:none;color:#fff!important;font-weight:800;background:linear-gradient(135deg,#ff5fd2,#a855f7);border-radius:13px;padding:13px;margin:14px 0 4px;box-shadow:0 0 20px rgba(255,95,210,.6)}
+.unlock-box input{width:100%;box-sizing:border-box;margin-top:12px;border:1px solid rgba(240,171,252,.6);background:rgba(0,0,0,.35);color:#fff;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;outline:none;text-align:center}
+.unlock-actions{display:flex;gap:8px;margin-top:12px}
+.unlock-actions button{flex:1;border:none;cursor:pointer;color:#fff;font-weight:800;font-size:14px;font-family:inherit;border-radius:12px;padding:12px;background:linear-gradient(135deg,rgba(255,95,210,.95),rgba(168,85,247,.95));box-shadow:0 0 16px rgba(255,95,210,.5)}
+.unlock-actions button.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.unlock-msg{font-size:13px;color:#fecdd3;min-height:18px;margin-top:9px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:20;background:rgba(20,8,40,.92);border:1px solid rgba(255,143,216,.6);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s ease;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #yt-player{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
@@ -226,8 +253,8 @@ h1::after{right:0;animation-delay:.9s}
       <div id="yt-player"></div>
     </div>
     <div class="files-card" id="files-card">
-      <div class="files-title">📁 File</div>
-      <div class="files-sub">File t chia sẻ, bấm Tải xuống là lấy về máy</div>
+      <div class="files-title">📁 File miễn phí</div>
+      <div class="files-sub">File t chia sẻ miễn phí, bấm Tải xuống là lấy về máy</div>
       <div class="file-list" id="file-list"><div class="file-empty">Đang tải danh sách file…</div></div>
       <details class="upload-box">
         <summary>🔐 Chủ web: tải file lên</summary>
@@ -238,15 +265,54 @@ h1::after{right:0;animation-delay:.9s}
           <button class="upload-btn ghost" id="token-clear" type="button">Xóa khóa</button>
         </div>
         <label class="file-pick"><span id="file-pick-label">📤 Bấm để chọn file tải lên (tối đa 2 GB)</span><input type="file" id="file-input"></label>
+        <div class="pay-choice" role="radiogroup" aria-label="Kiểu file">
+          <label><input type="radio" name="pay-type" value="free" checked>🆓 Miễn phí</label>
+          <label><input type="radio" name="pay-type" value="paid">💰 Trả phí</label>
+        </div>
+        <div class="pay-fields" id="pay-fields">
+          <input type="number" id="pay-price" min="1000" step="1000" placeholder="Giá tiền VNĐ, ví dụ 20000">
+          <input type="text" id="pay-code" placeholder="Mã mở khóa tự đặt, ví dụ TIEN2026" autocomplete="off">
+        </div>
         <div class="upload-row">
           <button class="upload-btn" id="file-upload" type="button" style="flex:1">Tải lên</button>
         </div>
         <div class="upload-progress" id="upload-progress"><div class="upload-progress-fill" id="upload-progress-fill"></div></div>
         <div class="upload-status" id="upload-status"></div>
+        <div class="manage-box">
+          <div class="manage-title">✏️ Sửa giá / mã cho file đã up</div>
+          <select id="manage-file"><option value="">Đang tải danh sách file…</option></select>
+          <input type="number" id="manage-price" min="1000" step="1000" placeholder="Giá mới VNĐ, ví dụ 20000">
+          <input type="text" id="manage-code" placeholder="Mã mở khóa mới" autocomplete="off">
+          <div class="upload-row">
+            <button class="upload-btn" id="manage-paid" type="button" style="flex:1">Lưu trả phí</button>
+            <button class="upload-btn ghost" id="manage-free" type="button" style="flex:1">Chuyển miễn phí</button>
+          </div>
+        </div>
+        <p class="warn-note">⚠️ Đây là khóa mềm trên web tĩnh: người mua phải nhập đúng mã mới thấy nút tải trên web này, nhưng ai có link GitHub trực tiếp vẫn tải được file. Muốn khóa cứng tuyệt đối cần máy chủ riêng và cổng thanh toán.</p>
       </details>
+    </div>
+    <div class="files-card paid-card" id="paid-files-card">
+      <div class="files-title">💰 File trả phí</div>
+      <div class="files-sub">Donate qua ZyPage rồi nhập mã mở khóa để tải</div>
+      <div class="file-list" id="paid-file-list"><div class="file-empty">Đang tải danh sách file trả phí…</div></div>
     </div>
   </section>
 </main>
+<div class="unlock-overlay" id="unlock-overlay" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+  <div class="unlock-box">
+    <h2 id="unlock-title">🔒 File trả phí</h2>
+    <div class="unlock-file" id="unlock-file"></div>
+    <div class="unlock-price" id="unlock-price"></div>
+    <p>Donate đúng số tiền trên qua ZyPage, rồi nhắn chủ web ở Discord <a href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener">cachelonton</a> để nhận mã mở khóa.</p>
+    <a class="unlock-donate" href="https://zypage.com/tienlonton" target="_blank" rel="noopener">♥ Donate qua ZyPage</a>
+    <input type="text" id="unlock-code" placeholder="Nhập mã mở khóa" autocomplete="off">
+    <div class="unlock-actions">
+      <button type="button" id="unlock-btn">Mở khóa để tải</button>
+      <button type="button" class="ghost" id="unlock-close">Đóng</button>
+    </div>
+    <div class="unlock-msg" id="unlock-msg"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -442,6 +508,7 @@ setInterval(function(){
 },150);
 var GH_REPO='cachelonton/web-buimanhtien';
 var fileListEl=document.getElementById('file-list');
+var paidFileListEl=document.getElementById('paid-file-list');
 var uploadStatus=document.getElementById('upload-status');
 function fmtSize(n){
   if(n<1024)return n+' B';
@@ -463,12 +530,64 @@ function fileIcon(name){
   if(['js','html','css','py','java','json','yml','yaml'].indexOf(ext)>=0)return '💻';
   return '📄';
 }
+var paidConfig={};
+var currentFiles=[];
+function fmtPrice(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+function sha256Hex(text){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  });
+}
+function isUnlocked(name,hash){try{return localStorage.getItem('bmt-unlocked-'+name)===hash}catch(e){return false}}
+var unlockTarget=null;
+function openUnlock(f,paid){
+  unlockTarget={file:f,paid:paid};
+  document.getElementById('unlock-file').textContent=f.name;
+  document.getElementById('unlock-price').textContent=fmtPrice(paid.price);
+  document.getElementById('unlock-code').value='';
+  document.getElementById('unlock-msg').textContent='';
+  document.getElementById('unlock-overlay').classList.add('show');
+  setTimeout(function(){document.getElementById('unlock-code').focus()},80);
+}
+function closeUnlock(){document.getElementById('unlock-overlay').classList.remove('show');unlockTarget=null}
+document.getElementById('unlock-close').addEventListener('click',closeUnlock);
+document.getElementById('unlock-overlay').addEventListener('click',function(e){if(e.target===this)closeUnlock()});
+document.getElementById('unlock-btn').addEventListener('click',function(){
+  if(!unlockTarget)return;
+  var code=document.getElementById('unlock-code').value.trim();
+  var msg=document.getElementById('unlock-msg');
+  if(!code){msg.textContent='Nhập mã mở khóa trước đã nha';return}
+  sha256Hex(code).then(function(hash){
+    if(hash===unlockTarget.paid.hash){
+      try{localStorage.setItem('bmt-unlocked-'+unlockTarget.file.name,hash)}catch(e){}
+      closeUnlock();
+      renderFiles(currentFiles);
+      var t=document.getElementById('toast');t.textContent='Mở khóa thành công ✓ Bấm Tải xuống là lấy file về';t.classList.add('show');
+      setTimeout(function(){t.classList.remove('show')},2600);
+    }else{
+      msg.textContent='Mã chưa đúng, kiểm tra lại mã chủ web cấp nha';
+    }
+  }).catch(function(){msg.textContent='Trình duyệt chưa hỗ trợ kiểm tra mã, thử trình duyệt khác nha'});
+});
+document.getElementById('unlock-code').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('unlock-btn').click()});
 function renderFiles(files){
-  fileListEl.innerHTML='';
-  if(!files.length){
-    fileListEl.innerHTML='<div class="file-empty">Chưa có file nào</div>';
-    return;
+  currentFiles=files||[];
+  var sel=document.getElementById('manage-file');
+  if(sel){
+    sel.innerHTML='';
+    if(!currentFiles.length)sel.innerHTML='<option value="">Chưa có file nào</option>';
+    currentFiles.forEach(function(f){
+      var o=document.createElement('option');o.value=f.name;
+      o.textContent=f.name+(paidConfig[f.name]?(' · '+fmtPrice(paidConfig[f.name].price)):' · miễn phí');
+      sel.appendChild(o);
+    });
   }
+  fileListEl.innerHTML='';
+  paidFileListEl.innerHTML='';
+  var freeFiles=files.filter(function(f){return !(paidConfig[f.name]&&paidConfig[f.name].hash)});
+  var paidFiles=files.filter(function(f){return paidConfig[f.name]&&paidConfig[f.name].hash});
+  if(!freeFiles.length)fileListEl.innerHTML='<div class="file-empty">Chưa có file miễn phí nào</div>';
+  if(!paidFiles.length)paidFileListEl.innerHTML='<div class="file-empty">Chưa có file trả phí nào</div>';
   files.forEach(function(f){
     var row=document.createElement('div');row.className='file-row';
     var icon=document.createElement('span');icon.className='file-icon';icon.textContent=fileIcon(f.name);
@@ -476,10 +595,23 @@ function renderFiles(files){
     var nm=document.createElement('span');nm.className='file-name';nm.textContent=f.name;nm.title=f.name;
     var sz=document.createElement('span');sz.className='file-size';sz.textContent=fmtSize(f.size||0);
     info.appendChild(nm);info.appendChild(sz);
-    var dl=document.createElement('a');dl.className='file-dl';dl.textContent='Tải xuống';
-    dl.href=f.browser_download_url||f.download_url;dl.target='_blank';dl.rel='noopener';dl.setAttribute('download',f.name);
+    var paid=paidConfig[f.name];
+    var dl;
+    if(paid&&paid.hash&&!isUnlocked(f.name,paid.hash)){
+      var badge=document.createElement('span');badge.className='file-price';badge.textContent='💰 '+fmtPrice(paid.price);
+      info.appendChild(badge);
+      dl=document.createElement('button');dl.type='button';dl.className='file-dl locked';dl.textContent='🔒 Mở khóa để tải';
+      dl.addEventListener('click',function(){openUnlock(f,paid)});
+    }else{
+      if(paid&&paid.hash){
+        var badge2=document.createElement('span');badge2.className='file-price';badge2.textContent='✓ Đã mở khóa · '+fmtPrice(paid.price);
+        info.appendChild(badge2);
+      }
+      dl=document.createElement('a');dl.className='file-dl';dl.textContent='Tải xuống';
+      dl.href=f.browser_download_url||f.download_url;dl.target='_blank';dl.rel='noopener';dl.setAttribute('download',f.name);
+    }
     row.appendChild(icon);row.appendChild(info);row.appendChild(dl);
-    fileListEl.appendChild(row);
+    (paid&&paid.hash?paidFileListEl:fileListEl).appendChild(row);
   });
 }
 var GH_RELEASE_TAG='files';
@@ -506,7 +638,14 @@ function fetchReleaseAssets(releaseId,token){
   }
   return page(1);
 }
+function loadPaidConfig(){
+  return fetch('https://raw.githubusercontent.com/'+GH_REPO+'/main/paid-files.json?t='+Date.now())
+    .then(function(r){if(!r.ok)return {};return r.json()})
+    .then(function(data){paidConfig=(data&&typeof data==='object')?data:{};return paidConfig})
+    .catch(function(){paidConfig={};return paidConfig});
+}
 function loadFileList(){
+  loadPaidConfig().then(function(){
   fetch('https://api.github.com/repos/'+GH_REPO+'/releases/tags/'+GH_RELEASE_TAG+'?t='+Date.now(),{headers:ghHeaders()})
     .then(function(r){
       if(r.status===404)return null;
@@ -523,8 +662,9 @@ function loadFileList(){
       renderFiles(files);
     })
     .catch(function(){
-      fileListEl.innerHTML='<div class="file-empty">Chưa tải được danh sách file, thử tải lại trang nha</div>';
+      fileListEl.innerHTML='<div class="file-empty">Chưa tải được danh sách file, thử tải lại trang nha</div>';paidFileListEl.innerHTML='<div class="file-empty">Chưa tải được danh sách file trả phí</div>';
     });
+  });
 }
 loadFileList();
 var tokenInput=document.getElementById('gh-token');
@@ -622,6 +762,67 @@ function uploadAsset(releaseId,file,token){
     xhr.send(file);
   });
 }
+document.querySelectorAll('input[name="pay-type"]').forEach(function(r){
+  r.addEventListener('change',function(){
+    document.getElementById('pay-fields').classList.toggle('show',document.querySelector('input[name="pay-type"]:checked').value==='paid');
+  });
+});
+function savePaidConfig(token,mutate){
+  var api='https://api.github.com/repos/'+GH_REPO+'/contents/paid-files.json';
+  return fetch(api+'?ref=main&t='+Date.now(),{headers:ghHeaders(token)})
+    .then(function(r){
+      if(r.status===404)return {config:{},sha:null};
+      if(!r.ok)return ghError(r).then(function(e){throw e});
+      return r.json().then(function(data){
+        var config={};
+        try{config=JSON.parse(decodeURIComponent(escape(atob((data.content||'').replace(/\n/g,'')))))}catch(e){}
+        return {config:config,sha:data.sha};
+      });
+    })
+    .then(function(state){
+      mutate(state.config);
+      var body={message:'Cập nhật giá file trả phí',branch:'main',content:btoa(unescape(encodeURIComponent(JSON.stringify(state.config,null,2))))};
+      if(state.sha)body.sha=state.sha;
+      return fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHeaders(token)),body:JSON.stringify(body)});
+    })
+    .then(function(r){if(!r.ok)return ghError(r).then(function(e){throw e});return r.json()});
+}
+function applyPaidSetting(token,name,price,code){
+  if(price===null){
+    return savePaidConfig(token,function(config){delete config[name]});
+  }
+  return sha256Hex(code).then(function(hash){
+    return savePaidConfig(token,function(config){config[name]={price:price,hash:hash}});
+  });
+}
+function ownerToken(){
+  var token=(tokenInput.value.trim()||localStorage.getItem('bmt-gh-token')||'');
+  if(token)localStorage.setItem('bmt-gh-token',token);
+  return token;
+}
+function manageSave(paid){
+  var token=ownerToken();
+  var name=document.getElementById('manage-file').value;
+  if(!token){uploadStatus.textContent='Chưa có khóa GitHub, dán khóa ở trên trước nha m';return}
+  if(!name){uploadStatus.textContent='Chưa chọn file để sửa nha m';return}
+  var price=null,code='';
+  if(paid){
+    price=parseInt(document.getElementById('manage-price').value,10);
+    code=document.getElementById('manage-code').value.trim();
+    if(!price||price<1000){uploadStatus.textContent='Nhập giá từ 1.000đ trở lên nha m';return}
+    if(!code){uploadStatus.textContent='Đặt mã mở khóa cho file này nha m';return}
+  }
+  uploadStatus.textContent='Đang lưu cài đặt cho '+name+'…';
+  applyPaidSetting(token,name,price,code).then(function(){
+    uploadStatus.textContent=paid?('Đã đặt '+name+' giá '+fmtPrice(price)+' ✓ Nhớ cấp đúng mã cho người đã donate'):(name+' đã chuyển thành miễn phí ✓');
+    document.getElementById('manage-code').value='';
+    setTimeout(loadFileList,1200);
+  }).catch(function(err){
+    uploadStatus.textContent=(err&&err.message==='auth')?'Khóa GitHub sai hoặc chưa đủ quyền Contents: Read and write nha m':'Lưu cài đặt lỗi, kiểm tra mạng/khóa rồi thử lại nha m';
+  });
+}
+document.getElementById('manage-paid').addEventListener('click',function(){manageSave(true)});
+document.getElementById('manage-free').addEventListener('click',function(){manageSave(false)});
 document.getElementById('file-upload').addEventListener('click',function(){
   var btn=this;
   var token=(tokenInput.value.trim()||localStorage.getItem('bmt-gh-token')||'');
@@ -630,6 +831,11 @@ document.getElementById('file-upload').addEventListener('click',function(){
   if(!file){uploadStatus.textContent='Chọn file trước đã m';return}
   if(file.size===0){uploadStatus.textContent='File này rỗng, chọn file khác nha m';return}
   if(file.size>=2*1024*1024*1024){uploadStatus.textContent='File '+fmtSize(file.size)+' lớn quá, GitHub cho tối đa dưới 2 GB/file thôi m';return}
+  var isPaid=document.querySelector('input[name="pay-type"]:checked').value==='paid';
+  var payPrice=isPaid?parseInt(document.getElementById('pay-price').value,10):null;
+  var payCode=isPaid?document.getElementById('pay-code').value.trim():'';
+  if(isPaid&&(!payPrice||payPrice<1000)){uploadStatus.textContent='Nhập giá từ 1.000đ trở lên cho file trả phí nha m';return}
+  if(isPaid&&!payCode){uploadStatus.textContent='Đặt mã mở khóa cho file trả phí nha m';return}
   localStorage.setItem('bmt-gh-token',token);
   btn.disabled=true;
   hideUploadProgress();
@@ -652,8 +858,12 @@ document.getElementById('file-upload').addEventListener('click',function(){
     uploadStatus.textContent='Đang tải lên '+file.name+' ('+fmtSize(file.size)+'): 0%…';
     return uploadAsset(release.id,file,token);
   }).then(function(){
+    uploadStatus.textContent='Tải file xong, đang lưu cài đặt '+(isPaid?('trả phí '+fmtPrice(payPrice)):'miễn phí')+'…';
+    return applyPaidSetting(token,file.name,payPrice,payCode);
+  }).then(function(){
     setUploadProgress(100);
-    uploadStatus.textContent='Tải lên xong 100% ✓ File đã có trong danh sách, người khác tải được rồi';
+    uploadStatus.textContent='Tải lên xong 100% ✓ '+(isPaid?('File trả phí '+fmtPrice(payPrice)+' đã lên web, người mua donate rồi nhập mã mới tải được'):'File miễn phí đã có trong danh sách, người khác tải được rồi');
+    document.getElementById('pay-code').value='';
     fileInput.value='';
     document.getElementById('file-pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 2 GB)';
     loadFileList();
