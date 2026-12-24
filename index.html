@@ -805,9 +805,42 @@ setInterval(function(){
         .sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
     });
   }
+  /* Trang thai mo khoa gan rieng tung tai khoan tren trinh duyet nay:
+     tai khoan A mo khoa khong lam tai khoan B hay khach duoc mo san,
+     quay lai A thi van mo nhu cu. Khoa cu dang dung chung (bmt-unlock:<ten>
+     va bmt-code:<ten>) bi xoa de khong ro sang tai khoan khac. */
+  function accountKey(){return window.__bmtAccountKey||'guest'}
+  function unlockKey(name){return 'bmt-unlock:v2:'+encodeURIComponent(accountKey())+':'+name}
+  function codeKey(name){return 'bmt-code:v2:'+encodeURIComponent(accountKey())+':'+name}
+  (function clearLegacyUnlock(){
+    try{
+      var doomed=[];
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k&&((k.indexOf('bmt-unlock:')===0&&k.indexOf('bmt-unlock:v2:')!==0)||
+               (k.indexOf('bmt-code:')===0&&k.indexOf('bmt-code:v2:')!==0)))doomed.push(k);
+      }
+      doomed.forEach(function(k){localStorage.removeItem(k)});
+    }catch(e){}
+  })();
+  function clearUnlockForFile(name){
+    try{
+      var doomed=[];
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);if(!k)continue;
+        ['bmt-unlock:v2:','bmt-code:v2:'].forEach(function(prefix){
+          if(k.indexOf(prefix)!==0)return;
+          var rest=k.slice(prefix.length),sep=rest.indexOf(':');
+          if(sep>=0&&rest.slice(sep+1)===name)doomed.push(k);
+        });
+      }
+      doomed.forEach(function(k){localStorage.removeItem(k)});
+    }catch(e){}
+  }
   function isUnlocked(asset){
+    if(window.__bmtAccountReady===false)return false;
     var cfg=paidCfg[asset.name];
-    return cfg&&cfg.hash&&localStorage.getItem('bmt-unlock:'+asset.name)===cfg.hash;
+    return cfg&&cfg.hash&&localStorage.getItem(unlockKey(asset.name))===cfg.hash;
   }
   function rowFor(asset,paid){
     var row=document.createElement('div');row.className='file-row';
@@ -828,7 +861,7 @@ setInterval(function(){
     }else if(FILE_PROXY_URL&&paid){
       var pb=document.createElement('button');pb.type='button';pb.className='file-btn';pb.textContent='Tải xuống';
       pb.addEventListener('click',function(){
-        var code=localStorage.getItem('bmt-code:'+asset.name)||'';
+        var code=localStorage.getItem(codeKey(asset.name))||'';
         if(!code){openUnlock(asset);return}
         var f=document.createElement('form');f.method='POST';f.action=FILE_PROXY_URL.replace(/\/+$/,'')+'/download';f.target='_blank';
         [['name',asset.name],['code',code]].forEach(function(kv){
@@ -975,13 +1008,14 @@ setInterval(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeUnlock()});
   function tryUnlock(){
     if(!unlockTarget)return;
+    if(window.__bmtAccountReady===false){showToast('Đang kiểm tra đăng nhập, chờ một chút nha');return}
     var code=document.getElementById('unlock-code').value.trim();
     if(!code){showToast('Nhập mã mở khóa đã nha');return}
     var asset=unlockTarget,cfg=paidCfg[asset.name];
     sha256(code).then(function(hash){
       if(cfg&&hash===cfg.hash){
-        localStorage.setItem('bmt-unlock:'+asset.name,hash);
-        localStorage.setItem('bmt-code:'+asset.name,code);
+        localStorage.setItem(unlockKey(asset.name),hash);
+        localStorage.setItem(codeKey(asset.name),code);
         closeUnlock();render();showToast('Mở khóa thành công, bấm Tải xuống nha');
       }else showToast('Mã chưa đúng, kiểm tra lại nha');
     }).catch(function(){showToast('Trình duyệt không hỗ trợ kiểm tra mã')});
@@ -1220,8 +1254,7 @@ setInterval(function(){
           throw new Error('Đã xóa file '+asset.name+' nhưng chưa gỡ được giá/mã trong paid-files.json: '+((err&&err.message)||'thử lại sau nha'));
         });
     }).then(function(){
-      localStorage.removeItem('bmt-unlock:'+asset.name);
-      localStorage.removeItem('bmt-code:'+asset.name);
+      clearUnlockForFile(asset.name);
       deletingFileName='';
       status('Đã xóa file '+asset.name+' ✓ Danh sách đã cập nhật');
       showToast('Đã xóa file '+asset.name+' ✓');
@@ -1400,9 +1433,15 @@ setInterval(function(){
   function isAdmin(user){
     return !!(user&&user.email&&ADMIN_EMAIL&&user.email.trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
   }
-  function renderUser(user){
+  function renderUser(user,accountReady){
     var logged=!!user,admin=isAdmin(user);
     window.__bmtIsAdmin=admin;
+    /* Danh tinh de gan trang thai mo khoa file tra phi theo tung tai khoan;
+       khach chua dang nhap la nhom rieng, khong thua huong mo khoa cua
+       tai khoan nao. accountReady=false luc moi mo trang, chua biet phien
+       dang nhap, de khong hien nham trang thai cua khach. */
+    window.__bmtAccountKey=user?('user:'+(user.id||(user.email||'').trim().toLowerCase())):'guest';
+    window.__bmtAccountReady=accountReady!==false;
     menuUser.classList.toggle('show',logged);
     menuAuth.style.display=logged?'none':'';
     if(logged)menuEmail.textContent=metaUsername(user)||user.email||'Tài khoản của bạn';
@@ -1469,7 +1508,7 @@ setInterval(function(){
       sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
         done();
         if(res.error){showMsg(friendlyError(res.error));return}
-        renderUser(res.data.user);
+        renderUser(res.data.user,true);
         showMsg('Đăng nhập thành công ✓ Chào '+email+'!',true);
         setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
       }).catch(function(err){done();showMsg(friendlyError(err))});
@@ -1493,7 +1532,7 @@ setInterval(function(){
           var finishSignup=function(){
             done();
             if(res.data&&res.data.session){
-              renderUser(user);
+              renderUser(user,true);
               showMsg('Tạo tài khoản thành công ✓ Chào '+username+'!',true);
               setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
             }else{
@@ -1505,7 +1544,7 @@ setInterval(function(){
             /* Ghi tên vào bảng profiles để giữ chỗ, không ai lấy trùng được. */
             sb.from('profiles').upsert({id:user.id,username:username,email:email},{onConflict:'id',ignoreDuplicates:true}).then(function(ins){
               if(ins.error&&(ins.error.code==='23505'||/duplicate|unique/i.test(ins.error.message||''))){
-                done();renderUser(user);
+                done();renderUser(user,true);
                 showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');
                 return;
               }
@@ -1518,21 +1557,21 @@ setInterval(function(){
   });
 
   menuLogout.addEventListener('click',function(){
-    function finish(){renderUser(null);document.getElementById('side-menu').classList.remove('open');document.getElementById('menu-backdrop').classList.remove('show');document.getElementById('menu-btn').classList.remove('open')}
+    function finish(){renderUser(null,true);document.getElementById('side-menu').classList.remove('open');document.getElementById('menu-backdrop').classList.remove('show');document.getElementById('menu-btn').classList.remove('open')}
     if(sb)sb.auth.signOut().then(finish).catch(finish);else finish();
   });
 
   setMode('login');
-  renderUser(null);
+  renderUser(null,!sb);
   if(sb){
     sb.auth.getSession().then(function(res){
       var session=res.data&&res.data.session;
       window.__bmtAccessToken=session?session.access_token:'';
-      renderUser(session?session.user:null);
+      renderUser(session?session.user:null,true);
     });
     sb.auth.onAuthStateChange(function(_event,session){
       window.__bmtAccessToken=session?session.access_token:'';
-      renderUser(session?session.user:null);
+      renderUser(session?session.user:null,true);
     });
   }
 })();
