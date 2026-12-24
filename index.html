@@ -735,6 +735,17 @@ setInterval(function(){
       .then(function(d){paidCfg=normalizeCfg(d)})
       .catch(function(){paidCfg={}});
   }
+  var downloadCounts={};
+  function loadDownloadCounts(){
+    return fetch('https://raw.githubusercontent.com/'+REPO+'/main/download-counts.json?t='+Date.now())
+      .then(function(r){if(!r.ok)return {};return r.json()})
+      .then(function(d){
+        downloadCounts={};
+        var src=(d&&d.files)||{};
+        Object.keys(src).forEach(function(k){downloadCounts[k]=Number(src[k])||0});
+      })
+      .catch(function(){downloadCounts={}});
+  }
   function loadSplitCfg(){
     return fetch('https://raw.githubusercontent.com/'+REPO+'/main/split-files.json?t='+Date.now())
       .then(function(r){if(!r.ok)return {};return r.json()})
@@ -843,10 +854,12 @@ setInterval(function(){
     var info=document.createElement('span');info.className='file-info';
     var name=document.createElement('span');name.className='file-name';name.textContent=asset.name;name.title=asset.name;
     var meta=document.createElement('span');meta.className='file-meta';
+    var downloads=(typeof asset.downloads==='number')?asset.downloads:(downloadCounts[asset.name]||0);
+    var dlText=' · ⬇ '+Number(downloads||0).toLocaleString('vi-VN')+' lượt tải';
     if(paid){
       var price=document.createElement('span');price.className='file-price';price.textContent=fmtPrice(paidCfg[asset.name].price);
-      meta.appendChild(price);meta.appendChild(document.createTextNode(' · '+fmtSize(asset.size)));
-    }else meta.textContent=fmtSize(asset.size);
+      meta.appendChild(price);meta.appendChild(document.createTextNode(' · '+fmtSize(asset.size)+dlText));
+    }else meta.textContent=fmtSize(asset.size)+dlText;
     info.appendChild(name);info.appendChild(meta);
     row.appendChild(icon);row.appendChild(info);
     if(paid&&!isUnlocked(asset)){
@@ -933,7 +946,7 @@ setInterval(function(){
        chi thanh canh bao chu khong lam mat toan bo danh sach. */
     listWarnings=[];
     function direct(){
-      return Promise.all([loadPaidCfg(),loadSplitCfg()]).then(loadAssets);
+      return Promise.all([loadPaidCfg(),loadSplitCfg(),loadDownloadCounts()]).then(loadAssets);
     }
     function viaProxy(){
       if(!FILE_PROXY_URL)return Promise.reject(new Error('no proxy'));
