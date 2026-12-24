@@ -14,8 +14,16 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;colo
 .overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(88,28,135,.35),rgba(30,10,60,.55) 60%,rgba(20,5,40,.75))}
 #particles{position:fixed;inset:0;z-index:2;pointer-events:none}
 .topbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:10px}
-.top-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:19px;cursor:pointer;line-height:1}
-.top-btn.loved{color:#ff5fa2}
+.top-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;line-height:0;display:flex;align-items:center;justify-content:center;padding:0}
+.top-btn svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 6px rgba(255,143,216,.8))}
+.top-btn .icon-heart{fill:none;stroke:#ffd7f2;stroke-width:2;stroke-linejoin:round}
+.top-btn.loved .icon-heart{fill:#ff5fa2;stroke:#ff8fd8}
+.top-btn .icon-sound{fill:#ffd7f2}
+.top-btn .sound-waves{fill:none;stroke:#ffd7f2;stroke-width:2;stroke-linecap:round}
+.top-btn .sound-off{display:none;fill:none;stroke:#ffd7f2;stroke-width:2.2;stroke-linecap:round}
+.top-btn.muted .sound-waves{display:none}
+.top-btn.muted .sound-off{display:block}
+.top-btn:active{transform:scale(.94)}
 .stage{position:relative;z-index:5;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
 .card{width:min(420px,100%);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:28px;overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(255,95,210,.18);text-align:center;padding-bottom:24px;animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -76,8 +84,14 @@ h1::after{right:0;animation-delay:.9s}
 .progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#e879f9,#f5d0fe)}
 .progress-dot{width:19px;height:19px;border-radius:50%;background:#fff;position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(240,171,252,.95)}
 .controls{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:26px}
-.ctrl{width:44px;height:44px;border:none;background:none;color:#f0abfc;font-size:24px;cursor:pointer;line-height:1;text-shadow:0 0 12px rgba(232,121,249,.9)}
-.ctrl.play{width:66px;height:66px;border-radius:50%;font-size:25px;color:#4a044e;background:linear-gradient(145deg,#f5d0fe,#e879f9);box-shadow:0 0 26px rgba(232,121,249,.75);text-shadow:none}
+.ctrl{width:48px;height:48px;border:none;background:none;color:#f0abfc;cursor:pointer;line-height:0;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%}
+.ctrl svg{width:30px;height:30px;flex:none;fill:#f0abfc;filter:drop-shadow(0 0 9px rgba(232,121,249,.95))}
+.ctrl:hover svg{fill:#ffd7f2}
+.ctrl.play{width:66px;height:66px;border-radius:50%;background:linear-gradient(145deg,#f5d0fe,#e879f9);box-shadow:0 0 26px rgba(232,121,249,.75),inset 0 1px 0 rgba(255,255,255,.8)}
+.ctrl.play svg{width:30px;height:30px;fill:#4a044e;filter:none}
+.ctrl.play .icon-pause{display:none}
+.ctrl.play.is-playing .icon-play{display:none}
+.ctrl.play.is-playing .icon-pause{display:block}
 .ctrl:active{transform:scale(.94)}
 .lyrics{position:relative;margin-top:18px;text-align:left;height:168px;overflow-y:auto;scrollbar-width:none;padding:56px 4px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
 .lyrics::-webkit-scrollbar{display:none}
@@ -109,8 +123,8 @@ h1::after{right:0;animation-delay:.9s}
 <div class="overlay"></div>
 <canvas id="particles"></canvas>
 <header class="topbar">
-  <button class="top-btn" id="heart-btn" type="button" aria-label="Thả tim">♡</button>
-  <button class="top-btn" id="sound-btn" type="button" aria-label="Bật hoặc tắt tiếng nhạc">🔊</button>
+  <button class="top-btn" id="heart-btn" type="button" aria-label="Thả tim"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-heart" d="M12 20.7l-1.3-1.18C5.9 15.2 3 12.4 3 9.1 3 6.4 5 4.5 7.6 4.5c1.6 0 3.2.85 4.4 2.25 1.2-1.4 2.8-2.25 4.4-2.25C19 4.5 21 6.4 21 9.1c0 3.3-2.9 6.1-7.7 10.42L12 20.7z"/></svg></button>
+  <button class="top-btn" id="sound-btn" type="button" aria-label="Bật hoặc tắt tiếng nhạc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-sound" d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sound-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
 </header>
 <main class="stage">
   <section class="card">
@@ -166,9 +180,9 @@ h1::after{right:0;animation-delay:.9s}
         <span class="time" id="time-duration">2:55</span>
       </div>
       <div class="controls">
-        <button class="ctrl" id="btn-back" type="button" aria-label="Bài trước">⏮</button>
-        <button class="ctrl play" id="btn-play" type="button" aria-label="Phát hoặc dừng nhạc">▶</button>
-        <button class="ctrl" id="btn-fwd" type="button" aria-label="Bài tiếp theo">⏭</button>
+        <button class="ctrl" id="btn-back" type="button" aria-label="Bài trước"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="2.6" height="13" rx="1.3"/><path d="M19.5 5.8v12.4c0 .9-1 1.5-1.8 1L9 13a1.25 1.25 0 0 1 0-2l8.7-6.2c.8-.5 1.8.1 1.8 1z"/></svg></button>
+        <button class="ctrl play" id="btn-play" type="button" aria-label="Phát hoặc dừng nhạc"><svg class="icon-play" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L9.8 4.4C9 3.9 8 4.5 8 5.4z"/></svg><svg class="icon-pause" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></svg></button>
+        <button class="ctrl" id="btn-fwd" type="button" aria-label="Bài tiếp theo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.8v12.4c0 .9 1 1.5 1.8 1L15 13a1.25 1.25 0 0 0 0-2L6.3 4.8c-.8-.5-1.8.1-1.8 1z"/><rect x="16.9" y="5.5" width="2.6" height="13" rx="1.3"/></svg></button>
       </div>
       <div class="lyrics" id="lyrics" aria-hidden="true">
         <div class="lyric-line">-don me (ain't), -don me (yeah)</div>
@@ -205,7 +219,7 @@ h1::after{right:0;animation-delay:.9s}
 var toast=document.getElementById('toast'),toastTimer;
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200)}
 var heart=document.getElementById('heart-btn');
-function paintHeart(){var loved=localStorage.getItem('bmt-loved')==='1';heart.textContent=loved?'♥':'♡';heart.classList.toggle('loved',loved)}
+function paintHeart(){var loved=localStorage.getItem('bmt-loved')==='1';heart.classList.toggle('loved',loved)}
 paintHeart();
 heart.addEventListener('click',function(){
   var loved=localStorage.getItem('bmt-loved')==='1';
@@ -236,7 +250,7 @@ window.onYouTubeIframeAPIReady=function(){
     onReady:function(){ytReady=true;if(muted)ytPlayer.mute();tDur.textContent=fmt(ytPlayer.getDuration()||SONGS[currentSong].duration)},
     onStateChange:function(e){
       var playing=e.data===YT.PlayerState.PLAYING;
-      playerEl.classList.toggle('playing',playing);playBtn.textContent=playing?'⏸':'▶';
+      playerEl.classList.toggle('playing',playing);playBtn.classList.toggle('is-playing',playing);playBtn.setAttribute('aria-label',playing?'Tạm dừng nhạc':'Phát nhạc');
       if(e.data===YT.PlayerState.ENDED)loadSong(currentSong+1,true);
     }
   }});
@@ -255,7 +269,7 @@ document.getElementById('progress').addEventListener('click',function(e){
   if(!ytReady)return;var r=this.getBoundingClientRect();ytPlayer.seekTo(((e.clientX-r.left)/r.width)*ytPlayer.getDuration(),true);
 });
 document.getElementById('sound-btn').addEventListener('click',function(){
-  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  muted=!muted;this.classList.toggle('muted',muted);
   if(ytReady){if(muted)ytPlayer.mute();else ytPlayer.unMute()}
 });
 var lyricsBox=document.getElementById('lyrics'),lyricsNote=document.getElementById('lyrics-note');
