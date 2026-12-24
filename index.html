@@ -145,6 +145,74 @@ h1::after{right:0;animation-delay:.9s}
 .menu-arrow{margin-left:auto;color:#f0abfc;font-size:20px;line-height:1;text-shadow:0 0 8px rgba(232,121,249,.9)}
 #profile,#player{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){.menu-btn,.menu-btn span,.menu-backdrop,.side-menu,.menu-item{transition:none}}
+
+.files-card{margin:14px 20px 0;padding:14px;border-radius:20px;background:linear-gradient(150deg,rgba(255,95,210,.16),rgba(76,29,149,.34));border:1px solid rgba(240,171,252,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22);text-align:left;scroll-margin-top:76px}
+.files-head{display:flex;align-items:center;gap:9px}
+.files-head h2{font-size:17px;font-weight:800;color:#ffd7f2;text-shadow:0 0 10px rgba(255,95,210,.75)}
+.files-count{margin-left:auto;font-size:11px;font-weight:800;color:#f5d0fe;background:rgba(255,255,255,.12);border:1px solid rgba(240,171,252,.4);padding:3px 9px;border-radius:99px}
+.files-list{margin-top:10px;display:flex;flex-direction:column;gap:7px;max-height:238px;overflow-y:auto;scrollbar-width:none}
+.files-list::-webkit-scrollbar{display:none}
+.file-row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+.file-icon{width:36px;height:36px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(145deg,rgba(255,95,210,.4),rgba(124,58,237,.4))}
+.file-info{flex:1;min-width:0}
+.file-name{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta{display:block;font-size:11.5px;color:#d8ccff;margin-top:1px}
+.file-price{color:#fde68a;font-weight:800}
+.file-btn{flex:none;border:none;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:99px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 14px rgba(255,95,210,.45)}
+.file-btn:active{transform:scale(.95)}
+.files-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px 8px}
+.owner-card{margin:12px 20px 0;text-align:left}
+.owner-toggle{width:100%;border:1px solid rgba(240,171,252,.35);background:rgba(255,255,255,.08);color:#f5d0fe;font-family:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:99px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.owner-panel{display:none;margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(150deg,rgba(76,29,149,.42),rgba(30,10,60,.5));border:1px solid rgba(240,171,252,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.owner-panel.open{display:block}
+.owner-guide{font-size:12px;line-height:1.55;color:#e9d5ff}
+.owner-guide a{color:#f0abfc;font-weight:700}
+.owner-row{display:flex;gap:8px;margin-top:10px}
+.owner-input{flex:1;min-width:0;border:1px solid rgba(240,171,252,.4);background:rgba(20,8,40,.55);color:#fff;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none}
+.owner-input::placeholder{color:rgba(233,213,255,.5)}
+.owner-btn{flex:none;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 14px rgba(255,95,210,.4)}
+.owner-btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+.owner-btn:active{transform:scale(.96)}
+.owner-pick{display:block;margin-top:10px;border:1.5px dashed rgba(240,171,252,.55);border-radius:14px;padding:13px 10px;text-align:center;font-size:13px;font-weight:700;color:#ffd7f2;cursor:pointer;background:rgba(255,95,210,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;gap:8px;margin-top:10px}
+.seg button{flex:1;border:1px solid rgba(240,171,252,.4);background:rgba(255,255,255,.08);color:#e9d5ff;font-family:inherit;font-size:13px;font-weight:800;padding:10px;border-radius:12px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,#ff5fd2,#a855f7);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(255,95,210,.45)}
+.paid-fields{display:none}
+.paid-fields.show{display:flex}
+.owner-upload{width:100%;margin-top:12px;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:15px;font-weight:800;padding:13px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 20px rgba(255,95,210,.5)}
+.owner-upload:disabled{opacity:.55;cursor:wait}
+.up-progress{display:none;margin-top:10px;height:9px;border-radius:99px;background:rgba(233,213,255,.25);overflow:hidden}
+.up-progress.show{display:block}
+.up-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff5fd2,#c084fc);transition:width .2s ease}
+.owner-status{display:none;margin-top:9px;font-size:12.5px;line-height:1.5;color:#f5d0fe;text-align:center}
+.owner-status.show{display:block}
+.owner-sub{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;color:#ffd7f2}
+select.owner-input{appearance:none}
+.owner-warn{margin-top:12px;font-size:11px;line-height:1.5;color:rgba(233,213,255,.6)}
+.unlock-backdrop{position:fixed;inset:0;z-index:30;background:rgba(12,4,30,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.unlock-backdrop.show{display:flex}
+.unlock-box{width:min(360px,100%);padding:22px 20px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.32),rgba(76,29,149,.72) 60%,rgba(30,10,60,.85));border:1px solid rgba(240,171,252,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(255,95,210,.3);text-align:center}
+.unlock-box h3{font-size:19px;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.8)}
+.unlock-file{margin-top:8px;font-size:13.5px;font-weight:700;word-break:break-all}
+.unlock-price{margin-top:4px;font-size:15px;font-weight:800;color:#fde68a}
+.unlock-note{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e9d5ff}
+.unlock-donate{display:block;margin-top:14px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 20px rgba(255,95,210,.55)}
+.unlock-row{display:flex;gap:8px;margin-top:12px}
+.unlock-close{margin-top:12px;border:none;background:none;color:#d8ccff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media (max-width:380px){.files-card,.owner-card{margin-left:14px;margin-right:14px}}
+
+.files-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.files-view #profile{display:none}
+body.files-view .files-screen{display:block}
+body.files-view .stage{align-items:flex-start;padding-top:76px}
+.files-back{border:1px solid rgba(240,171,252,.4);background:rgba(255,255,255,.1);color:#ffd7f2;font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;border-radius:99px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:14px}
+.files-back:active{transform:scale(.96)}
+.files-tabs{display:flex;gap:8px;margin-bottom:14px;padding:6px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(240,171,252,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.files-tabs button{flex:1;border:none;background:none;color:#e9d5ff;font-family:inherit;font-size:14px;font-weight:800;padding:11px 6px;border-radius:13px;cursor:pointer}
+.files-tabs button.on{background:linear-gradient(135deg,#ff5fd2,#a855f7);color:#fff;box-shadow:0 0 16px rgba(255,95,210,.5)}
+.files-screen .files-card{margin:0 0 14px}
+.files-screen .owner-card{margin:0}
+.files-screen .files-list{max-height:46svh}
 </style>
 </head>
 <body>
@@ -167,6 +235,8 @@ h1::after{right:0;animation-delay:.9s}
   <div class="menu-list">
     <button class="menu-item" type="button" data-target="profile"><span class="menu-icon">👤</span><span>Hồ sơ</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-target="player"><span class="menu-icon">🎵</span><span>Nhạc</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" data-file-tab="free"><span class="menu-icon">📁</span><span>File miễn phí</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>File trả phí</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
   </div>
@@ -239,7 +309,73 @@ h1::after{right:0;animation-delay:.9s}
       <div id="yt-player"></div>
     </div>
   </section>
+  <section class="files-screen" id="files-screen" aria-label="Mục File">
+    <button class="files-back" id="files-back" type="button">← Quay lại hồ sơ</button>
+    <div class="files-tabs">
+      <button type="button" id="tab-free" class="on">📁 File miễn phí</button>
+      <button type="button" id="tab-paid">💰 File trả phí</button>
+    </div>
+    <div class="files-card" id="files-free">
+      <div class="files-head"><h2>📁 File miễn phí</h2><span class="files-count" id="free-count">0 file</span></div>
+      <div class="files-list" id="free-list"><div class="files-empty">Đang tải danh sách…</div></div>
+    </div>
+    <div class="files-card" id="files-paid">
+      <div class="files-head"><h2>💰 File trả phí</h2><span class="files-count" id="paid-count">0 file</span></div>
+      <div class="files-list" id="paid-list"><div class="files-empty">Đang tải danh sách…</div></div>
+    </div>
+    <div class="owner-card">
+      <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
+      <div class="owner-panel" id="owner-panel">
+        <p class="owner-guide">Lần đầu cần khóa GitHub: vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → Generate new token (fine-grained) → chỉ kho <b>web-buimanhtien</b> → Contents: <b>Read and write</b> → dán khóa vào ô dưới. Khóa chỉ lưu trên trình duyệt của m. File tối đa <b>2 GB</b>.</p>
+        <div class="owner-row">
+          <input class="owner-input" id="gh-token" type="password" placeholder="Dán khóa GitHub" autocomplete="off">
+          <button class="owner-btn" id="token-save" type="button">Lưu khóa</button>
+          <button class="owner-btn ghost" id="token-del" type="button">Xóa</button>
+        </div>
+        <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 2 GB)</label>
+        <input id="file-input" type="file" hidden>
+        <div class="seg">
+          <button type="button" id="seg-free" class="on">🆓 Miễn phí</button>
+          <button type="button" id="seg-paid">💰 Trả phí</button>
+        </div>
+        <div class="owner-row paid-fields" id="paid-fields">
+          <input class="owner-input" id="up-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ, vd 20000">
+          <input class="owner-input" id="up-code" type="text" placeholder="Mã mở khóa tự đặt" autocomplete="off">
+        </div>
+        <button class="owner-upload" id="btn-upload" type="button">Tải lên</button>
+        <div class="up-progress" id="up-progress"><div class="up-bar" id="up-bar"></div></div>
+        <p class="owner-status" id="owner-status"></p>
+        <p class="owner-sub">✏️ Sửa giá / mã cho file đã up</p>
+        <div class="owner-row">
+          <select class="owner-input" id="edit-select"><option value="">— chọn file —</option></select>
+        </div>
+        <div class="owner-row">
+          <input class="owner-input" id="edit-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ mới">
+          <input class="owner-input" id="edit-code" type="text" placeholder="Mã mở khóa mới" autocomplete="off">
+        </div>
+        <div class="owner-row">
+          <button class="owner-btn" id="edit-save" type="button" style="flex:1">Lưu trả phí</button>
+          <button class="owner-btn ghost" id="edit-free" type="button" style="flex:1">Chuyển miễn phí</button>
+        </div>
+        <p class="owner-warn">Lưu ý: đây là khóa mềm trên web tĩnh, ai có link GitHub trực tiếp vẫn tải được. Muốn khóa cứng tuyệt đối cần máy chủ riêng/cổng thanh toán.</p>
+      </div>
+    </div>
+  </section>
 </main>
+<div class="unlock-backdrop" id="unlock-backdrop">
+  <div class="unlock-box" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+    <h3 id="unlock-title">🔒 Mở khóa để tải</h3>
+    <p class="unlock-file" id="unlock-file"></p>
+    <p class="unlock-price" id="unlock-price"></p>
+    <p class="unlock-note">Donate đúng số tiền qua ZyPage, rồi nhắn Discord <b>cachelonton</b> để nhận mã mở khóa.</p>
+    <a class="unlock-donate" href="https://zypage.com/tienlonton" target="_blank" rel="noopener">♥ Donate qua ZyPage</a>
+    <div class="unlock-row">
+      <input class="owner-input" id="unlock-code" type="text" placeholder="Nhập mã mở khóa" autocomplete="off">
+      <button class="owner-btn" id="unlock-btn" type="button">Mở khóa</button>
+    </div>
+    <button class="unlock-close" id="unlock-close" type="button">Đóng</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -467,6 +603,333 @@ setInterval(function(){
     });
   });
   sideMenu.querySelectorAll('a.menu-item').forEach(function(item){item.addEventListener('click',closeMenu)});
+})();
+</script>
+<script>
+(function(){
+  var REPO='cachelonton/web-buimanhtien';
+  var API='https://api.github.com/repos/'+REPO;
+  var MAX_SIZE=2*1024*1024*1024;
+  var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
+  var freeList=document.getElementById('free-list'),paidList=document.getElementById('paid-list');
+  var freeCount=document.getElementById('free-count'),paidCount=document.getElementById('paid-count');
+  var statusEl=document.getElementById('owner-status');
+  function status(msg){statusEl.textContent=msg||'';statusEl.classList.toggle('show',!!msg)}
+  function fmtSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'}
+  function fmtPrice(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+  function iconFor(name){
+    var ext=(name.split('.').pop()||'').toLowerCase();
+    if(['png','jpg','jpeg','gif','webp','svg'].indexOf(ext)>=0)return '🖼️';
+    if(['mp3','wav','ogg','flac','m4a'].indexOf(ext)>=0)return '🎵';
+    if(['mp4','mov','mkv','webm'].indexOf(ext)>=0)return '🎬';
+    if(['zip','rar','7z','tar','gz'].indexOf(ext)>=0)return '🗜️';
+    if(ext==='pdf')return '📕';
+    if(['xls','xlsx','csv'].indexOf(ext)>=0)return '📊';
+    if(['jar','apk','exe','msi'].indexOf(ext)>=0)return '📦';
+    if(['js','html','css','py','java','json','yml','yaml'].indexOf(ext)>=0)return '💻';
+    return '📄';
+  }
+  function sha256(text){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+    });
+  }
+  function normalizeCfg(data){
+    var out={};
+    if(!data)return out;
+    var src=data.files||data;
+    if(Array.isArray(src)){src.forEach(function(it){if(it&&it.name)out[it.name]={price:it.price,hash:it.hash||it.codeHash}})}
+    else if(typeof src==='object'){Object.keys(src).forEach(function(k){var v=src[k]||{};out[k]={price:v.price,hash:v.hash||v.codeHash}})}
+    return out;
+  }
+  function loadPaidCfg(){
+    return fetch('https://raw.githubusercontent.com/'+REPO+'/main/paid-files.json?t='+Date.now())
+      .then(function(r){if(!r.ok)return {};return r.json()})
+      .then(function(d){paidCfg=normalizeCfg(d)})
+      .catch(function(){paidCfg={}});
+  }
+  function loadAssets(){
+    return fetch(API+'/releases/tags/files')
+      .then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('api');return r.json()})
+      .then(function(rel){
+        if(!rel){assets=[];return}
+        var all=[],page=1;
+        function next(){
+          return fetch(rel.assets_url+'?per_page=100&page='+page)
+            .then(function(r){if(!r.ok)throw new Error('api');return r.json()})
+            .then(function(items){
+              all=all.concat(items);
+              if(items.length===100){page++;return next()}
+              assets=all.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+            });
+        }
+        return next();
+      });
+  }
+  function isUnlocked(asset){
+    var cfg=paidCfg[asset.name];
+    return cfg&&cfg.hash&&localStorage.getItem('bmt-unlock:'+asset.name)===cfg.hash;
+  }
+  function rowFor(asset,paid){
+    var row=document.createElement('div');row.className='file-row';
+    var icon=document.createElement('span');icon.className='file-icon';icon.textContent=iconFor(asset.name);
+    var info=document.createElement('span');info.className='file-info';
+    var name=document.createElement('span');name.className='file-name';name.textContent=asset.name;name.title=asset.name;
+    var meta=document.createElement('span');meta.className='file-meta';
+    if(paid){
+      var price=document.createElement('span');price.className='file-price';price.textContent=fmtPrice(paidCfg[asset.name].price);
+      meta.appendChild(price);meta.appendChild(document.createTextNode(' · '+fmtSize(asset.size)));
+    }else meta.textContent=fmtSize(asset.size);
+    info.appendChild(name);info.appendChild(meta);
+    row.appendChild(icon);row.appendChild(info);
+    if(paid&&!isUnlocked(asset)){
+      var btn=document.createElement('button');btn.type='button';btn.className='file-btn';btn.textContent='🔒 Mở khóa';
+      btn.addEventListener('click',function(){openUnlock(asset)});
+      row.appendChild(btn);
+    }else{
+      var a=document.createElement('a');a.className='file-btn';a.textContent='Tải xuống';
+      a.href=asset.browser_download_url;a.target='_blank';a.rel='noopener';
+      row.appendChild(a);
+    }
+    return row;
+  }
+  function render(){
+    var free=assets.filter(function(a){return !paidCfg[a.name]});
+    var paid=assets.filter(function(a){return !!paidCfg[a.name]});
+    freeCount.textContent=free.length+' file';paidCount.textContent=paid.length+' file';
+    freeList.innerHTML='';paidList.innerHTML='';
+    if(!free.length)freeList.innerHTML='<div class="files-empty">Chưa có file nào</div>';
+    else free.forEach(function(a){freeList.appendChild(rowFor(a,false))});
+    if(!paid.length)paidList.innerHTML='<div class="files-empty">Chưa có file nào</div>';
+    else paid.forEach(function(a){paidList.appendChild(rowFor(a,true))});
+    var sel=document.getElementById('edit-select');
+    var cur=sel.value;sel.innerHTML='<option value="">— chọn file —</option>';
+    assets.forEach(function(a){
+      var o=document.createElement('option');o.value=a.name;
+      o.textContent=a.name+(paidCfg[a.name]?' · '+fmtPrice(paidCfg[a.name].price):' · miễn phí');
+      sel.appendChild(o);
+    });
+    sel.value=cur;
+  }
+  function refresh(){
+    return Promise.all([loadPaidCfg(),loadAssets()])
+      .then(render)
+      .catch(function(){
+        freeList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
+        paidList.innerHTML='<div class="files-empty">Chưa tải được danh sách, thử lại sau nha</div>';
+      });
+  }
+  /* Mở khóa */
+  var backdrop=document.getElementById('unlock-backdrop');
+  function openUnlock(asset){
+    unlockTarget=asset;
+    document.getElementById('unlock-file').textContent=asset.name;
+    document.getElementById('unlock-price').textContent=fmtPrice(paidCfg[asset.name].price);
+    document.getElementById('unlock-code').value='';
+    backdrop.classList.add('show');
+    setTimeout(function(){document.getElementById('unlock-code').focus()},80);
+  }
+  function closeUnlock(){backdrop.classList.remove('show');unlockTarget=null}
+  document.getElementById('unlock-close').addEventListener('click',closeUnlock);
+  backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeUnlock()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeUnlock()});
+  function tryUnlock(){
+    if(!unlockTarget)return;
+    var code=document.getElementById('unlock-code').value.trim();
+    if(!code){showToast('Nhập mã mở khóa đã nha');return}
+    var asset=unlockTarget,cfg=paidCfg[asset.name];
+    sha256(code).then(function(hash){
+      if(cfg&&hash===cfg.hash){
+        localStorage.setItem('bmt-unlock:'+asset.name,hash);
+        closeUnlock();render();showToast('Mở khóa thành công, bấm Tải xuống nha');
+      }else showToast('Mã chưa đúng, kiểm tra lại nha');
+    }).catch(function(){showToast('Trình duyệt không hỗ trợ kiểm tra mã')});
+  }
+  document.getElementById('unlock-btn').addEventListener('click',tryUnlock);
+  document.getElementById('unlock-code').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock()});
+  /* Chủ web */
+  var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
+  toggle.addEventListener('click',function(){
+    var open=panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'🔐 Chủ web: tải file lên ▴':'🔐 Chủ web: tải file lên ▾';
+  });
+  var tokenInput=document.getElementById('gh-token');
+  if(localStorage.getItem('bmt-gh-token'))tokenInput.placeholder='Đã lưu khóa, dán khóa mới nếu muốn đổi';
+  document.getElementById('token-save').addEventListener('click',function(){
+    var t=tokenInput.value.trim();
+    if(!t){status('Dán khóa GitHub vào ô đã nha');return}
+    localStorage.setItem('bmt-gh-token',t);tokenInput.value='';
+    tokenInput.placeholder='Đã lưu khóa, dán khóa mới nếu muốn đổi';
+    status('Đã lưu khóa trên trình duyệt này ✓');
+  });
+  document.getElementById('token-del').addEventListener('click',function(){
+    localStorage.removeItem('bmt-gh-token');tokenInput.value='';tokenInput.placeholder='Dán khóa GitHub';
+    status('Đã xóa khóa khỏi trình duyệt này');
+  });
+  function token(){return localStorage.getItem('bmt-gh-token')||''}
+  var segFree=document.getElementById('seg-free'),segPaid=document.getElementById('seg-paid');
+  function setPaid(p){
+    uploadPaid=p;
+    segFree.classList.toggle('on',!p);segPaid.classList.toggle('on',p);
+    document.getElementById('paid-fields').classList.toggle('show',p);
+  }
+  segFree.addEventListener('click',function(){setPaid(false)});
+  segPaid.addEventListener('click',function(){setPaid(true)});
+  var fileInput=document.getElementById('file-input');
+  fileInput.addEventListener('change',function(){
+    var f=fileInput.files[0];
+    document.getElementById('pick-label').textContent=f?('📄 '+f.name+' · '+fmtSize(f.size)):'📤 Bấm để chọn file tải lên (tối đa 2 GB)';
+  });
+  function gh(path,opts){
+    opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'},opts.headers||{});
+    return fetch(API+path,opts).then(function(r){
+      if(r.status===401||r.status===403)throw new Error('Khóa GitHub sai hoặc chưa đủ quyền Contents: Read and write');
+      return r;
+    });
+  }
+  function ensureRelease(){
+    return gh('/releases/tags/files').then(function(r){
+      if(r.ok)return r.json();
+      if(r.status!==404)throw new Error('Không kiểm tra được mục phát hành, thử lại nha');
+      return gh('/releases',{method:'POST',body:JSON.stringify({tag_name:'files',name:'File chia sẻ'})})
+        .then(function(r2){if(!r2.ok)throw new Error('Không tạo được mục phát hành, kiểm tra lại khóa nha');return r2.json()});
+    });
+  }
+  function b64encodeUtf8(s){return btoa(unescape(encodeURIComponent(s)))}
+  function b64decodeUtf8(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+  function updatePaidCfg(mutator){
+    return gh('/contents/paid-files.json').then(function(r){
+      if(r.status===404)return {cfg:{},sha:null};
+      if(!r.ok)throw new Error('Không đọc được cấu hình giá/mã');
+      return r.json().then(function(d){return {cfg:normalizeCfg(JSON.parse(b64decodeUtf8(d.content))),sha:d.sha}});
+    }).then(function(state){
+      mutator(state.cfg);
+      var body={message:'Cập nhật giá/mã file trả phí',content:b64encodeUtf8(JSON.stringify({files:state.cfg},null,2))};
+      if(state.sha)body.sha=state.sha;
+      return gh('/contents/paid-files.json',{method:'PUT',body:JSON.stringify(body)});
+    }).then(function(r){
+      if(!r.ok)throw new Error('Lưu giá/mã chưa được, kiểm tra lại khóa nha');
+    });
+  }
+  function uploadAsset(release,file){
+    return new Promise(function(resolve,reject){
+      var xhr=new XMLHttpRequest();
+      var bar=document.getElementById('up-bar'),wrap=document.getElementById('up-progress');
+      wrap.classList.add('show');bar.style.width='0%';
+      xhr.open('POST','https://uploads.github.com/repos/'+REPO+'/releases/'+release.id+'/assets?name='+encodeURIComponent(file.name));
+      xhr.setRequestHeader('Authorization','Bearer '+token());
+      xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+      xhr.upload.onprogress=function(e){
+        if(!e.lengthComputable)return;
+        var pct=Math.round(e.loaded/e.total*100);
+        bar.style.width=pct+'%';
+        status('Đang tải lên '+pct+'% · '+fmtSize(e.loaded)+' / '+fmtSize(e.total)+' — giữ trang mở nha');
+      };
+      xhr.onload=function(){
+        wrap.classList.remove('show');
+        if(xhr.status>=200&&xhr.status<300)resolve();
+        else if(xhr.status===401||xhr.status===403)reject(new Error('Khóa GitHub sai hoặc chưa đủ quyền'));
+        else if(xhr.status===422)reject(new Error('File trùng tên chưa xóa được, thử lại nha'));
+        else reject(new Error('Tải lên chưa được (lỗi '+xhr.status+'), thử lại nha'));
+      };
+      xhr.onerror=function(){wrap.classList.remove('show');reject(new Error('Mất mạng khi tải lên, thử lại nha'))};
+      xhr.send(file);
+    });
+  }
+  var uploadBtn=document.getElementById('btn-upload');
+  uploadBtn.addEventListener('click',function(){
+    var file=fileInput.files[0];
+    if(!token()){status('Lưu khóa GitHub trước đã nha');return}
+    if(!file){status('Chọn file trước đã nha');return}
+    if(file.size===0){status('File rỗng, chọn file khác nha');return}
+    if(file.size>=MAX_SIZE){status('File phải dưới 2 GB nha');return}
+    var price=0,code='';
+    if(uploadPaid){
+      price=parseInt(document.getElementById('up-price').value,10)||0;
+      code=document.getElementById('up-code').value.trim();
+      if(price<1000){status('Giá tối thiểu 1.000đ nha');return}
+      if(!code){status('Đặt mã mở khóa đã nha');return}
+    }
+    uploadBtn.disabled=true;status('Đang chuẩn bị tải lên…');
+    var dup=assets.filter(function(a){return a.name===file.name})[0];
+    var chain=Promise.resolve();
+    if(dup){
+      status('File trùng tên, đang xóa bản cũ…');
+      chain=gh('/releases/assets/'+dup.id,{method:'DELETE'}).then(function(r){
+        if(!r.ok&&r.status!==404)throw new Error('Chưa xóa được file cũ trùng tên');
+      });
+    }
+    chain.then(ensureRelease)
+      .then(function(release){return uploadAsset(release,file)})
+      .then(function(){
+        if(uploadPaid){
+          return sha256(code).then(function(hash){
+            return updatePaidCfg(function(cfg){cfg[file.name]={price:price,hash:hash}});
+          });
+        }
+        return updatePaidCfg(function(cfg){delete cfg[file.name]});
+      })
+      .then(function(){
+        status('Tải lên xong ✓ File đã hiện trong danh sách');
+        fileInput.value='';document.getElementById('pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 2 GB)';
+        return refresh();
+      })
+      .catch(function(err){status(err.message||'Có lỗi, thử lại nha')})
+      .then(function(){uploadBtn.disabled=false});
+  });
+  document.getElementById('edit-save').addEventListener('click',function(){
+    var name=document.getElementById('edit-select').value;
+    var price=parseInt(document.getElementById('edit-price').value,10)||0;
+    var code=document.getElementById('edit-code').value.trim();
+    if(!token()){status('Lưu khóa GitHub trước đã nha');return}
+    if(!name){status('Chọn file cần sửa đã nha');return}
+    if(price<1000){status('Giá tối thiểu 1.000đ nha');return}
+    if(!code){status('Nhập mã mở khóa mới đã nha');return}
+    status('Đang lưu giá/mã…');
+    sha256(code).then(function(hash){
+      return updatePaidCfg(function(cfg){cfg[name]={price:price,hash:hash}});
+    }).then(function(){status('Đã lưu giá/mã cho '+name+' ✓');return refresh()})
+      .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
+  });
+  document.getElementById('edit-free').addEventListener('click',function(){
+    var name=document.getElementById('edit-select').value;
+    if(!token()){status('Lưu khóa GitHub trước đã nha');return}
+    if(!name){status('Chọn file cần chuyển đã nha');return}
+    status('Đang chuyển thành miễn phí…');
+    updatePaidCfg(function(cfg){delete cfg[name]})
+      .then(function(){status('Đã chuyển '+name+' thành miễn phí ✓');return refresh()})
+      .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
+  });
+
+  /* Màn hình File riêng */
+  var tabFree=document.getElementById('tab-free'),tabPaid=document.getElementById('tab-paid');
+  function setFileTab(tab){
+    var paid=tab==='paid';
+    tabFree.classList.toggle('on',!paid);tabPaid.classList.toggle('on',paid);
+    document.getElementById('files-free').style.display=paid?'none':'';
+    document.getElementById('files-paid').style.display=paid?'':'none';
+  }
+  function openFiles(tab){
+    document.body.classList.add('files-view');setFileTab(tab);window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function closeFiles(){document.body.classList.remove('files-view')}
+  tabFree.addEventListener('click',function(){setFileTab('free')});
+  tabPaid.addEventListener('click',function(){setFileTab('paid')});
+  document.getElementById('files-back').addEventListener('click',function(){closeFiles();window.scrollTo({top:0,behavior:'smooth'})});
+  document.querySelectorAll('[data-file-tab]').forEach(function(item){
+    item.addEventListener('click',function(){
+      document.getElementById('side-menu').classList.remove('open');
+      document.getElementById('menu-backdrop').classList.remove('show');
+      document.getElementById('menu-btn').classList.remove('open');
+      openFiles(item.getAttribute('data-file-tab'));
+    });
+  });
+  document.querySelectorAll('.menu-item[data-target]').forEach(function(item){
+    item.addEventListener('click',closeFiles);
+  });
+  setFileTab('free');
+  refresh();
 })();
 </script>
 </body>
