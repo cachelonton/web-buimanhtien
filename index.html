@@ -623,11 +623,32 @@ var playerEl=document.getElementById('player'),playBtn=document.getElementById('
 var fill=document.getElementById('progress-fill'),dot=document.getElementById('progress-dot');
 var tCur=document.getElementById('time-current'),tDur=document.getElementById('time-duration');
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+var autoPlayPending=true,userInteracted=false;
+function tryAutoPlay(){
+  if(!autoPlayPending||!ytReady||!ytPlayer)return;
+  applyVolume();
+  try{ytPlayer.playVideo()}catch(e){}
+}
+function firstGesture(e){
+  userInteracted=true;
+  if(e&&e.target&&e.target.closest&&e.target.closest('#btn-play'))return;
+  tryAutoPlay();
+}
+['pointerdown','touchstart','keydown'].forEach(function(ev){
+  document.addEventListener(ev,firstGesture,{capture:true,passive:true});
+});
+function stopAutoPlayWatch(){
+  autoPlayPending=false;
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){
+    document.removeEventListener(ev,firstGesture,{capture:true});
+  });
+}
 window.onYouTubeIframeAPIReady=function(){
-  ytPlayer=new YT.Player('yt-player',{videoId:SONGS[0].videoId,playerVars:{playsinline:1,rel:0},events:{
-    onReady:function(){ytReady=true;applyVolume();tDur.textContent=fmt(ytPlayer.getDuration()||SONGS[currentSong].duration)},
+  ytPlayer=new YT.Player('yt-player',{videoId:SONGS[0].videoId,playerVars:{playsinline:1,rel:0,autoplay:1},events:{
+    onReady:function(){ytReady=true;applyVolume();tDur.textContent=fmt(ytPlayer.getDuration()||SONGS[currentSong].duration);tryAutoPlay()},
     onStateChange:function(e){
       var playing=e.data===YT.PlayerState.PLAYING;
+      if(playing)stopAutoPlayWatch();
       playerEl.classList.toggle('playing',playing);playBtn.classList.toggle('is-playing',playing);playBtn.setAttribute('aria-label',playing?'Tạm dừng nhạc':'Phát nhạc');
       if(e.data===YT.PlayerState.ENDED)loadSong(currentSong+1,true);
     }
