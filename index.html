@@ -681,6 +681,10 @@ setInterval(function(){
 <script>
 (function(){
   var REPO='cachelonton/web-buimanhtien';
+  /* Dia chi dich vu giau link tren Railway, vd 'https://ten-gi-do.up.railway.app'.
+     De trong = tai truc tiep tu GitHub nhu cu. Dien vao la nut tai di qua Railway,
+     nguoi tai khong thay link GitHub, file tra phi duoc kiem tra ma tren may chu. */
+  var FILE_PROXY_URL='';
   var API='https://api.github.com/repos/'+REPO;
   var MAX_SIZE=95*1024*1024; /* GitHub Contents API toi da 100MB/file */
   var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
@@ -781,9 +785,22 @@ setInterval(function(){
       var btn=document.createElement('button');btn.type='button';btn.className='file-btn';btn.textContent='🔒 Mở khóa';
       btn.addEventListener('click',function(){openUnlock(asset)});
       row.appendChild(btn);
+    }else if(FILE_PROXY_URL&&paid){
+      var pb=document.createElement('button');pb.type='button';pb.className='file-btn';pb.textContent='Tải xuống';
+      pb.addEventListener('click',function(){
+        var code=localStorage.getItem('bmt-code:'+asset.name)||'';
+        if(!code){openUnlock(asset);return}
+        var f=document.createElement('form');f.method='POST';f.action=FILE_PROXY_URL.replace(/\/+$/,'')+'/download';f.target='_blank';
+        [['name',asset.name],['code',code]].forEach(function(kv){
+          var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i);
+        });
+        document.body.appendChild(f);f.submit();f.remove();
+      });
+      row.appendChild(pb);
     }else{
       var a=document.createElement('a');a.className='file-btn';a.textContent='Tải xuống';
-      a.href=asset.browser_download_url;a.target='_blank';a.rel='noopener';
+      a.href=FILE_PROXY_URL?FILE_PROXY_URL.replace(/\/+$/,'')+'/download?name='+encodeURIComponent(asset.name):asset.browser_download_url;
+      a.target='_blank';a.rel='noopener';
       row.appendChild(a);
     }
     return row;
@@ -838,6 +855,7 @@ setInterval(function(){
     sha256(code).then(function(hash){
       if(cfg&&hash===cfg.hash){
         localStorage.setItem('bmt-unlock:'+asset.name,hash);
+        localStorage.setItem('bmt-code:'+asset.name,code);
         closeUnlock();render();showToast('Mở khóa thành công, bấm Tải xuống nha');
       }else showToast('Mã chưa đúng, kiểm tra lại nha');
     }).catch(function(){showToast('Trình duyệt không hỗ trợ kiểm tra mã')});
