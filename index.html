@@ -440,6 +440,102 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
 .support-send:disabled{opacity:.5}
 .support-back{align-self:flex-start;border:1px solid rgba(240,171,252,.45);background:rgba(255,255,255,.1);color:#ffd7f2;font-family:inherit;font-weight:800;cursor:pointer;padding:7px 14px;border-radius:99px}
 @media (max-width:480px){.support-panel{right:12px;bottom:82px}.support-btn{right:14px;bottom:14px}}
+
+/* ===== Dieu khien app Acloud tu xa ===== */
+.acloud-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.acloud-view #profile,body.acloud-view .files-screen,body.acloud-view .auth-screen,body.acloud-view .topup-screen,body.acloud-view .admin-balance-screen,body.acloud-view .admin-stats-screen{display:none}
+body.acloud-view .acloud-screen{display:block}
+body.acloud-view .stage{align-items:flex-start;padding-top:76px}
+.acloud-note{margin-top:14px;padding:12px 13px;border-radius:15px;background:linear-gradient(135deg,rgba(255,95,210,.18),rgba(88,101,242,.18));border:1px solid rgba(240,171,252,.45);font-size:12.5px;line-height:1.65;color:#f5d0fe}
+.acloud-note b{color:#fff}
+.acloud-h{margin-top:20px;font-size:15px;font-weight:900;color:#ffd7f2}
+.acloud-warn{margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.55);font-size:12.5px;line-height:1.6;color:#fde68a}
+.ac-devices{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.ac-device{padding:13px;border-radius:17px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);cursor:pointer;transition:border-color .15s,background .15s,transform .15s;text-align:left}
+.ac-device:active{transform:scale(.99)}
+.ac-device.selected{border-color:#f0abfc;background:linear-gradient(140deg,rgba(255,95,210,.22),rgba(124,58,237,.22));box-shadow:0 0 20px rgba(255,95,210,.3)}
+.ac-device-top{display:flex;align-items:center;gap:9px}
+.ac-device-name{flex:1;min-width:0;font-size:15px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-badge{flex:none;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px}
+.ac-badge.on{background:rgba(52,211,153,.22);border:1px solid rgba(110,231,183,.65);color:#a7f3d0}
+.ac-badge.off{background:rgba(148,163,184,.2);border:1px solid rgba(203,213,225,.45);color:#e2e8f0}
+.ac-device-meta{margin-top:7px;font-size:12.5px;line-height:1.65;color:#e9d5ff}
+.ac-device-meta b{color:#fff}
+.ac-remote-on{color:#6ee7b7;font-weight:900}
+.ac-remote-off{color:#fca5a5;font-weight:900}
+.ac-addr-row{display:flex;align-items:center;gap:9px;margin-top:9px;padding:10px 11px;border-radius:13px;background:rgba(20,8,40,.5);border:1px solid rgba(240,171,252,.3)}
+.ac-addr-text{flex:1;min-width:0}
+.ac-addr-text small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;color:#f0abfc}
+.ac-addr-text strong{display:block;margin-top:2px;font-size:14px;font-weight:900;color:#fff;word-break:break-all}
+.ac-copy{flex:none;border:1px solid rgba(240,171,252,.65);background:rgba(255,95,210,.16);color:#ffd7f2;font-family:inherit;font-size:12px;font-weight:900;padding:8px 12px;border-radius:99px;cursor:pointer}
+.ac-copy:active{transform:scale(.94)}
+.ac-tabs{display:flex;gap:7px;margin-top:18px;padding:6px;border-radius:17px;background:rgba(255,255,255,.09);border:1px solid rgba(240,171,252,.35);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ac-tabs::-webkit-scrollbar{display:none}
+.ac-tabs button{flex:none;border:none;background:none;color:#e9d5ff;font-family:inherit;font-size:13px;font-weight:800;padding:10px 13px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.ac-tabs button.on{background:linear-gradient(135deg,#ff5fd2,#a855f7);color:#fff;box-shadow:0 0 16px rgba(255,95,210,.5)}
+.ac-panel{display:none}
+.ac-panel.on{display:block;animation:rise .35s ease both}
+.ac-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ac-stat{padding:12px 10px;border-radius:16px;text-align:center;background:linear-gradient(130deg,rgba(255,95,210,.24),rgba(124,58,237,.28));border:1px solid rgba(240,171,252,.42)}
+.ac-stat small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#f5d0fe;text-transform:uppercase}
+.ac-stat strong{display:block;margin-top:3px;font-size:16px;font-weight:900;color:#fff;word-break:break-word}
+.ac-actions{display:grid;grid-template-columns:1fr .85fr 1.25fr;gap:8px;margin-top:14px}
+.ac-act{border:1px solid rgba(255,255,255,.35);cursor:pointer;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:13px 4px;border-radius:14px;transition:transform .15s,opacity .15s;line-height:1.35}
+.ac-act:active{transform:scale(.96)}
+.ac-act:disabled{opacity:.42;cursor:not-allowed}
+.ac-act.start{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 0 16px rgba(52,211,153,.4)}
+.ac-act.stop{background:linear-gradient(135deg,#dc2626,#fb7185);box-shadow:0 0 16px rgba(251,113,133,.4)}
+.ac-act.restart{background:linear-gradient(135deg,#f59e0b,#ff5fd2);box-shadow:0 0 16px rgba(245,158,11,.45)}
+.ac-big-btn{width:100%;margin-top:14px;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:15px;font-weight:800;padding:14px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 22px rgba(255,95,210,.5)}
+.ac-big-btn:disabled{opacity:.45;cursor:not-allowed}
+.ac-big-btn:active{transform:scale(.98)}
+.ac-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.ac-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-align:left}
+.ac-item.current{border-color:#f0abfc;background:linear-gradient(140deg,rgba(255,95,210,.2),rgba(124,58,237,.2))}
+.ac-item-info{flex:1;min-width:0}
+.ac-item-info strong{display:block;font-size:14px;color:#fff;word-break:break-word}
+.ac-item-info span{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:#d8ccff;word-break:break-word}
+.ac-item-btn{flex:none;border:1px solid rgba(240,171,252,.6);background:rgba(255,95,210,.18);color:#ffd7f2;font-family:inherit;font-size:12.5px;font-weight:900;padding:9px 13px;border-radius:99px;cursor:pointer}
+.ac-item-btn:active{transform:scale(.95)}
+.ac-item-btn:disabled{opacity:.42;cursor:not-allowed}
+.ac-item-btn.danger{border-color:rgba(248,113,113,.65);background:rgba(239,68,68,.18);color:#fecaca}
+.ac-item-btn.good{border-color:rgba(110,231,183,.65);background:rgba(52,211,153,.18);color:#a7f3d0}
+.ac-tag{flex:none;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;background:linear-gradient(135deg,#ff5fd2,#a855f7);color:#fff}
+.ac-console-row{display:flex;gap:8px;margin-top:9px}
+.ac-console-row .topup-input{margin-top:0;flex:1;min-width:0}
+.ac-console-row button{flex:none;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:0 19px;border-radius:13px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 16px rgba(255,95,210,.45)}
+.ac-console-row button:disabled{opacity:.45;cursor:not-allowed}
+.ac-hint{margin-top:7px;font-size:12px;line-height:1.55;color:rgba(233,213,255,.8)}
+.ac-log{margin-top:10px;max-height:280px;overflow:auto;background:rgba(10,4,26,.75);border:1px solid rgba(240,171,252,.35);border-radius:14px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:#e9d5ff;white-space:pre-wrap;word-break:break-word;text-align:left;scrollbar-width:thin}
+.ac-cmd{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);text-align:left}
+.ac-cmd-top{display:flex;align-items:center;gap:9px}
+.ac-cmd-top strong{flex:1;min-width:0;font-size:13.5px;color:#fff;word-break:break-word}
+.ac-pill{flex:none;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;border:1px solid}
+.ac-pill.pending{color:#fde68a;border-color:rgba(251,191,36,.6);background:rgba(245,158,11,.16)}
+.ac-pill.running{color:#bae6fd;border-color:rgba(125,211,252,.6);background:rgba(56,189,248,.16)}
+.ac-pill.done{color:#a7f3d0;border-color:rgba(110,231,183,.6);background:rgba(52,211,153,.16)}
+.ac-pill.error{color:#fecaca;border-color:rgba(248,113,113,.6);background:rgba(239,68,68,.16)}
+.ac-pill.expired{color:#e2e8f0;border-color:rgba(203,213,225,.45);background:rgba(148,163,184,.16)}
+.ac-cmd-meta{margin-top:4px;font-size:11.5px;color:#d8ccff;line-height:1.55}
+.ac-cmd-result{margin-top:7px;padding:9px 11px;border-radius:11px;background:rgba(20,8,40,.55);border:1px solid rgba(240,171,252,.28);font-size:12.5px;line-height:1.6;color:#f5d0fe;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;text-align:left}
+.ac-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ac-choice{border:1px solid rgba(240,171,252,.42);background:rgba(255,255,255,.09);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;padding:12px 6px;border-radius:14px;cursor:pointer;line-height:1.4;transition:transform .15s,opacity .15s}
+.ac-choice:active{transform:scale(.96)}
+.ac-choice.on{background:linear-gradient(135deg,#ff5fd2,#a855f7);border-color:rgba(255,255,255,.65);box-shadow:0 0 16px rgba(255,95,210,.5)}
+.ac-choice:disabled{opacity:.45;cursor:not-allowed}
+.ac-choice small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#f5d0fe}
+.ac-select{width:100%;box-sizing:border-box;margin-top:9px;border:1px solid rgba(240,171,252,.45);background:rgba(20,8,40,.85);color:#fff;border-radius:13px;padding:12px 14px;font-family:inherit;font-size:14.5px;font-weight:700;outline:none}
+.ac-select:focus{border-color:#f0abfc;box-shadow:0 0 0 3px rgba(255,95,210,.25)}
+.ac-switch-row{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.ac-switch-row .ac-item-info strong{font-size:14px}
+.ac-switch{flex:none;width:56px;height:32px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(148,163,184,.35);cursor:pointer;position:relative;transition:background .18s;padding:0}
+.ac-switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:left .18s}
+.ac-switch.on{background:linear-gradient(135deg,#ff5fd2,#a855f7)}
+.ac-switch.on::after{left:27px}
+.ac-switch:disabled{opacity:.45;cursor:not-allowed}
+.ac-player{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+.ac-player-avatar{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;background:linear-gradient(145deg,#ff7ad9,#7c3aed);color:#fff}
+.ac-player strong{font-size:14px;color:#fff;word-break:break-all}
 </style>
 </head>
 <body>
@@ -470,6 +566,7 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
     <button class="menu-item" type="button" data-file-tab="free"><span class="menu-icon">📁</span><span>Miễn phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>Trả phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-topup"><span class="menu-icon">💳</span><span>Nạp tiền</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" id="menu-acloud"><span class="menu-icon">📱</span><span>Điều khiển Acloud</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-admin-balance" hidden><span class="menu-icon">👑</span><span>Chỉnh số dư</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-admin-stats" hidden><span class="menu-icon">📊</span><span>Thống kê người dùng</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
@@ -776,6 +873,147 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
         <div class="admin-stats-list" id="admin-stats-topups"><div class="topup-empty">Đang tải…</div></div>
         <button class="topup-refresh" id="admin-stats-more" type="button" hidden>Xem thêm</button>
       </section>
+    </div>
+  </section>
+  <section class="acloud-screen" id="acloud-screen" aria-label="Điều khiển app Acloud từ xa">
+    <button class="files-back" id="acloud-back" type="button">← Quay lại hồ sơ</button>
+    <div class="topup-card">
+      <h2>📱 Điều khiển Acloud</h2>
+      <p class="topup-sub">Đăng nhập cùng Tài khoản Acloud với máy đang cài app là điều khiển được toàn bộ từ đây, không cần mã ghép nối.</p>
+      <div id="acloud-guest">
+        <p class="acloud-note">Bạn cần <b>đăng nhập Tài khoản Acloud</b> trước. Dùng đúng tài khoản đang đăng nhập trong app Acloud trên máy kia là thấy thiết bị của mình ngay.</p>
+        <button class="topup-login" id="acloud-login-btn" type="button">Đăng nhập / Tạo tài khoản</button>
+      </div>
+      <div id="acloud-main" hidden>
+        <p class="acloud-note">⚠️ Chỉ điều khiển được khi <b>app Acloud trên máy kia đang chạy, có mạng</b> và đã bật điều khiển từ xa trong app. Web <b>không bật app từ xa được</b> nếu app đang tắt.</p>
+        <p class="topup-msg" id="acloud-msg" role="status"></p>
+        <h3 class="acloud-h">📱 Thiết bị của bạn</h3>
+        <div class="ac-devices" id="acloud-devices"><div class="topup-empty">Đang tải thiết bị…</div></div>
+        <div id="acloud-control" hidden>
+          <div class="acloud-warn" id="acloud-control-warn" hidden></div>
+          <div class="ac-tabs" id="acloud-tabs" role="tablist" aria-label="Chức năng điều khiển Acloud">
+            <button type="button" data-ac-tab="overview" class="on">🏠 Tổng quan</button>
+            <button type="button" data-ac-tab="profiles">🗂️ Hồ sơ</button>
+            <button type="button" data-ac-tab="console">⌨️ Console</button>
+            <button type="button" data-ac-tab="players">👥 Người chơi</button>
+            <button type="button" data-ac-tab="tunnel">🌐 Tunnel &amp; PE</button>
+            <button type="button" data-ac-tab="plugins">🧩 Plugin</button>
+            <button type="button" data-ac-tab="templates">📦 Mẫu server</button>
+            <button type="button" data-ac-tab="settings">⚙️ Cài đặt</button>
+            <button type="button" data-ac-tab="ai">🤖 AI sửa lỗi</button>
+          </div>
+
+          <div class="ac-panel on" data-ac-panel="overview">
+            <div class="ac-stat-grid" id="acloud-overview-stats"></div>
+            <div id="acloud-overview-addrs"></div>
+            <div class="ac-actions">
+              <button class="ac-act start" id="acloud-btn-start" type="button">▶ Bắt đầu</button>
+              <button class="ac-act stop" id="acloud-btn-stop" type="button">⏹ Dừng</button>
+              <button class="ac-act restart" id="acloud-btn-restart" type="button">🔄 Khởi động lại</button>
+            </div>
+            <button class="topup-refresh" id="acloud-btn-refresh-state" type="button">↻ Yêu cầu app cập nhật dữ liệu ngay</button>
+            <p class="acloud-note">Trang tự làm mới mỗi 5 giây khi bạn đang mở màn hình này. Lệnh gửi đi thường được app nhận trong vài giây.</p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="profiles">
+            <h3 class="acloud-h">🗂️ Hồ sơ server</h3>
+            <div class="ac-list" id="acloud-profiles"><div class="topup-empty">Đang tải hồ sơ…</div></div>
+            <p class="acloud-warn" id="acloud-profiles-lock" hidden></p>
+            <h3 class="acloud-h">➕ Tạo hồ sơ mới từ mẫu</h3>
+            <label class="topup-label" for="acloud-create-template">Chọn mẫu server</label>
+            <select class="ac-select" id="acloud-create-template"></select>
+            <label class="topup-label" for="acloud-create-name">Tên hồ sơ mới</label>
+            <input class="topup-input" id="acloud-create-name" type="text" maxlength="60" autocomplete="off" placeholder="Vd: Server sinh tồn của Tiến">
+            <button class="ac-big-btn" id="acloud-btn-create-profile" type="button">➕ Tạo hồ sơ</button>
+            <p class="ac-hint">Hồ sơ mới được tạo ngay trong app trên máy kia. Tạo xong bạn chọn hồ sơ đó ở danh sách trên rồi bấm Bắt đầu.</p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="console">
+            <label class="topup-label" for="acloud-console-input">⌨️ Lệnh console Minecraft</label>
+            <div class="ac-console-row">
+              <input class="topup-input" id="acloud-console-input" type="text" maxlength="200" autocomplete="off" placeholder="Vd: say Xin chào mọi người">
+              <button id="acloud-btn-console" type="button">Gửi</button>
+            </div>
+            <p class="ac-hint"><span id="acloud-console-count">0</span>/200 ký tự · Nhập lệnh như khi gõ trong console của app. Server phải đang chạy thì lệnh mới có tác dụng.</p>
+            <h3 class="acloud-h">📜 Log gần nhất</h3>
+            <pre class="ac-log" id="acloud-log">Chưa có log.</pre>
+            <h3 class="acloud-h">🧾 Lệnh gần nhất</h3>
+            <div class="ac-list" id="acloud-commands"><div class="topup-empty">Chưa có lệnh nào.</div></div>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="players">
+            <h3 class="acloud-h">👥 Người chơi đang online</h3>
+            <div class="ac-list" id="acloud-players"><div class="topup-empty">Đang tải người chơi…</div></div>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="tunnel">
+            <h3 class="acloud-h">🌐 Chế độ tunnel (địa chỉ vào server)</h3>
+            <div class="ac-choice-grid" id="acloud-tunnel-modes">
+              <button type="button" class="ac-choice" data-ac-tunnel="off">🚫 Tắt tunnel<small>Chỉ vào bằng mạng nội bộ</small></button>
+              <button type="button" class="ac-choice" data-ac-tunnel="proxvn">🇻🇳 ProxVN<small>Java + PE qua ProxVN</small></button>
+              <button type="button" class="ac-choice" data-ac-tunnel="railway">🚂 Railway<small>Java qua Railway</small></button>
+              <button type="button" class="ac-choice" data-ac-tunnel="dual">🔀 Dual<small>Railway Java + ProxVN PE</small></button>
+            </div>
+            <div id="acloud-tunnel-addrs"></div>
+            <h3 class="acloud-h">📱 Minecraft PE (Bedrock)</h3>
+            <div class="ac-switch-row">
+              <div class="ac-item-info"><strong>Cho phép người chơi PE vào server</strong><span id="acloud-pe-state">App chưa báo trạng thái PE.</span></div>
+              <button class="ac-switch" id="acloud-pe-switch" type="button" aria-label="Bật hoặc tắt Minecraft PE"></button>
+            </div>
+            <p class="acloud-warn" id="acloud-pe-lock" hidden></p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="plugins">
+            <h3 class="acloud-h">🧩 Plugin đã cài</h3>
+            <div class="ac-list" id="acloud-plugins"><div class="topup-empty">Đang tải plugin…</div></div>
+            <p class="acloud-warn" id="acloud-plugins-lock" hidden></p>
+            <p class="acloud-note">📌 Cài plugin mới từ kho hiện làm trong app Acloud trên máy kia (mục kho plugin trong app). Trên web bạn bật/tắt và xóa plugin đã cài được.</p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="templates">
+            <h3 class="acloud-h">📦 Mẫu server có sẵn trong app</h3>
+            <div class="ac-list" id="acloud-templates"><div class="topup-empty">Đang tải mẫu server…</div></div>
+            <p class="ac-hint">Bấm “Tạo hồ sơ từ mẫu này” rồi đặt tên hồ sơ, app sẽ tạo hồ sơ mới theo mẫu đó.</p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="settings">
+            <h3 class="acloud-h">⚙️ Cài đặt app &amp; server</h3>
+            <label class="topup-label" for="acloud-set-heap">RAM cho server (heap)</label>
+            <select class="ac-select" id="acloud-set-heap">
+              <option value="1">1 GB</option>
+              <option value="2">2 GB</option>
+              <option value="3">3 GB</option>
+              <option value="4">4 GB</option>
+              <option value="6">6 GB</option>
+              <option value="8">8 GB</option>
+            </select>
+            <div class="ac-switch-row">
+              <div class="ac-item-info"><strong>Giữ màn hình sáng</strong><span>Tránh máy tắt màn hình làm server bị dừng.</span></div>
+              <button class="ac-switch" id="acloud-set-screen" type="button" aria-label="Bật hoặc tắt giữ màn hình sáng"></button>
+            </div>
+            <label class="topup-label" for="acloud-set-java">Phiên bản Java</label>
+            <select class="ac-select" id="acloud-set-java"></select>
+            <label class="topup-label" for="acloud-set-game">Phiên bản game (Paper)</label>
+            <select class="ac-select" id="acloud-set-game"></select>
+            <button class="ac-big-btn" id="acloud-btn-save-settings" type="button">💾 Lưu cài đặt</button>
+            <p class="ac-hint">Một số cài đặt (RAM, Java, phiên bản game) chỉ áp dụng khi khởi động lại server.</p>
+            <div class="ac-switch-row">
+              <div class="ac-item-info"><strong>Điều khiển từ xa</strong><span id="acloud-remote-state">App chưa báo trạng thái.</span></div>
+            </div>
+            <p class="ac-hint">Công tắc điều khiển từ xa chỉ bật/tắt được trong app trên máy kia, web chỉ xem trạng thái.</p>
+          </div>
+
+          <div class="ac-panel" data-ac-panel="ai">
+            <h3 class="acloud-h">🤖 AI sửa lỗi server</h3>
+            <p class="acloud-note">AI đọc log lỗi gần nhất trong app rồi gợi ý cách sửa. Kết quả hiện ngay tại đây sau khi app chạy xong.</p>
+            <p class="acloud-warn" id="acloud-ai-warn" hidden></p>
+            <button class="ac-big-btn" id="acloud-btn-ai" type="button">🤖 Chạy AI sửa lỗi</button>
+            <h3 class="acloud-h">📋 Kết quả gần nhất</h3>
+            <div id="acloud-ai-result"><div class="topup-empty">Chưa chạy AI sửa lỗi lần nào.</div></div>
+          </div>
+        </div>
+        <button class="topup-refresh" id="acloud-refresh" type="button">↻ Làm mới ngay</button>
+      </div>
     </div>
   </section>
 </main>
@@ -2886,6 +3124,820 @@ setInterval(function(){
     paint();
   });
   paint();
+})();
+</script>
+<script>
+(function(){
+  /* ===== Dieu khien app Acloud tu xa (cung tai khoan, khong ma ghep noi) =====
+     Web chi doc thiet bi cua chinh tai khoan dang dang nhap va gui lenh
+     cho thiet bi cua minh; quyen that nam o RLS phia Supabase
+     (auth.uid() = user_id, lenh chi gui duoc cho thiet bi cua minh).
+     App gui nhip + anh chup trang thai (state) va hoi lenh cho de chay.
+     Online = last_seen_at trong 45 giay. */
+  var menuItem=document.getElementById('menu-acloud');
+  var guestBox=document.getElementById('acloud-guest');
+  var mainBox=document.getElementById('acloud-main');
+  var msg=document.getElementById('acloud-msg');
+  var devicesEl=document.getElementById('acloud-devices');
+  var controlEl=document.getElementById('acloud-control');
+  var warnEl=document.getElementById('acloud-control-warn');
+  var overviewStats=document.getElementById('acloud-overview-stats');
+  var overviewAddrs=document.getElementById('acloud-overview-addrs');
+  var profilesEl=document.getElementById('acloud-profiles');
+  var profilesLock=document.getElementById('acloud-profiles-lock');
+  var createTemplate=document.getElementById('acloud-create-template');
+  var createName=document.getElementById('acloud-create-name');
+  var createBtn=document.getElementById('acloud-btn-create-profile');
+  var consoleInput=document.getElementById('acloud-console-input');
+  var consoleCount=document.getElementById('acloud-console-count');
+  var consoleBtn=document.getElementById('acloud-btn-console');
+  var logEl=document.getElementById('acloud-log');
+  var commandsEl=document.getElementById('acloud-commands');
+  var playersEl=document.getElementById('acloud-players');
+  var tunnelModes=document.getElementById('acloud-tunnel-modes');
+  var tunnelAddrs=document.getElementById('acloud-tunnel-addrs');
+  var peState=document.getElementById('acloud-pe-state');
+  var peSwitch=document.getElementById('acloud-pe-switch');
+  var peLock=document.getElementById('acloud-pe-lock');
+  var pluginsEl=document.getElementById('acloud-plugins');
+  var pluginsLock=document.getElementById('acloud-plugins-lock');
+  var templatesEl=document.getElementById('acloud-templates');
+  var setHeap=document.getElementById('acloud-set-heap');
+  var setScreen=document.getElementById('acloud-set-screen');
+  var setJava=document.getElementById('acloud-set-java');
+  var setGame=document.getElementById('acloud-set-game');
+  var saveSettingsBtn=document.getElementById('acloud-btn-save-settings');
+  var remoteState=document.getElementById('acloud-remote-state');
+  var aiWarn=document.getElementById('acloud-ai-warn');
+  var aiBtn=document.getElementById('acloud-btn-ai');
+  var aiResult=document.getElementById('acloud-ai-result');
+  var startBtn=document.getElementById('acloud-btn-start');
+  var stopBtn=document.getElementById('acloud-btn-stop');
+  var restartBtn=document.getElementById('acloud-btn-restart');
+  var refreshStateBtn=document.getElementById('acloud-btn-refresh-state');
+  if(!menuItem||!guestBox||!mainBox||!devicesEl||!controlEl)return;
+
+  var devices=[],commands=[],selectedId='',currentUserId='',poll=null;
+  var loading=false,sending=false,settingsDirty=false,settingsForDevice='';
+  var screenOn=false,templatesKey='',javaKey='',gameKey='';
+
+  function me(){return window.__bmtUser||null}
+  function sb(){return window.__bmtSupabase||null}
+  function esc(t){
+    return String(t==null?'':t).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function showMsg(text,ok){
+    msg.textContent=text||'';
+    msg.classList.toggle('show',!!text);
+    msg.classList.toggle('ok',!!ok);
+  }
+  function isMissingSql(err){
+    var m=String((err&&err.message)||err||'').toLowerCase();
+    var code=String((err&&err.code)||'');
+    return code==='PGRST205'||code==='42P01'
+      ||((m.indexOf('acloud_devices')>-1||m.indexOf('acloud_commands')>-1)
+        &&(m.indexOf('does not exist')>-1||m.indexOf('schema cache')>-1||m.indexOf('could not find')>-1));
+  }
+  function friendly(err){
+    if(isMissingSql(err))return '⚠️ Chủ web chưa bật điều khiển Acloud: cần chạy file sql-dieu-khien-acloud.sql trong Supabase (SQL Editor → dán toàn bộ file → Run) rồi quay lại đây nha.';
+    var m=String((err&&err.message)||err||'');
+    if(/fetch|network/i.test(m))return 'Mạng đang lỗi, kiểm tra kết nối rồi thử lại nha.';
+    if(/row-level security|permission denied/i.test(m))return 'Tài khoản này không có quyền với thiết bị đó. Đăng nhập đúng tài khoản trong app nha.';
+    return m||'Có lỗi rồi, thử lại sau nha.';
+  }
+  function deviceState(dev){
+    var s=dev&&dev.state;
+    if(typeof s==='string'){try{s=JSON.parse(s)}catch(e){s=null}}
+    return (s&&typeof s==='object')?s:{};
+  }
+  function isOnline(dev){
+    if(!dev||!dev.last_seen_at)return false;
+    var t=new Date(dev.last_seen_at).getTime();
+    return !isNaN(t)&&(Date.now()-t)<=45000;
+  }
+  function selectedDevice(){
+    for(var i=0;i<devices.length;i++)if(devices[i].id===selectedId)return devices[i];
+    return null;
+  }
+  function canSend(dev){return !!(dev&&isOnline(dev)&&dev.remote_enabled&&!sending)}
+  function serverRunning(dev){return !!dev&&dev.server_state!=='stopped'}
+  function stateLabel(s){
+    return {stopped:'⏹ Đã dừng',starting:'⏳ Đang khởi động',running:'🟢 Đang chạy',stopping:'⏳ Đang dừng'}[s]||('❔ '+(s||'Không rõ'));
+  }
+  function relTime(iso){
+    if(!iso)return 'chưa rõ';
+    var t=new Date(iso).getTime();if(isNaN(t))return 'chưa rõ';
+    var sec=Math.max(0,Math.floor((Date.now()-t)/1000));
+    if(sec<10)return 'vừa xong';
+    if(sec<60)return sec+' giây trước';
+    var min=Math.floor(sec/60);
+    if(min<60)return min+' phút trước';
+    var hr=Math.floor(min/60);
+    if(hr<24)return hr+' giờ trước';
+    return Math.floor(hr/24)+' ngày trước';
+  }
+  function absTime(iso){
+    try{return new Date(iso).toLocaleString('vi-VN')}catch(e){return ''}
+  }
+  function fmtUptime(sec){
+    sec=Math.floor(Number(sec)||0);if(sec<=0)return '—';
+    var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+    if(h>0)return h+' giờ '+m+' phút';
+    if(m>0)return m+' phút '+s+' giây';
+    return s+' giây';
+  }
+  function fmtSize(bytes){
+    var n=Number(bytes);if(!n||n<0)return '';
+    if(n<1024)return n+' B';
+    if(n<1024*1024)return (n/1024).toFixed(1)+' KB';
+    return (n/1024/1024).toFixed(1)+' MB';
+  }
+  function copyText(text,label){
+    function done(){showToast('Đã sao chép '+label)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done()}catch(e){showToast('Chưa sao chép được, bạn chép tay nha')}
+      ta.remove();
+    }
+  }
+  function addrRow(label,addr){
+    if(!addr)return '';
+    return '<div class="ac-addr-row"><div class="ac-addr-text"><small>'+esc(label)+'</small>'
+      +'<strong>'+esc(addr)+'</strong></div>'
+      +'<button class="ac-copy" type="button" data-ac-copy="'+esc(addr)+'">Sao chép</button></div>';
+  }
+  function javaAddr(dev,st){
+    return (st.tunnel&&st.tunnel.javaAddress)||dev.join_address||'';
+  }
+  function peAddr(dev,st){
+    return (st.tunnel&&st.tunnel.peAddress)||'';
+  }
+  function currentProfileName(dev,st){
+    var list=Array.isArray(st.profiles)?st.profiles:[];
+    for(var i=0;i<list.length;i++){
+      if(list[i]&&String(list[i].id)===String(st.selectedProfileId))return list[i].name||'';
+    }
+    return dev.profile_name||'';
+  }
+
+  /* ===== Ve danh sach thiet bi ===== */
+  function renderDevices(){
+    if(!devices.length){
+      devicesEl.innerHTML='<div class="topup-empty">Chưa thấy thiết bị nào của tài khoản này.<br>Mở app Acloud trên máy của bạn, đăng nhập đúng tài khoản này và bật điều khiển từ xa trong app, thiết bị sẽ hiện tại đây sau ít giây.</div>';
+      controlEl.hidden=true;
+      return;
+    }
+    devicesEl.innerHTML=devices.map(function(dev){
+      var st=deviceState(dev),online=isOnline(dev);
+      var name=dev.device_name||'Thiết bị Acloud';
+      var html='<div class="ac-device'+(dev.id===selectedId?' selected':'')+'" data-ac-device="'+esc(dev.id)+'" role="button" tabindex="0" aria-label="Chọn thiết bị '+esc(name)+'">'
+        +'<div class="ac-device-top"><span>📱</span><span class="ac-device-name">'+esc(name)+'</span>'
+        +(dev.id===selectedId?'<span class="ac-tag">Đang chọn</span>':'')
+        +'<span class="ac-badge '+(online?'on':'off')+'">'+(online?'● Đang online':'○ Offline')+'</span></div>'
+        +'<div class="ac-device-meta">'
+        +'Server: <b>'+esc(stateLabel(dev.server_state))+'</b>'
+        +(currentProfileName(dev,st)?' · Hồ sơ: <b>'+esc(currentProfileName(dev,st))+'</b>':'')
+        +'<br>App: <b>'+esc(dev.app_version||'chưa rõ phiên bản')+'</b>'
+        +' · Lần thấy cuối: <b>'+esc(relTime(dev.last_seen_at))+'</b>'
+        +(dev.last_seen_at?' ('+esc(absTime(dev.last_seen_at))+')':'')
+        +'<br>Điều khiển từ xa phía app: '+(dev.remote_enabled
+          ?'<span class="ac-remote-on">Đang bật ✓</span>'
+          :'<span class="ac-remote-off">Đang tắt ✗</span>')
+        +'</div>';
+      var ja=javaAddr(dev,st);
+      if(ja)html+=addrRow('Địa chỉ vào server (Java)',ja);
+      html+='</div>';
+      return html;
+    }).join('');
+    controlEl.hidden=!selectedDevice();
+  }
+
+  /* ===== Tong quan ===== */
+  function renderOverview(dev,st){
+    var online=isOnline(dev);
+    var players=Array.isArray(st.players)?st.players:[];
+    var count=(typeof st.playerCount==='number')?st.playerCount:(players.length||null);
+    var stats=[
+      ['Trạng thái máy',online?'● Đang online':'○ Offline'],
+      ['Server',stateLabel(dev.server_state)],
+      ['Hồ sơ hiện tại',currentProfileName(dev,st)||'—'],
+      ['Người chơi online',count===null?'App chưa báo':String(count)],
+      ['Thời gian chạy',fmtUptime(st.serverUptimeSec)],
+      ['TPS',(st.tps===undefined||st.tps===null||st.tps==='')?'App chưa báo':String(st.tps)]
+    ];
+    overviewStats.innerHTML=stats.map(function(row){
+      return '<div class="ac-stat"><small>'+esc(row[0])+'</small><strong>'+esc(row[1])+'</strong></div>';
+    }).join('');
+    var ja=javaAddr(dev,st),pa=peAddr(dev,st),html='';
+    html+=ja?addrRow('Địa chỉ Java',ja)
+      :'<p class="ac-hint">Chưa có địa chỉ Java. Bật tunnel ở mục Tunnel &amp; PE, hoặc server/tunnel chưa chạy nên app chưa báo địa chỉ.</p>';
+    html+=pa?addrRow('Địa chỉ PE (Bedrock)',pa)
+      :'<p class="ac-hint">Chưa có địa chỉ PE. Cần bật PE và tunnel có hỗ trợ PE (ProxVN hoặc Dual) thì địa chỉ mới hiện.</p>';
+    overviewAddrs.innerHTML=html;
+  }
+
+  /* ===== Ho so server ===== */
+  function renderProfiles(dev,st){
+    var list=Array.isArray(st.profiles)?st.profiles:[];
+    var running=serverRunning(dev),ok=canSend(dev);
+    if(!list.length){
+      profilesEl.innerHTML='<div class="topup-empty">App chưa gửi danh sách hồ sơ. Cập nhật app Acloud bản mới, mở app và bật điều khiển từ xa rồi quay lại đây nha.</div>';
+    }else{
+      profilesEl.innerHTML=list.map(function(p){
+        if(!p)return '';
+        var current=String(p.id)===String(st.selectedProfileId);
+        var meta=[];
+        if(p.gameVersion)meta.push('Paper '+p.gameVersion);
+        if(p.template)meta.push('Mẫu: '+p.template);
+        return '<div class="ac-item'+(current?' current':'')+'"><div class="ac-item-info">'
+          +'<strong>'+esc(p.name||'Hồ sơ không tên')+'</strong>'
+          +(meta.length?'<span>'+esc(meta.join(' · '))+'</span>':'')
+          +'</div>'
+          +(current?'<span class="ac-tag">Đang dùng</span>'
+            :'<button class="ac-item-btn" type="button" data-ac-action="select-profile" data-ac-id="'+esc(p.id)+'"'
+              +((!ok||running)?' disabled':'')+'>Chọn</button>')
+          +'</div>';
+      }).join('');
+    }
+    if(running){
+      profilesLock.hidden=false;
+      profilesLock.textContent='🔒 Server đang chạy nên chưa đổi hồ sơ được. Bấm Dừng ở mục Tổng quan, chờ server dừng hẳn rồi chọn hồ sơ khác nha.';
+    }else profilesLock.hidden=true;
+    /* O chon mau de tao ho so: chi dung lai khi danh sach mau thay doi,
+       tranh xoa lua chon cua nguoi dung moi 5 giay. */
+    var templates=Array.isArray(st.templates)?st.templates:[];
+    var key=templates.map(function(t){return t&&t.id}).join('|');
+    if(key!==templatesKey){
+      templatesKey=key;
+      var keep=createTemplate.value;
+      createTemplate.innerHTML=templates.length
+        ?templates.map(function(t){
+            return '<option value="'+esc(t.id)+'">'+esc(t.name||t.id)+'</option>';
+          }).join('')
+        :'<option value="">App chưa gửi mẫu server</option>';
+      if(keep)createTemplate.value=keep;
+    }
+    createBtn.disabled=!ok||!templates.length;
+  }
+
+  /* ===== Console + log + lich su lenh ===== */
+  var CMD_LABEL={start:'▶ Bắt đầu',stop:'⏹ Dừng',restart:'🔄 Khởi động lại',console:'⌨️ Console',
+    select_profile:'🗂️ Chọn hồ sơ',create_profile:'➕ Tạo hồ sơ',set_tunnel:'🌐 Đổi tunnel',
+    set_pe:'📱 Bật/tắt PE',plugin_toggle:'🧩 Bật/tắt plugin',plugin_delete:'🗑️ Xóa plugin',
+    set_settings:'⚙️ Lưu cài đặt',ai_fix:'🤖 AI sửa lỗi',refresh:'↻ Cập nhật dữ liệu'};
+  function cmdStatus(cmd){
+    if(cmd.status==='pending'&&cmd.expires_at&&new Date(cmd.expires_at).getTime()<=Date.now())return 'expired';
+    return cmd.status||'pending';
+  }
+  function cmdStatusLabel(s){
+    return {pending:'⏳ Đang chờ',running:'⚙️ Đang chạy',done:'✅ Đã chạy',error:'❌ Lỗi',expired:'⌛ Hết hạn'}[s]||s;
+  }
+  function renderCommands(){
+    if(!commands.length){
+      commandsEl.innerHTML='<div class="topup-empty">Chưa có lệnh nào. Gửi lệnh ở trên hoặc bấm Bắt đầu/Dừng ở mục Tổng quan nha.</div>';
+      return;
+    }
+    commandsEl.innerHTML=commands.map(function(cmd){
+      var s=cmdStatus(cmd);
+      var title=CMD_LABEL[cmd.command_type]||cmd.command_type;
+      if(cmd.command_type==='console'&&cmd.payload)title+=': '+cmd.payload;
+      var meta='Gửi lúc '+absTime(cmd.created_at);
+      if(cmd.executed_at)meta+=' · Chạy xong '+absTime(cmd.executed_at);
+      else if(s==='pending')meta+=' · App chưa nhận, lệnh tự hết hạn sau 2 phút';
+      else if(s==='expired')meta+=' · App không nhận kịp (app tắt hoặc mất mạng)';
+      return '<div class="ac-cmd"><div class="ac-cmd-top"><strong>'+esc(title)+'</strong>'
+        +'<span class="ac-pill '+esc(s)+'">'+esc(cmdStatusLabel(s))+'</span></div>'
+        +'<div class="ac-cmd-meta">'+esc(meta)+'</div>'
+        +(cmd.result?'<div class="ac-cmd-result">'+esc(cmd.result)+'</div>':'')
+        +'</div>';
+    }).join('');
+  }
+  function renderLog(dev){
+    var text=dev.log_tail||'Chưa có log. Bắt đầu server trong app hoặc bấm Bắt đầu ở mục Tổng quan, log sẽ hiện tại đây.';
+    if(logEl.textContent===text)return;
+    var nearBottom=(logEl.scrollHeight-logEl.scrollTop-logEl.clientHeight)<50;
+    logEl.textContent=text;
+    if(nearBottom)logEl.scrollTop=logEl.scrollHeight;
+  }
+
+  /* ===== Nguoi choi ===== */
+  function renderPlayers(st){
+    var players=Array.isArray(st.players)?st.players.filter(Boolean):[];
+    var count=(typeof st.playerCount==='number')?st.playerCount:null;
+    if(players.length){
+      playersEl.innerHTML=players.map(function(name){
+        name=String(name);
+        return '<div class="ac-player"><span class="ac-player-avatar">'+esc(name.charAt(0).toUpperCase()||'?')+'</span>'
+          +'<strong>'+esc(name)+'</strong></div>';
+      }).join('')
+      +(count!==null&&count>players.length
+        ?'<div class="topup-empty">App báo tổng '+esc(count)+' người, danh sách tên ở trên có thể chưa đủ.</div>':'');
+    }else if(count!==null&&count>0){
+      playersEl.innerHTML='<div class="topup-empty">Đang có <b>'+esc(count)+' người chơi</b> online, nhưng app chưa lấy được tên từng người.</div>';
+    }else if(count===0){
+      playersEl.innerHTML='<div class="topup-empty">Chưa có người chơi nào online.</div>';
+    }else{
+      playersEl.innerHTML='<div class="topup-empty">App chưa báo danh sách người chơi. Server đang chạy thì danh sách sẽ hiện tại đây sau ít giây.</div>';
+    }
+  }
+
+  /* ===== Tunnel & PE ===== */
+  function renderTunnel(dev,st){
+    var mode=(st.tunnel&&st.tunnel.mode)||'';
+    var ok=canSend(dev),running=serverRunning(dev);
+    tunnelModes.querySelectorAll('[data-ac-tunnel]').forEach(function(btn){
+      btn.classList.toggle('on',btn.getAttribute('data-ac-tunnel')===mode);
+      btn.disabled=!ok;
+    });
+    var ja=javaAddr(dev,st),pa=peAddr(dev,st),html='';
+    html+=ja?addrRow('Địa chỉ Java',ja):'<p class="ac-hint">Chưa có địa chỉ Java (tunnel đang tắt hoặc chưa kết nối xong).</p>';
+    html+=pa?addrRow('Địa chỉ PE (Bedrock)',pa):'<p class="ac-hint">Chưa có địa chỉ PE (cần bật PE + tunnel ProxVN hoặc Dual).</p>';
+    tunnelAddrs.innerHTML=html;
+    var peOn=!!st.peEnabled;
+    peSwitch.classList.toggle('on',peOn);
+    peSwitch.setAttribute('aria-pressed',peOn?'true':'false');
+    peSwitch.disabled=!ok||running;
+    peState.textContent=(st.peEnabled===undefined)
+      ?'App chưa báo trạng thái PE.'
+      :(peOn?'Đang bật: người chơi PE/Bedrock vào được.':'Đang tắt: chỉ người chơi Java vào được.');
+    if(running){
+      peLock.hidden=false;
+      peLock.textContent='🔒 Server đang chạy nên chưa đổi PE được. Dừng server trước rồi bật/tắt PE nha.';
+    }else peLock.hidden=true;
+  }
+
+  /* ===== Plugin ===== */
+  function renderPlugins(dev,st){
+    var list=Array.isArray(st.plugins)?st.plugins:[];
+    var running=serverRunning(dev),ok=canSend(dev);
+    if(!list.length){
+      pluginsEl.innerHTML='<div class="topup-empty">App chưa gửi danh sách plugin, hoặc hồ sơ hiện tại chưa cài plugin nào.</div>';
+    }else{
+      pluginsEl.innerHTML=list.map(function(p){
+        if(!p)return '';
+        var meta=[];
+        if(p.file)meta.push(p.file);
+        var size=fmtSize(p.sizeBytes);if(size)meta.push(size);
+        meta.push(p.enabled?'Đang bật':'Đang tắt');
+        return '<div class="ac-item"><div class="ac-item-info">'
+          +'<strong>🧩 '+esc(p.name||p.file||'Plugin')+'</strong>'
+          +'<span>'+esc(meta.join(' · '))+'</span></div>'
+          +'<button class="ac-item-btn '+(p.enabled?'':'good')+'" type="button" data-ac-action="plugin-toggle" data-ac-file="'+esc(p.file||'')+'" data-ac-enabled="'+(p.enabled?'1':'0')+'"'
+          +((!ok||running)?' disabled':'')+'>'+(p.enabled?'Tắt':'Bật')+'</button>'
+          +'<button class="ac-item-btn danger" type="button" data-ac-action="plugin-delete" data-ac-file="'+esc(p.file||'')+'" data-ac-name="'+esc(p.name||p.file||'plugin này')+'"'
+          +((!ok||running)?' disabled':'')+'>🗑️ Xóa</button>'
+          +'</div>';
+      }).join('');
+    }
+    if(running){
+      pluginsLock.hidden=false;
+      pluginsLock.textContent='🔒 Server đang chạy nên chưa bật/tắt/xóa plugin được. Dừng server trước nha, đổi plugin lúc đang chạy dễ làm server lỗi.';
+    }else pluginsLock.hidden=true;
+  }
+
+  /* ===== Mau server ===== */
+  function renderTemplates(dev,st){
+    var list=Array.isArray(st.templates)?st.templates:[];
+    var ok=canSend(dev);
+    if(!list.length){
+      templatesEl.innerHTML='<div class="topup-empty">App chưa gửi danh sách mẫu server. Cập nhật app Acloud bản mới rồi quay lại đây nha.</div>';
+      return;
+    }
+    templatesEl.innerHTML=list.map(function(t){
+      if(!t)return '';
+      return '<div class="ac-item"><div class="ac-item-info">'
+        +'<strong>📦 '+esc(t.name||t.id)+'</strong>'
+        +(t.description?'<span>'+esc(t.description)+'</span>':'')
+        +'</div>'
+        +'<button class="ac-item-btn" type="button" data-ac-action="template-create" data-ac-id="'+esc(t.id)+'"'
+        +(ok?'':' disabled')+'>Tạo hồ sơ từ mẫu này</button>'
+        +'</div>';
+    }).join('');
+  }
+
+  /* ===== Cai dat ===== */
+  function fillVersionSelect(el,options,current,keyName){
+    var list=(options||[]).map(String);
+    if(current&&list.indexOf(String(current))<0)list.unshift(String(current));
+    var key=list.join('|');
+    if(el.getAttribute('data-ac-key')!==key){
+      el.setAttribute('data-ac-key',key);
+      var keep=el.value;
+      el.innerHTML=list.map(function(v){
+        return '<option value="'+esc(v)+'">'+esc(v)+'</option>';
+      }).join('');
+      if(keep&&list.indexOf(keep)>-1)el.value=keep;
+    }
+    return list;
+  }
+  function renderSettings(dev,st){
+    var set=st.settings||{};
+    var javaOptions=Array.isArray(st.javaVersions)&&st.javaVersions.length?st.javaVersions:['17','21','25'];
+    var gameOptions=Array.isArray(st.gameVersions)&&st.gameVersions.length
+      ?st.gameVersions:['1.20.4','1.21.1','1.21.4','1.21.8','1.21.11','26.3'];
+    fillVersionSelect(setJava,javaOptions,set.javaVersion);
+    fillVersionSelect(setGame,gameOptions,set.gameVersion);
+    /* Chi nap gia tri tu app khi doi thiet bi hoac nguoi dung chua sua,
+       tranh ghi de lua chon dang sua moi 5 giay. */
+    if(settingsForDevice!==dev.id||!settingsDirty){
+      settingsForDevice=dev.id;
+      if(set.heapGb!==undefined&&set.heapGb!==null){
+        var heap=String(Math.round(Number(set.heapGb)||3));
+        if(!setHeap.querySelector('option[value="'+heap+'"]')){
+          var opt=document.createElement('option');opt.value=heap;opt.textContent=heap+' GB';
+          setHeap.appendChild(opt);
+        }
+        setHeap.value=heap;
+      }
+      screenOn=!!set.keepScreenOn;
+      setScreen.classList.toggle('on',screenOn);
+      setScreen.setAttribute('aria-pressed',screenOn?'true':'false');
+      if(set.javaVersion)setJava.value=String(set.javaVersion);
+      if(set.gameVersion)setGame.value=String(set.gameVersion);
+    }
+    saveSettingsBtn.disabled=!canSend(dev);
+    remoteState.textContent=dev.remote_enabled
+      ?'Đang bật ✓ Web điều khiển được máy này.'
+      :'Đang tắt ✗ Mở app trên máy kia, bật điều khiển từ xa trong app rồi quay lại đây.';
+  }
+
+  /* ===== AI sua loi ===== */
+  function renderAi(dev,st){
+    var ok=canSend(dev);
+    if(st.aiAvailable===false){
+      aiWarn.hidden=false;
+      aiWarn.textContent='🔑 App chưa có khóa Gemini nên AI chưa chạy được. Mở app Acloud trên máy kia, nhập khóa Gemini của bạn trong mục AI sửa lỗi của app trước nha.';
+      aiBtn.disabled=true;
+    }else{
+      if(st.aiAvailable===undefined){
+        aiWarn.hidden=false;
+        aiWarn.textContent='App chưa báo trạng thái AI. Nếu app chưa nhập khóa Gemini, kết quả sẽ báo lỗi và bạn nhập khóa trong app trước nha.';
+      }else aiWarn.hidden=true;
+      aiBtn.disabled=!ok;
+    }
+    var latest=null;
+    for(var i=0;i<commands.length;i++){
+      if(commands[i].command_type==='ai_fix'){latest=commands[i];break}
+    }
+    if(!latest){
+      aiResult.innerHTML='<div class="topup-empty">Chưa chạy AI sửa lỗi lần nào.</div>';
+      return;
+    }
+    var s=cmdStatus(latest);
+    aiResult.innerHTML='<div class="ac-cmd"><div class="ac-cmd-top"><strong>🤖 AI sửa lỗi · '+esc(absTime(latest.created_at))+'</strong>'
+      +'<span class="ac-pill '+esc(s)+'">'+esc(cmdStatusLabel(s))+'</span></div>'
+      +(latest.result?'<div class="ac-cmd-result">'+esc(latest.result)+'</div>'
+        :'<div class="ac-cmd-meta">'+(s==='pending'||s==='running'
+          ?'App đang chạy AI, chờ ít giây, kết quả tự hiện tại đây.'
+          :'App không trả kết quả cho lần chạy này.')+'</div>')
+      +'</div>';
+  }
+
+  /* ===== Trang thai nut bam chung ===== */
+  function renderControl(){
+    var dev=selectedDevice();
+    renderDevices();
+    if(!dev)return;
+    var st=deviceState(dev),online=isOnline(dev),ok=canSend(dev);
+    if(!online){
+      warnEl.hidden=false;
+      warnEl.textContent='🔴 Thiết bị đang offline (lần thấy cuối: '+relTime(dev.last_seen_at)+'). App Acloud trên máy kia không chạy hoặc mất mạng thì không điều khiển được, và web không bật app từ xa được. Mở app trên máy kia rồi quay lại đây nha.';
+    }else if(!dev.remote_enabled){
+      warnEl.hidden=false;
+      warnEl.textContent='🔒 Thiết bị đang online nhưng điều khiển từ xa phía app đang tắt. Mở app Acloud trên máy kia, bật điều khiển từ xa trong app rồi quay lại đây nha.';
+    }else warnEl.hidden=true;
+    startBtn.disabled=!ok;stopBtn.disabled=!ok;restartBtn.disabled=!ok;
+    refreshStateBtn.disabled=!ok;consoleBtn.disabled=!ok;
+    renderOverview(dev,st);
+    renderProfiles(dev,st);
+    renderLog(dev);
+    renderCommands();
+    renderPlayers(st);
+    renderTunnel(dev,st);
+    renderPlugins(dev,st);
+    renderTemplates(dev,st);
+    renderSettings(dev,st);
+    renderAi(dev,st);
+  }
+
+  function clearData(){
+    devices=[];commands=[];selectedId='';settingsDirty=false;settingsForDevice='';
+    templatesKey='';consoleInput.value='';consoleCount.textContent='0';createName.value='';
+    logEl.textContent='Chưa có log.';
+    devicesEl.innerHTML='<div class="topup-empty">Đang tải thiết bị…</div>';
+    controlEl.hidden=true;showMsg('');
+  }
+
+  /* ===== Tai du lieu ===== */
+  function loadCommands(uid){
+    if(!selectedId){commands=[];return Promise.resolve()}
+    return sb().from('acloud_commands')
+      .select('id,device_id,command_type,payload,status,result,created_at,expires_at,executed_at')
+      .eq('user_id',uid).eq('device_id',selectedId)
+      .order('created_at',{ascending:false}).limit(20)
+      .then(function(res){
+        if(uid!==currentUserId)return;
+        if(res.error)throw res.error;
+        commands=res.data||[];
+      });
+  }
+  function refresh(quiet){
+    var user=me(),client=sb();
+    if(!user){guestBox.hidden=false;mainBox.hidden=true;return Promise.resolve()}
+    guestBox.hidden=true;mainBox.hidden=false;
+    if(currentUserId!==user.id){currentUserId=user.id;clearData()}
+    if(!client){
+      if(!quiet)showMsg('Chủ web chưa bật đăng nhập nên chưa điều khiển được.');
+      return Promise.resolve();
+    }
+    if(loading)return Promise.resolve();
+    loading=true;
+    var uid=user.id;
+    return client.from('acloud_devices')
+      .select('id,device_name,app_version,server_state,profile_name,join_address,remote_enabled,log_tail,state,last_seen_at,created_at,updated_at')
+      .eq('user_id',uid)
+      .order('last_seen_at',{ascending:false,nullsFirst:false}).limit(20)
+      .then(function(res){
+        if(uid!==currentUserId)return null;
+        if(res.error)throw res.error;
+        devices=res.data||[];
+        if(!selectedDevice())selectedId=devices.length?devices[0].id:'';
+        return loadCommands(uid);
+      }).then(function(){
+        if(uid!==currentUserId)return;
+        if(!quiet)showMsg('');
+        renderControl();
+      }).catch(function(err){
+        if(uid!==currentUserId)return;
+        showMsg(friendly(err));
+        if(isMissingSql(err)){
+          devices=[];commands=[];selectedId='';
+          devicesEl.innerHTML='<div class="topup-empty">⚠️ Chưa bật điều khiển Acloud trên máy chủ.<br>Chủ web cần chạy file <b>sql-dieu-khien-acloud.sql</b> trong Supabase một lần rồi quay lại đây.</div>';
+          controlEl.hidden=true;
+        }
+      }).then(function(){loading=false});
+  }
+
+  /* ===== Gui lenh ===== */
+  function sendCommand(type,payload,confirmText,successText){
+    var user=me(),client=sb(),dev=selectedDevice();
+    if(!user||!client){showMsg('Đăng nhập Tài khoản Acloud trước nha.');return Promise.resolve()}
+    if(!dev){showMsg('Chưa chọn thiết bị nào.');return Promise.resolve()}
+    if(!isOnline(dev)){
+      showMsg('🔴 Thiết bị đang offline: app không chạy hoặc mất mạng thì không điều khiển được, web cũng không bật app từ xa được.');
+      return Promise.resolve();
+    }
+    if(!dev.remote_enabled){
+      showMsg('🔒 Điều khiển từ xa phía app đang tắt. Bật trong app trên máy kia trước nha.');
+      return Promise.resolve();
+    }
+    if(confirmText&&!window.confirm(confirmText))return Promise.resolve();
+    if(sending)return Promise.resolve();
+    sending=true;renderControl();
+    var uid=user.id,deviceId=dev.id;
+    /* Kiem tra lai thiet bi ngay truoc khi gui, tranh gui lenh cho may
+       vua offline / vua tat dieu khien tu xa. */
+    return client.from('acloud_devices')
+      .select('id,device_name,app_version,server_state,profile_name,join_address,remote_enabled,log_tail,state,last_seen_at,created_at,updated_at')
+      .eq('id',deviceId).eq('user_id',uid).maybeSingle()
+      .then(function(res){
+        if(res.error)throw res.error;
+        if(!res.data)throw new Error('Không thấy thiết bị này nữa. Làm mới trang rồi thử lại nha.');
+        for(var i=0;i<devices.length;i++)if(devices[i].id===deviceId)devices[i]=res.data;
+        if(!isOnline(res.data))throw new Error('🔴 Thiết bị vừa offline (app tắt hoặc mất mạng) nên chưa gửi lệnh. Mở app trên máy kia rồi thử lại nha.');
+        if(!res.data.remote_enabled)throw new Error('🔒 Điều khiển từ xa phía app vừa bị tắt nên chưa gửi lệnh. Bật lại trong app rồi thử lại nha.');
+        return client.from('acloud_commands').insert({
+          user_id:uid,device_id:deviceId,command_type:type,
+          payload:(payload===undefined||payload===null)?null:payload
+        });
+      }).then(function(res){
+        if(res&&res.error)throw res.error;
+        showMsg(successText||'Đã gửi lệnh ✓ App sẽ chạy trong vài giây, trạng thái hiện ở mục Console.',true);
+        showToast('Đã gửi lệnh tới app Acloud ✓');
+        if(type==='console'){consoleInput.value='';consoleCount.textContent='0'}
+        if(type==='set_settings')settingsDirty=false;
+        if(type==='create_profile')createName.value='';
+      }).catch(function(err){
+        showMsg(friendly(err));
+      }).then(function(){
+        sending=false;
+        return refresh(true);
+      });
+  }
+  function jsonPayload(obj){return JSON.stringify(obj||{})}
+
+  startBtn.addEventListener('click',function(){
+    sendCommand('start',null,null,'Đã gửi lệnh Bắt đầu ✓ Server đang khởi động, chờ ít giây nha.');
+  });
+  stopBtn.addEventListener('click',function(){
+    var dev=selectedDevice();
+    sendCommand('stop',null,
+      'Dừng server trên máy '+(dev?(dev.device_name||'Acloud'):'')+'?\nNgười chơi đang online sẽ bị ngắt kết nối.',
+      'Đã gửi lệnh Dừng ✓');
+  });
+  restartBtn.addEventListener('click',function(){
+    var dev=selectedDevice();
+    sendCommand('restart',null,
+      'Khởi động lại server trên máy '+(dev?(dev.device_name||'Acloud'):'')+'?\nNgười chơi đang online sẽ bị ngắt kết nối rồi vào lại sau.',
+      'Đã gửi lệnh Khởi động lại ✓');
+  });
+  refreshStateBtn.addEventListener('click',function(){
+    sendCommand('refresh',jsonPayload({}),null,'Đã yêu cầu app cập nhật dữ liệu ✓');
+  });
+  function sendConsole(){
+    var text=consoleInput.value.trim();
+    if(!text){showMsg('Nhập lệnh console trước đã nha.');consoleInput.focus();return}
+    if(text.length>200){showMsg('Lệnh console dài quá 200 ký tự, rút ngắn lại nha.');return}
+    var dev=selectedDevice();
+    if(dev&&dev.server_state!=='running'){
+      if(!window.confirm('Server chưa chạy nên lệnh console có thể không có tác dụng. Vẫn gửi chứ?'))return;
+    }
+    sendCommand('console',text,null,'Đã gửi lệnh console ✓ Kết quả/log hiện ở dưới.');
+  }
+  consoleBtn.addEventListener('click',sendConsole);
+  consoleInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();sendConsole()}
+  });
+  consoleInput.addEventListener('input',function(){
+    consoleCount.textContent=String(consoleInput.value.length);
+  });
+  createBtn.addEventListener('click',function(){
+    var templateId=createTemplate.value;
+    var name=createName.value.trim();
+    if(!templateId){showMsg('App chưa gửi mẫu server nên chưa tạo hồ sơ từ web được.');return}
+    if(!name){showMsg('Đặt tên cho hồ sơ mới trước nha.');createName.focus();return}
+    sendCommand('create_profile',jsonPayload({templateId:templateId,name:name}),null,
+      'Đã gửi yêu cầu tạo hồ sơ “'+name+'” ✓ App tạo xong sẽ hiện ở danh sách hồ sơ.');
+  });
+  tunnelModes.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('[data-ac-tunnel]'):null;
+    if(!btn||btn.disabled)return;
+    var mode=btn.getAttribute('data-ac-tunnel');
+    var dev=selectedDevice(),st=dev?deviceState(dev):{};
+    if(st.tunnel&&st.tunnel.mode===mode){showMsg('Tunnel đang ở chế độ này rồi.',true);return}
+    var confirmText=(dev&&serverRunning(dev))
+      ?'Đổi chế độ tunnel khi server đang chạy có thể làm người chơi mất kết nối và địa chỉ vào server sẽ thay đổi. Tiếp tục chứ?':null;
+    sendCommand('set_tunnel',jsonPayload({mode:mode}),confirmText,'Đã gửi yêu cầu đổi tunnel ✓ Địa chỉ mới hiện sau ít giây.');
+  });
+  peSwitch.addEventListener('click',function(){
+    var dev=selectedDevice(),st=dev?deviceState(dev):{};
+    var next=!st.peEnabled;
+    sendCommand('set_pe',jsonPayload({enabled:next}),null,
+      next?'Đã gửi yêu cầu bật PE ✓':'Đã gửi yêu cầu tắt PE ✓');
+  });
+  [setHeap,setJava,setGame].forEach(function(el){
+    el.addEventListener('change',function(){settingsDirty=true});
+  });
+  setScreen.addEventListener('click',function(){
+    screenOn=!screenOn;settingsDirty=true;
+    setScreen.classList.toggle('on',screenOn);
+    setScreen.setAttribute('aria-pressed',screenOn?'true':'false');
+  });
+  saveSettingsBtn.addEventListener('click',function(){
+    sendCommand('set_settings',jsonPayload({
+      heapGb:Number(setHeap.value)||3,
+      keepScreenOn:screenOn,
+      javaVersion:setJava.value,
+      gameVersion:setGame.value
+    }),null,'Đã gửi cài đặt ✓ Một số cài đặt áp dụng khi khởi động lại server.');
+  });
+  aiBtn.addEventListener('click',function(){
+    sendCommand('ai_fix',jsonPayload({}),null,'Đã gửi yêu cầu AI sửa lỗi ✓ Kết quả tự hiện tại đây sau ít giây.');
+  });
+
+  /* Nut trong danh sach dong (ho so/plugin/mau/sao chep/chon thiet bi) */
+  document.getElementById('acloud-main').addEventListener('click',function(e){
+    var t=e.target;
+    var copyBtn=t.closest?t.closest('[data-ac-copy]'):null;
+    if(copyBtn){
+      e.stopPropagation();
+      copyText(copyBtn.getAttribute('data-ac-copy'),'địa chỉ vào server');
+      return;
+    }
+    var actionBtn=t.closest?t.closest('[data-ac-action]'):null;
+    if(actionBtn&&!actionBtn.disabled){
+      var action=actionBtn.getAttribute('data-ac-action');
+      var dev=selectedDevice();
+      if(action==='select-profile'){
+        if(dev&&serverRunning(dev)){showMsg('🔒 Server đang chạy, dừng server trước rồi mới đổi hồ sơ được.');return}
+        sendCommand('select_profile',jsonPayload({profileId:actionBtn.getAttribute('data-ac-id')}),null,
+          'Đã gửi yêu cầu chọn hồ sơ ✓ Bấm Bắt đầu ở Tổng quan để chạy hồ sơ này.');
+      }else if(action==='plugin-toggle'){
+        var file=actionBtn.getAttribute('data-ac-file');
+        var enable=actionBtn.getAttribute('data-ac-enabled')!=='1';
+        sendCommand('plugin_toggle',jsonPayload({file:file,enabled:enable}),null,
+          enable?'Đã gửi yêu cầu bật plugin ✓':'Đã gửi yêu cầu tắt plugin ✓');
+      }else if(action==='plugin-delete'){
+        var delFile=actionBtn.getAttribute('data-ac-file');
+        var delName=actionBtn.getAttribute('data-ac-name')||delFile;
+        sendCommand('plugin_delete',jsonPayload({file:delFile}),
+          'Xóa hẳn plugin “'+delName+'” khỏi máy kia?\nXóa rồi không khôi phục được, muốn dùng lại phải cài lại trong app.',
+          'Đã gửi yêu cầu xóa plugin ✓');
+      }else if(action==='template-create'){
+        createTemplate.value=actionBtn.getAttribute('data-ac-id');
+        switchTab('profiles');
+        showMsg('Đã chọn mẫu, đặt tên hồ sơ rồi bấm Tạo hồ sơ nha.',true);
+        setTimeout(function(){try{createName.focus()}catch(err){}},80);
+      }
+      return;
+    }
+    var card=t.closest?t.closest('[data-ac-device]'):null;
+    if(card){
+      var id=card.getAttribute('data-ac-device');
+      if(id&&id!==selectedId){
+        selectedId=id;commands=[];settingsDirty=false;settingsForDevice='';
+        renderControl();
+        loadCommands(currentUserId).then(renderControl).catch(function(err){showMsg(friendly(err))});
+      }
+    }
+  });
+  devicesEl.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var card=e.target.closest?e.target.closest('[data-ac-device]'):null;
+    if(card){e.preventDefault();card.click()}
+  });
+
+  /* ===== Tab ===== */
+  function switchTab(name){
+    document.querySelectorAll('#acloud-tabs [data-ac-tab]').forEach(function(btn){
+      btn.classList.toggle('on',btn.getAttribute('data-ac-tab')===name);
+    });
+    document.querySelectorAll('[data-ac-panel]').forEach(function(panel){
+      panel.classList.toggle('on',panel.getAttribute('data-ac-panel')===name);
+    });
+  }
+  document.getElementById('acloud-tabs').addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('[data-ac-tab]'):null;
+    if(btn)switchTab(btn.getAttribute('data-ac-tab'));
+  });
+
+  /* ===== Mo/dong man hinh + tu lam moi ===== */
+  function closeMenu(){
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+  }
+  function startPoll(){
+    stopPoll();
+    poll=setInterval(function(){
+      if(document.hidden)return;
+      if(!document.body.classList.contains('acloud-view'))return;
+      if(me())refresh(true);
+    },5000);
+  }
+  function stopPoll(){if(poll){clearInterval(poll);poll=null}}
+  function openScreen(){
+    document.body.classList.remove('files-view','auth-view','topup-view','admin-balance-view','admin-stats-view');
+    document.body.classList.add('acloud-view');
+    closeMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+    refresh(false);
+    if(me())startPoll();
+  }
+  function closeScreen(){
+    document.body.classList.remove('acloud-view');
+    stopPoll();
+  }
+  menuItem.addEventListener('click',openScreen);
+  document.getElementById('acloud-back').addEventListener('click',function(){
+    closeScreen();window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('acloud-login-btn').addEventListener('click',function(){
+    closeScreen();
+    var authBtn=document.getElementById('menu-auth');
+    if(authBtn)authBtn.click();
+  });
+  document.getElementById('acloud-refresh').addEventListener('click',function(){refresh(false)});
+  /* Chuyen sang man hinh khac thi dong man hinh dieu khien + dung tu lam moi */
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-balance,#menu-admin-stats').forEach(function(item){
+    item.addEventListener('click',closeScreen);
+  });
+  window.addEventListener('bmt-auth',function(){
+    var user=me();
+    if(!user){
+      /* Dang xuat: dung tu lam moi, xoa sach du lieu thiet bi cu */
+      currentUserId='';clearData();closeScreen();
+      guestBox.hidden=false;mainBox.hidden=true;
+      return;
+    }
+    if(currentUserId&&currentUserId!==user.id){
+      /* Doi tai khoan: xoa du lieu cua tai khoan cu truoc khi tai moi */
+      currentUserId=user.id;clearData();
+    }
+    if(document.body.classList.contains('acloud-view')){
+      refresh(true);startPoll();
+    }
+  });
+  /* Trang thai ban dau (khach / da dang nhap san) */
+  if(me()){currentUserId=me().id;guestBox.hidden=true;mainBox.hidden=false}
+  else{guestBox.hidden=false;mainBox.hidden=true}
 })();
 </script>
 </body>
