@@ -264,6 +264,14 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
 .auth-switch{margin-top:14px;text-align:center;font-size:13px;color:#e9d5ff}
 .auth-hint{margin-top:6px;font-size:12px;line-height:1.5;color:rgba(233,213,255,.78)}
 .auth-switch button{border:none;background:none;color:#f0abfc;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0}
+.auth-verify{margin-top:16px;padding:16px;border-radius:18px;background:rgba(20,8,40,.5);border:1px solid rgba(110,231,183,.45);text-align:center}
+.auth-verify h3{font-size:16px;color:#a7f3d0}
+.auth-verify p{margin-top:7px;font-size:13px;line-height:1.55;color:#e9d5ff}
+.auth-verify .auth-input{text-align:center;font-size:22px;font-weight:800;letter-spacing:8px}
+.auth-verify-row{display:flex;gap:8px;margin-top:12px}
+.auth-verify-row button{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;padding:12px 8px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#34d399,#a855f7)}
+.auth-verify-row button.ghost{background:rgba(255,255,255,.12);color:#ffd7f2}
+.auth-verify-row button:disabled{opacity:.55;cursor:wait}
 .menu-user{display:none;align-items:center;gap:10px;margin-top:13px;padding:11px 12px;border-radius:15px;background:linear-gradient(90deg,rgba(255,95,210,.3),rgba(168,85,247,.24));border:1px solid rgba(240,171,252,.5)}
 .menu-user.show{display:flex}
 .menu-user-info{flex:1;min-width:0}
@@ -559,7 +567,7 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
     <button class="files-back" id="auth-back" type="button">← Quay lại hồ sơ</button>
     <div class="auth-card">
       <h2 id="auth-title">☁️ Đăng nhập Tài khoản Acloud</h2>
-      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Trên web này đăng nhập bằng tên tài khoản hoặc email + mật khẩu; trong app Acloud đăng nhập bằng email + mật khẩu. Đăng nhập một lần là web nhớ luôn.</p>
+      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Tạo tài khoản phải xác minh email. Đăng nhập trên máy/trình duyệt mới cũng phải nhập mã gửi về email; máy đã xác minh sẽ được nhớ 90 ngày.</p>
       <div class="auth-tabs">
         <button type="button" id="auth-tab-login" class="on">Đăng nhập</button>
         <button type="button" id="auth-tab-signup">Tạo tài khoản</button>
@@ -580,6 +588,19 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
         <button class="auth-submit" id="auth-submit" type="submit">Đăng nhập</button>
       </form>
       <p class="auth-msg" id="auth-msg"></p>
+      <div class="auth-verify" id="auth-verify" hidden>
+        <h3 id="auth-verify-title">📩 Xác minh email</h3>
+        <p id="auth-verify-text">Kiểm tra hộp thư của bạn rồi bấm link xác minh, hoặc nhập mã 6 số trong thư vào đây.</p>
+        <label class="auth-label" for="auth-otp" style="text-align:left">Mã xác minh 6 số</label>
+        <input class="auth-input" id="auth-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
+        <div class="auth-verify-row">
+          <button type="button" id="auth-otp-submit">Xác minh</button>
+          <button type="button" id="auth-otp-resend" class="ghost">Gửi lại thư</button>
+        </div>
+        <div class="auth-verify-row">
+          <button type="button" id="auth-otp-cancel" class="ghost">Quay lại đăng nhập</button>
+        </div>
+      </div>
       <p class="auth-switch" id="auth-switch">Chưa có Tài khoản Acloud? <button type="button" id="auth-switch-btn">Tạo tài khoản</button></p>
     </div>
   </section>
@@ -1619,10 +1640,61 @@ setInterval(function(){
   var configured=!!(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase);
   var sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
   window.__bmtSupabase=sb;
+  var verifyBox=document.getElementById('auth-verify'),verifyTitle=document.getElementById('auth-verify-title'),
+      verifyText=document.getElementById('auth-verify-text'),otpEl=document.getElementById('auth-otp'),
+      otpSubmit=document.getElementById('auth-otp-submit'),otpResend=document.getElementById('auth-otp-resend'),
+      otpCancel=document.getElementById('auth-otp-cancel');
+  /* pendingVerify: {kind:'signup'|'device', email, displayName}
+     kind signup = xac minh email khi tao tai khoan (link hoac ma type signup).
+     kind device = may/trinh duyet moi, ma 6 so type email.
+     suppressAuthRender chan phien mat khau tam thoi hien thanh da dang nhap
+     truoc khi xac minh email o may moi xong. */
+  var pendingVerify=null,suppressAuthRender=false,resendTimer=null;
+  var initialAuthCallback=/access_token=|type=(signup|magiclink|email)/.test(location.hash+' '+location.search);
 
   function showMsg(text,ok){msg.textContent=text||'';msg.classList.toggle('show',!!text);msg.classList.toggle('ok',!!ok)}
+  function authRedirectUrl(){return location.origin+location.pathname}
+  function trustedKey(email){return 'bmt-trusted-device-v1:'+String(email||'').trim().toLowerCase()}
+  function isTrustedDevice(email){
+    try{
+      var raw=localStorage.getItem(trustedKey(email));if(!raw)return false;
+      var data=JSON.parse(raw);
+      return !!(data&&data.until&&Date.now()<data.until);
+    }catch(e){return false}
+  }
+  function trustDevice(email){
+    try{localStorage.setItem(trustedKey(email),JSON.stringify({until:Date.now()+90*24*60*60*1000}))}catch(e){}
+  }
+  function startResendCooldown(){
+    var left=60;otpResend.disabled=true;otpResend.textContent='Gửi lại sau '+left+'s';
+    if(resendTimer)clearInterval(resendTimer);
+    resendTimer=setInterval(function(){
+      left--;
+      if(left<=0){clearInterval(resendTimer);resendTimer=null;otpResend.disabled=false;otpResend.textContent='Gửi lại thư'}
+      else otpResend.textContent='Gửi lại sau '+left+'s';
+    },1000);
+  }
+  function showVerify(kind,email,displayName,text){
+    pendingVerify={kind:kind,email:String(email||'').trim(),displayName:displayName||''};
+    verifyTitle.textContent=kind==='signup'?'📩 Xác minh email để tạo tài khoản':'🛡️ Máy mới: xác minh email';
+    verifyText.textContent=text||('Thư xác minh đã gửi tới '+pendingVerify.email+'. Bấm link trong thư, hoặc nhập mã 6 số trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
+    otpEl.value='';verifyBox.hidden=false;
+    setTimeout(function(){try{otpEl.focus()}catch(e){}},80);
+  }
+  function hideVerify(){
+    pendingVerify=null;verifyBox.hidden=true;otpEl.value='';
+    if(resendTimer){clearInterval(resendTimer);resendTimer=null}
+    otpResend.disabled=false;otpResend.textContent='Gửi lại thư';
+  }
+  function sendDeviceCode(email,displayName){
+    return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:authRedirectUrl()}}).then(function(res){
+      if(res.error)throw res.error;
+      showVerify('device',email,displayName,'Đây là máy/trình duyệt mới nên cần xác minh email. Mã 6 số đã gửi tới '+email+', nhập mã vào đây để vào. Máy này sẽ được nhớ 90 ngày.');
+      startResendCooldown();
+    });
+  }
   function setMode(m){
-    mode=m;var login=m==='login';
+    mode=m;var login=m==='login';hideVerify();
     tabLogin.classList.toggle('on',login);tabSignup.classList.toggle('on',!login);
     title.textContent=login?'☁️ Đăng nhập Tài khoản Acloud':'✨ Tạo Tài khoản Acloud';
     submit.textContent=login?'Đăng nhập':'Tạo tài khoản';
@@ -1726,7 +1798,10 @@ setInterval(function(){
     if(m.indexOf('invalid email')>-1||m.indexOf('unable to validate email')>-1)return 'Email này không hợp lệ, kiểm tra lại nha.';
     if(m.indexOf('duplicate')>-1||m.indexOf('unique')>-1||m.indexOf('23505')>-1)return 'Tên tài khoản đã có người dùng, chọn tên khác nha.';
     if(isProfilesMissing(err))return 'Chủ web chưa bật đủ đăng nhập (thiếu bảng tên tài khoản). Quay lại sau nha!';
-    if(m.indexOf('rate limit')>-1||m.indexOf('too many')>-1)return 'Thử nhiều lần quá rồi, chờ một lát rồi thử lại nha.';
+    if(m.indexOf('email_address_not_authorized')>-1||m.indexOf('not authorized')>-1)return 'Hệ thống gửi thư chưa được chủ web bật cho mọi email. Báo admin kiểm tra SMTP nha.';
+    if(m.indexOf('over_email_send_rate_limit')>-1||m.indexOf('email rate limit')>-1)return 'Hệ thống gửi thư đang quá tải giới hạn, chờ một lúc rồi bấm Gửi lại thư nha.';
+    if(m.indexOf('otp')>-1||m.indexOf('token')>-1&&(m.indexOf('expired')>-1||m.indexOf('invalid')>-1))return 'Mã xác minh sai hoặc đã hết hạn. Kiểm tra mã mới nhất trong hộp thư, hoặc bấm Gửi lại thư nha.';
+    if(m.indexOf('rate limit')>-1||m.indexOf('too many')>-1||m.indexOf('only request this after')>-1)return 'Thử nhiều lần quá rồi, chờ một lát rồi thử lại nha.';
     if(m.indexOf('fetch')>-1||m.indexOf('network')>-1)return 'Mạng đang lỗi, kiểm tra kết nối rồi thử lại nha.';
     return 'Có lỗi rồi: '+((err&&err.message)||'thử lại sau nha');
   }
@@ -1743,15 +1818,40 @@ setInterval(function(){
     if(mode==='login'){
       var wrongLogin='Sai tên tài khoản/email hoặc mật khẩu rồi, kiểm tra lại nha.';
       var doLogin=function(loginEmail,displayName){
+        var trusted=isTrustedDevice(loginEmail);
+        /* May moi: chan hien phien dang nhap tam thoi, kiem tra mat khau
+           xong dang xuat ngay roi moi gui ma email. Chi nhap dung ma
+           moi co phien that va duoc nho may 90 ngay. */
+        suppressAuthRender=!trusted;
         sb.auth.signInWithPassword({email:loginEmail,password:pass}).then(function(res){
-          done();
-          if(res.error){showMsg(friendlyError(res.error));return}
-          window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
-          renderUser(res.data.user,true);
+          if(res.error){
+            suppressAuthRender=false;done();
+            if(/email not confirmed/i.test(res.error.message||'')){
+              showMsg('Email của tài khoản này chưa được xác minh. Bấm Gửi lại thư rồi xác minh trước khi đăng nhập nha.');
+              showVerify('signup',loginEmail,displayName,'Tài khoản này chưa xác minh email. Bấm Gửi lại thư, rồi bấm link trong thư hoặc nhập mã 6 số vào đây.');
+            }else showMsg(friendlyError(res.error));
+            return;
+          }
           var greet=metaUsername(res.data.user)||displayName||'bạn';
-          showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+greet+'!',true);
-          setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
-        }).catch(function(err){done();showMsg(friendlyError(err))});
+          if(trusted){
+            done();
+            window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
+            renderUser(res.data.user,true);
+            showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+greet+'!',true);
+            setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+            return;
+          }
+          sb.auth.signOut({scope:'local'}).then(function(){
+            suppressAuthRender=false;renderUser(null,true);
+            return sendDeviceCode(loginEmail,greet);
+          }).then(function(){
+            done();showMsg('Mật khẩu đúng ✓ Còn một bước xác minh email cho máy mới nữa nha.',true);
+          }).catch(function(err){
+            suppressAuthRender=false;done();renderUser(null,true);
+            showVerify('device',loginEmail,greet,'Đây là máy/trình duyệt mới nên cần xác minh email. Bấm Gửi lại thư để nhận mã 6 số tới '+loginEmail+'.');
+            showMsg(friendlyError(err));
+          });
+        }).catch(function(err){suppressAuthRender=false;done();showMsg(friendlyError(err))});
       };
       if(email.indexOf('@')>-1){
         if(email.indexOf('@')<1||email.indexOf('.')<0){done();showMsg(wrongLogin);return}
@@ -1783,36 +1883,79 @@ setInterval(function(){
         if(check.error){done();showMsg(friendlyError(check.error));return}
         var taken=(check.data||[]).some(function(r){return r.username&&r.username.toLowerCase()===username.toLowerCase()});
         if(taken){done();showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');return}
-        sb.auth.signUp({email:email,password:pass,options:{data:{username:username}}}).then(function(res){
-          if(res.error){done();showMsg(friendlyError(res.error));return}
+        suppressAuthRender=true;
+        sb.auth.signUp({email:email,password:pass,options:{data:{username:username},emailRedirectTo:authRedirectUrl()}}).then(function(res){
+          if(res.error){suppressAuthRender=false;done();showMsg(friendlyError(res.error));return}
           var user=res.data&&res.data.user;
           var finishSignup=function(){
-            done();
+            /* Bat buoc xac minh email: du Supabase co tra phien ngay
+               (khi chu web quen bat Confirm email) cung khong cho vao,
+               dang xuat phien tam roi bat xac minh. */
+            var showSignupVerify=function(){
+              suppressAuthRender=false;done();renderUser(null,true);setMode('login');
+              emailEl.value=email;
+              showVerify('signup',email,username,'Tài khoản đã tạo nhưng chưa dùng được. Mở hộp thư '+email+' bấm link xác minh, hoặc nhập mã 6 số trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
+              showMsg('Đã gửi thư xác minh tới '+email+' ✓ Xác minh xong mới đăng nhập được nha.',true);
+              startResendCooldown();
+            };
             if(res.data&&res.data.session){
-              window.__bmtAccessToken=res.data.session.access_token||'';
-              renderUser(user,true);
-              showMsg('Tạo Tài khoản Acloud thành công ✓ Chào '+username+'! Giờ mở app Acloud đăng nhập bằng email + mật khẩu vừa tạo nha.',true);
-              setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
-            }else{
-              showMsg('Tạo tài khoản xong ✓ Mở hộp thư '+email+' bấm link xác nhận, rồi quay lại đăng nhập nha.',true);
-              setMode('login');
-            }
+              sb.auth.signOut({scope:'local'}).then(showSignupVerify).catch(showSignupVerify);
+            }else showSignupVerify();
           };
           if(user&&res.data.session){
             /* Ghi tên vào bảng profiles để giữ chỗ, không ai lấy trùng được. */
             sb.from('profiles').upsert({id:user.id,username:username,email:email},{onConflict:'id',ignoreDuplicates:true}).then(function(ins){
               if(ins.error&&(ins.error.code==='23505'||/duplicate|unique/i.test(ins.error.message||''))){
-                done();renderUser(user,true);
+                suppressAuthRender=false;done();
+                sb.auth.signOut({scope:'local'}).then(function(){renderUser(null,true)}).catch(function(){renderUser(null,true)});
                 showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');
                 return;
               }
               finishSignup();
             }).catch(finishSignup);
           }else finishSignup();
-        }).catch(function(err){done();showMsg(friendlyError(err))});
+        }).catch(function(err){suppressAuthRender=false;done();showMsg(friendlyError(err))});
       }).catch(function(err){done();showMsg(friendlyError(err))});
     }
   });
+
+  otpSubmit.addEventListener('click',function(){
+    if(!pendingVerify||!sb)return;
+    var code=otpEl.value.replace(/\D/g,'');
+    if(code.length!==6){showMsg('Nhập đủ mã xác minh 6 số trong thư nha.');return}
+    otpSubmit.disabled=true;otpSubmit.textContent='Đang xác minh…';showMsg('');
+    var pending=pendingVerify;
+    sb.auth.verifyOtp({email:pending.email,token:code,type:pending.kind==='signup'?'signup':'email'}).then(function(res){
+      otpSubmit.disabled=false;otpSubmit.textContent='Xác minh';
+      if(res.error){showMsg(friendlyError(res.error));return}
+      var user=res.data&&res.data.user;
+      trustDevice(pending.email);
+      hideVerify();
+      window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
+      renderUser(user,true);
+      showMsg('Xác minh email thành công ✓ Chào '+(metaUsername(user)||pending.displayName||'bạn')+'! Máy này được nhớ 90 ngày.',true);
+      setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+    }).catch(function(err){
+      otpSubmit.disabled=false;otpSubmit.textContent='Xác minh';showMsg(friendlyError(err));
+    });
+  });
+  otpEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();otpSubmit.click()}});
+  otpResend.addEventListener('click',function(){
+    if(!pendingVerify||!sb)return;
+    var pending=pendingVerify;
+    otpResend.disabled=true;otpResend.textContent='Đang gửi…';showMsg('');
+    var request=pending.kind==='signup'
+      ?sb.auth.resend({type:'signup',email:pending.email,options:{emailRedirectTo:authRedirectUrl()}})
+      :sb.auth.signInWithOtp({email:pending.email,options:{shouldCreateUser:false,emailRedirectTo:authRedirectUrl()}});
+    request.then(function(res){
+      if(res.error)throw res.error;
+      showMsg('Đã gửi lại thư xác minh tới '+pending.email+' ✓ Kiểm tra hộp thư, cả mục Spam/Quảng cáo nha.',true);
+      startResendCooldown();
+    }).catch(function(err){
+      otpResend.disabled=false;otpResend.textContent='Gửi lại thư';showMsg(friendlyError(err));
+    });
+  });
+  otpCancel.addEventListener('click',function(){hideVerify();showMsg('')});
 
   menuLogout.addEventListener('click',function(){
     function finish(){renderUser(null,true);document.getElementById('side-menu').classList.remove('open');document.getElementById('menu-backdrop').classList.remove('show');document.getElementById('menu-btn').classList.remove('open')}
@@ -1824,10 +1967,36 @@ setInterval(function(){
   if(sb){
     sb.auth.getSession().then(function(res){
       var session=res.data&&res.data.session;
+      if(session&&session.user&&session.user.email&&!isTrustedDevice(session.user.email)){
+        var migrated=false;
+        try{migrated=localStorage.getItem('bmt-device-trust-migrated-v1')==='1'}catch(e){}
+        if(initialAuthCallback||!migrated){
+          /* Link xac minh email vua quay ve web, hoac phien dang nhap
+             co tu truoc khi bat tinh nang nay (may chinh cua admin):
+             tin may nay luon, khong khoa cung tai khoan dang dung. */
+          trustDevice(session.user.email);
+          try{localStorage.setItem('bmt-device-trust-migrated-v1','1')}catch(e){}
+        }else{
+          /* Phien con trong trinh duyet nhung may chua xac minh va
+             khong phai link email: dang xuat, bat xac minh lai. */
+          suppressAuthRender=true;
+          var pendingEmail=session.user.email,pendingName=metaUsername(session.user);
+          sb.auth.signOut({scope:'local'}).then(function(){
+            suppressAuthRender=false;renderUser(null,true);openAuth();
+            showVerify('device',pendingEmail,pendingName,'Máy/trình duyệt này chưa được xác minh cho tài khoản của bạn. Bấm Gửi lại thư để nhận mã 6 số, nhập mã vào đây để vào.');
+            showMsg('Cần xác minh email cho máy mới trước khi dùng tài khoản nha.');
+          }).catch(function(){suppressAuthRender=false;renderUser(null,true)});
+          return;
+        }
+      }else{
+        try{localStorage.setItem('bmt-device-trust-migrated-v1','1')}catch(e){}
+      }
       window.__bmtAccessToken=session?session.access_token:'';
       renderUser(session?session.user:null,true);
+      if(initialAuthCallback&&session&&session.user)showMsg('Xác minh email thành công ✓ Máy này được nhớ 90 ngày.',true);
     });
     sb.auth.onAuthStateChange(function(_event,session){
+      if(suppressAuthRender)return;
       window.__bmtAccessToken=session?session.access_token:'';
       renderUser(session?session.user:null,true);
     });
