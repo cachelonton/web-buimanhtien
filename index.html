@@ -587,7 +587,8 @@ body.topup-view .stage{align-items:flex-start;padding-top:76px}
         </div>
         <input class="topup-input" id="topup-custom" type="number" min="1000" max="100000000" step="1000" inputmode="numeric" placeholder="Hoặc nhập số tiền khác (từ 1.000đ)">
         <div class="topup-qr-wrap">
-          <img id="topup-qr" alt="Mã QR chuyển khoản MB Bank nạp tiền" width="270" height="270">
+          <img id="topup-qr" alt="Mã QR chuyển khoản MB Bank nạp tiền" width="270" height="270" hidden>
+          <p id="topup-qr-empty" style="padding:38px 10px;font-size:14px">Đang tải mã QR của bạn…</p>
           <p>Mở app ngân hàng quét mã này để chuyển khoản.<br>Số tiền và nội dung đã điền sẵn, đừng sửa nội dung nha.</p>
         </div>
         <div class="topup-rows">
@@ -1924,6 +1925,7 @@ setInterval(function(){
   var balanceValue=document.getElementById('topup-balance-value');
   var balanceUser=document.getElementById('topup-balance-user');
   var qrImg=document.getElementById('topup-qr');
+  var qrEmpty=document.getElementById('topup-qr-empty');
   var codeEl=document.getElementById('topup-code');
   var amountText=document.getElementById('topup-amount-text');
   var customInput=document.getElementById('topup-custom');
@@ -1947,7 +1949,13 @@ setInterval(function(){
   }
   function paintQr(){
     amountText.textContent=fmt(amount);
-    if(!topupCode){qrImg.removeAttribute('src');return}
+    if(!topupCode){
+      qrImg.removeAttribute('src');qrImg.hidden=true;
+      if(qrEmpty)qrEmpty.hidden=false;
+      return;
+    }
+    qrImg.hidden=false;
+    if(qrEmpty)qrEmpty.hidden=true;
     qrImg.src='https://img.vietqr.io/image/'+BANK_CODE+'-'+BANK_ACCOUNT+'-compact2.png'
       +'?amount='+encodeURIComponent(amount)
       +'&addInfo='+encodeURIComponent(topupCode)
@@ -2048,7 +2056,17 @@ setInterval(function(){
     if(loading)return Promise.resolve();
     loading=true;
     return client.rpc('get_or_create_my_wallet').then(function(res){
-      if(res.error)throw res.error;
+      if(res.error){
+        /* Du phong: vi da tao roi thi doc thang dong cua minh */
+        return client.from('wallet_accounts')
+          .select('balance,topup_code').eq('user_id',user.id).maybeSingle()
+          .then(function(sel){
+            if(sel&&!sel.error&&sel.data)return {data:[sel.data]};
+            throw res.error;
+          });
+      }
+      return res;
+    }).then(function(res){
       var row=Array.isArray(res.data)?res.data[0]:res.data;
       if(!row)throw new Error('Chưa lấy được số dư');
       var newBalance=Number(row.balance)||0;
@@ -2078,7 +2096,12 @@ setInterval(function(){
           showMsg('Chưa tải được số dư: '+m);
         }
       }
-      if(balance===null)balanceValue.textContent='Chưa tải được';
+      if(balance===null){
+        balanceValue.textContent='Chưa tải được';
+        codeEl.textContent='Chưa tải được mã, bấm Kiểm tra lại số dư nha';
+        if(qrEmpty)qrEmpty.textContent='Chưa tải được mã QR, bấm Kiểm tra lại số dư ở dưới nha.';
+        historyBox.innerHTML='<div class="topup-empty">Chưa tải được lịch sử.</div>';
+      }
     }).then(function(){loading=false});
   }
 
