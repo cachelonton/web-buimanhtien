@@ -174,9 +174,11 @@ h1::after{right:0;animation-delay:.9s}
 .file-delete-btn{flex:none;border:1px solid rgba(248,113,113,.7);cursor:pointer;color:#fecaca;font-family:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:99px;background:rgba(239,68,68,.18);box-shadow:0 0 12px rgba(239,68,68,.22)}
 .file-delete-btn:active{transform:scale(.95)}
 .file-delete-btn:disabled{opacity:.55;cursor:wait}
-.file-admin-code{display:flex;align-items:center;gap:8px;margin-top:5px;padding:7px 10px;border-radius:11px;background:rgba(253,230,138,.1);border:1px dashed rgba(253,230,138,.45);font-size:12px;color:#fde68a}
-.file-admin-code b{font-weight:800;word-break:break-all}
-.file-admin-code .copy-btn{flex:none;margin-left:auto;border:1px solid rgba(253,230,138,.6);cursor:pointer;color:#fde68a;font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(253,230,138,.12)}
+.file-owned-badge{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,rgba(110,231,183,.95),rgba(52,211,153,.9));border:1px solid rgba(255,255,255,.65);box-shadow:0 0 12px rgba(52,211,153,.45),inset 0 1px 0 rgba(255,255,255,.75);color:#064e3b;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
+.file-update-btn{flex:none;border:1px solid rgba(125,211,252,.7);cursor:pointer;color:#bae6fd;font-family:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:99px;background:rgba(56,189,248,.16);box-shadow:0 0 12px rgba(56,189,248,.22)}
+.file-update-btn:active{transform:scale(.95)}
+.file-update-btn:disabled{opacity:.55;cursor:wait}
+.file-btn:disabled{opacity:.55;cursor:wait}
 .files-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px 8px}
 .owner-card{display:none;margin:12px 20px 0;text-align:left}
 .owner-card.show{display:block}
@@ -209,16 +211,19 @@ h1::after{right:0;animation-delay:.9s}
 .owner-sub{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;color:#ffd7f2}
 select.owner-input{appearance:none}
 .owner-warn{margin-top:12px;font-size:11px;line-height:1.5;color:rgba(233,213,255,.6)}
-.unlock-backdrop{position:fixed;inset:0;z-index:30;background:rgba(12,4,30,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
-.unlock-backdrop.show{display:flex}
-.unlock-box{width:min(360px,100%);padding:22px 20px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.32),rgba(76,29,149,.72) 60%,rgba(30,10,60,.85));border:1px solid rgba(240,171,252,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(255,95,210,.3);text-align:center}
-.unlock-box h3{font-size:19px;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.8)}
-.unlock-file{margin-top:8px;font-size:13.5px;font-weight:700;word-break:break-all}
-.unlock-price{margin-top:4px;font-size:15px;font-weight:800;color:#fde68a}
-.unlock-note{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e9d5ff}
-.unlock-donate{display:block;margin-top:14px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 20px rgba(255,95,210,.55)}
-.unlock-row{display:flex;gap:8px;margin-top:12px}
-.unlock-close{margin-top:12px;border:none;background:none;color:#d8ccff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.buy-backdrop{position:fixed;inset:0;z-index:30;background:rgba(12,4,30,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.buy-backdrop.show{display:flex}
+.buy-box{width:min(360px,100%);padding:22px 20px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.32),rgba(76,29,149,.72) 60%,rgba(30,10,60,.85));border:1px solid rgba(240,171,252,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(255,95,210,.3);text-align:center}
+.buy-box h3{font-size:19px;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.8)}
+.buy-file{margin-top:8px;font-size:13.5px;font-weight:700;word-break:break-all}
+.buy-price{margin-top:4px;font-size:15px;font-weight:800;color:#fde68a}
+.buy-note{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e9d5ff}
+.buy-donate{display:block;margin-top:14px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 20px rgba(255,95,210,.55)}
+.buy-row{display:flex;gap:8px;margin-top:12px}
+.buy-row .owner-btn{flex:1;padding:13px}
+.buy-msg{display:none;margin-top:11px;font-size:12.5px;line-height:1.55;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.5);color:#fecaca}
+.buy-msg.show{display:block}
+.buy-close{margin-top:12px;border:none;background:none;color:#d8ccff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 @media (max-width:380px){.files-card,.owner-card{margin-left:14px;margin-right:14px}}
 
 .files-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
@@ -513,41 +518,40 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
     </div>
     <div class="files-card" id="files-paid">
       <div class="files-head"><h2>💰 Trả phí</h2><span class="files-count" id="paid-count">0 file</span></div>
-      <p class="paid-note">📌 <b>Ghi chú:</b> donate xong, liên hệ Discord <a href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><b>chexanhlee</b></a> để lấy <b>mã mở khóa</b> tải file nha.</p>
+      <p class="paid-note">📌 <b>Mua bằng số dư trên web:</b> đăng nhập, nạp tiền rồi bấm <b>Mua ngay</b>. Mua <b>một lần</b> là tải lại <b>vĩnh viễn</b> bằng tài khoản đó, kể cả khi file được cập nhật bản mới.</p>
       <div class="files-list" id="paid-list"><div class="files-empty">Đang tải danh sách…</div></div>
     </div>
     <div class="owner-card" id="owner-card">
       <button class="owner-toggle" id="owner-toggle" type="button" aria-expanded="false">🔐 Chủ web: tải file lên ▾</button>
       <div class="owner-panel" id="owner-panel">
-        <p class="owner-guide">File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại). Tải lên, sửa giá/mã và xóa file đều qua máy chủ Giaulink, chỉ cần đăng nhập admin, không cần khóa riêng nữa. Admin thấy nút <b>Xóa</b> cạnh từng file trong danh sách Miễn phí/Trả phí để xóa file ngay trên web.</p>
+        <p class="owner-guide">File tối đa <b>10 GB</b> (trên 1 GB web tự tách thành nhiều phần, tải về tự gộp lại). Tải lên, sửa giá, cập nhật và xóa file đều qua máy chủ Giaulink, chỉ cần đăng nhập admin, không cần khóa riêng nữa. Admin thấy nút <b>Cập nhật</b> và <b>Xóa</b> cạnh từng file: Cập nhật thay file cũ bằng bản mới, giữ nguyên giá, lượt tải và quyền của người đã mua.</p>
         <label class="owner-pick" id="pick-label" for="file-input">📤 Bấm để chọn file tải lên (tối đa 10 GB)</label>
         <input id="file-input" type="file" hidden>
+        <input id="update-input" type="file" hidden>
         <div class="seg">
           <button type="button" id="seg-free" class="on">🆓 Miễn phí</button>
           <button type="button" id="seg-paid">💰 Trả phí</button>
         </div>
         <div class="owner-row paid-fields" id="paid-fields">
-          <input class="owner-input" id="up-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ, vd 20000">
-          <input class="owner-input" id="up-code" type="text" placeholder="Mã mở khóa tự đặt" autocomplete="off">
+          <input class="owner-input" id="up-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ, vd 20000 — người mua trả bằng số dư">
         </div>
         <button class="owner-upload" id="btn-upload" type="button">Tải lên</button>
         <div class="up-progress" id="up-progress"><div class="up-bar" id="up-bar"></div></div>
         <p class="owner-status" id="owner-status"></p>
         <div id="edit-paid-block">
-        <p class="owner-sub">✏️ Sửa giá / mã cho file trả phí</p>
+        <p class="owner-sub">✏️ Sửa giá cho file trả phí</p>
         <div class="owner-row">
           <select class="owner-input" id="edit-select"><option value="">— chọn file —</option></select>
         </div>
         <div class="owner-row">
-          <input class="owner-input" id="edit-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ mới">
-          <input class="owner-input" id="edit-code" type="text" placeholder="Mã mở khóa mới" autocomplete="off">
+          <input class="owner-input" id="edit-price" type="number" min="1000" step="1000" placeholder="Giá VNĐ mới (người đã mua không bị trừ thêm)">
         </div>
         <div class="owner-row">
           <button class="owner-btn" id="edit-save" type="button" style="flex:1">Lưu trả phí</button>
           <button class="owner-btn ghost" id="edit-free" type="button" style="flex:1">Chuyển miễn phí</button>
         </div>
         </div>
-        <p class="owner-warn">Lưu ý: file tải lên/tải xuống đều đi qua máy chủ Giaulink trên Railway nên tốn tài nguyên theo dung lượng, file càng nặng càng tốn. File trả phí được kiểm tra mã ngay trên máy chủ.</p>
+        <p class="owner-warn">Lưu ý: file tải lên/tải xuống đều đi qua máy chủ Giaulink trên Railway nên tốn tài nguyên theo dung lượng, file càng nặng càng tốn. File trả phí được kiểm tra quyền mua ngay trên máy chủ.</p>
       </div>
     </div>
   </section>
@@ -664,18 +668,18 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
     </div>
   </section>
 </main>
-<div class="unlock-backdrop" id="unlock-backdrop">
-  <div class="unlock-box" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
-    <h3 id="unlock-title">🔒 Mở khóa để tải</h3>
-    <p class="unlock-file" id="unlock-file"></p>
-    <p class="unlock-price" id="unlock-price"></p>
-    <p class="unlock-note">Donate đúng số tiền qua ZyPage, rồi liên hệ Discord <a href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener" style="color:#ffd7f2;font-weight:800"><b>chexanhlee</b></a> để lấy mã mở khóa.</p>
-    <a class="unlock-donate" href="https://zypage.com/tienlonton" target="_blank" rel="noopener">♥ Donate qua ZyPage</a>
-    <div class="unlock-row">
-      <input class="owner-input" id="unlock-code" type="text" placeholder="Nhập mã mở khóa" autocomplete="off">
-      <button class="owner-btn" id="unlock-btn" type="button">Mở khóa</button>
+<div class="buy-backdrop" id="buy-backdrop">
+  <div class="buy-box" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <h3 id="buy-title">🛒 Mua file bằng số dư</h3>
+    <p class="buy-file" id="buy-file"></p>
+    <p class="buy-price" id="buy-price"></p>
+    <p class="buy-note" id="buy-note">Tiền sẽ trừ thẳng vào số dư trên web của tài khoản đang đăng nhập. Mua một lần là tải lại vĩnh viễn, kể cả khi file cập nhật bản mới.</p>
+    <p class="buy-msg" id="buy-msg"></p>
+    <div class="buy-row">
+      <button class="owner-btn" id="buy-btn" type="button">Mua ngay</button>
+      <button class="owner-btn ghost" id="buy-topup-btn" type="button">💳 Nạp tiền</button>
     </div>
-    <button class="unlock-close" id="unlock-close" type="button">Đóng</button>
+    <button class="buy-close" id="buy-close" type="button">Đóng</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1054,14 +1058,18 @@ setInterval(function(){
 <script>
 (function(){
   /* Dia chi dich vu giau link Giaulink: danh sach, tai len, tai xuong,
-     sua gia/ma va xoa file deu di qua day, trang khong goi thang kho chua. */
+     sua gia, cap nhat va xoa file deu di qua day, trang khong goi thang kho chua. */
   var FILE_PROXY_URL='https://giaulink.up.railway.app';
   var MAX_SIZE=10*1024*1024*1024; /* 10 GB tong, tren 1 GB tu tach phan */
   var PART_SIZE=512*1024*1024; /* moi phan 512 MB khi tach file lon */
   var splitCfg={},allAssets=[];
-  var assets=[],paidCfg={},uploadPaid=false,unlockTarget=null;
-  var adminCodes=null; /* ma mo khoa goc, chi admin lay duoc tu Giaulink */
-  var currentFileTab='free',paidAssetCount=0,filesLoaded=false,deletingFileName='';
+  var assets=[],paidCfg={},uploadPaid=false,buyTarget=null,buying=false;
+  /* Quyen so huu file tra phi nam phia may chu theo tai khoan: mua mot lan
+     la tai lai vinh vien tren moi may. ownedFiles chi la ban sao de hien
+     nut Da mua/Tai xuong; may chu kiem tra lai moi lan tai. */
+  var ownedFiles={},ownedForAccount='',purchasesLoaded=false;
+  var currentFileTab='free',paidAssetCount=0,filesLoaded=false;
+  var deletingFileName='',updatingFileName='',updateTargetAsset=null;
   function updateEditBlock(){
     var block=document.getElementById('edit-paid-block');
     if(block)block.classList.toggle('show',currentFileTab==='paid'&&paidAssetCount>0);
@@ -1084,49 +1092,25 @@ setInterval(function(){
     if(['js','html','css','py','java','json','yml','yaml'].indexOf(ext)>=0)return '💻';
     return '📄';
   }
-  function sha256(text){
-    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
-      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
-    });
-  }
   var downloadCounts={};
   var listWarnings=[];
-  /* Trang thai mo khoa gan rieng tung tai khoan tren trinh duyet nay:
-     tai khoan A mo khoa khong lam tai khoan B hay khach duoc mo san,
-     quay lai A thi van mo nhu cu. Khoa cu dang dung chung (bmt-unlock:<ten>
-     va bmt-code:<ten>) bi xoa de khong ro sang tai khoan khac. */
   function accountKey(){return window.__bmtAccountKey||'guest'}
-  function unlockKey(name){return 'bmt-unlock:v2:'+encodeURIComponent(accountKey())+':'+name}
-  function codeKey(name){return 'bmt-code:v2:'+encodeURIComponent(accountKey())+':'+name}
-  (function clearLegacyUnlock(){
-    try{
-      var doomed=[];
-      for(var i=0;i<localStorage.length;i++){
-        var k=localStorage.key(i);
-        if(k&&((k.indexOf('bmt-unlock:')===0&&k.indexOf('bmt-unlock:v2:')!==0)||
-               (k.indexOf('bmt-code:')===0&&k.indexOf('bmt-code:v2:')!==0)))doomed.push(k);
-      }
-      doomed.forEach(function(k){localStorage.removeItem(k)});
-    }catch(e){}
-  })();
-  function clearUnlockForFile(name){
-    try{
-      var doomed=[];
-      for(var i=0;i<localStorage.length;i++){
-        var k=localStorage.key(i);if(!k)continue;
-        ['bmt-unlock:v2:','bmt-code:v2:'].forEach(function(prefix){
-          if(k.indexOf(prefix)!==0)return;
-          var rest=k.slice(prefix.length),sep=rest.indexOf(':');
-          if(sep>=0&&rest.slice(sep+1)===name)doomed.push(k);
-        });
-      }
-      doomed.forEach(function(k){localStorage.removeItem(k)});
-    }catch(e){}
-  }
-  function isUnlocked(asset){
+  function isOwned(asset){
+    if(window.__bmtIsAdmin)return true;
     if(window.__bmtAccountReady===false)return false;
-    var cfg=paidCfg[asset.name];
-    return cfg&&cfg.hash&&localStorage.getItem(unlockKey(asset.name))===cfg.hash;
+    if(ownedForAccount!==accountKey())return false;
+    return !!ownedFiles[asset.name];
+  }
+  function downloadPaid(asset){
+    if(!window.__bmtAccessToken){openBuy(asset);return}
+    /* Token gui trong body POST toi Giaulink, khong nam tren URL.
+       May chu kiem tra da mua/admin roi moi gui file. */
+    var f=document.createElement('form');f.method='POST';
+    f.action=FILE_PROXY_URL.replace(/\/+$/,'')+'/download';f.target='_blank';
+    [['name',asset.name],['access_token',window.__bmtAccessToken]].forEach(function(kv){
+      var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i);
+    });
+    document.body.appendChild(f);f.submit();f.remove();
   }
   function rowFor(asset,paid){
     var row=document.createElement('div');row.className='file-row';
@@ -1140,6 +1124,11 @@ setInterval(function(){
       price.textContent='💰 '+fmtPrice(paidCfg[asset.name].price);
       price.title='Giá file: '+fmtPrice(paidCfg[asset.name].price);
       nameLine.appendChild(price);
+      if(!window.__bmtIsAdmin&&isOwned(asset)){
+        var owned=document.createElement('span');owned.className='file-owned-badge';
+        owned.textContent='✅ Đã mua';owned.title='Đã mua bằng số dư, tải lại vĩnh viễn';
+        nameLine.appendChild(owned);
+      }
     }
     var meta=document.createElement('span');meta.className='file-meta';
     var downloads=(typeof asset.downloads==='number')?asset.downloads:(downloadCounts[asset.name]||0);
@@ -1147,21 +1136,14 @@ setInterval(function(){
     meta.textContent=fmtSize(asset.size)+dlText;
     info.appendChild(nameLine);info.appendChild(meta);
     row.appendChild(icon);row.appendChild(info);
-    if(paid&&!isUnlocked(asset)){
-      var btn=document.createElement('button');btn.type='button';btn.className='file-btn';btn.textContent='🔒 Mở khóa';
-      btn.addEventListener('click',function(){openUnlock(asset)});
+    if(paid&&!isOwned(asset)){
+      var btn=document.createElement('button');btn.type='button';btn.className='file-btn';
+      btn.textContent='🛒 Mua ngay';
+      btn.addEventListener('click',function(){openBuy(asset)});
       row.appendChild(btn);
     }else if(paid){
       var pb=document.createElement('button');pb.type='button';pb.className='file-btn';pb.textContent='Tải xuống';
-      pb.addEventListener('click',function(){
-        var code=localStorage.getItem(codeKey(asset.name))||'';
-        if(!code){openUnlock(asset);return}
-        var f=document.createElement('form');f.method='POST';f.action=FILE_PROXY_URL.replace(/\/+$/,'')+'/download';f.target='_blank';
-        [['name',asset.name],['code',code]].forEach(function(kv){
-          var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i);
-        });
-        document.body.appendChild(f);f.submit();f.remove();
-      });
+      pb.addEventListener('click',function(){downloadPaid(asset)});
       row.appendChild(pb);
     }else{
       var a=document.createElement('a');a.className='file-btn';a.textContent='Tải xuống';
@@ -1170,36 +1152,20 @@ setInterval(function(){
       row.appendChild(a);
     }
     if(window.__bmtIsAdmin){
+      var upd=document.createElement('button');upd.type='button';upd.className='file-update-btn';
+      upd.textContent=updatingFileName===asset.name?'Đang cập nhật…':'⬆ Cập nhật';
+      upd.disabled=!!updatingFileName||!!deletingFileName;
+      upd.title='Thay file '+asset.name+' bằng bản mới, giữ nguyên giá và quyền người đã mua';
+      upd.setAttribute('aria-label','Cập nhật file '+asset.name);
+      upd.addEventListener('click',function(){pickUpdateFile(asset)});
+      row.appendChild(upd);
       var del=document.createElement('button');del.type='button';del.className='file-delete-btn';
       del.textContent=deletingFileName===asset.name?'Đang xóa…':'🗑 Xóa';
-      del.disabled=!!deletingFileName;
+      del.disabled=!!deletingFileName||!!updatingFileName;
       del.title='Xóa file '+asset.name;
       del.setAttribute('aria-label','Xóa file '+asset.name);
       del.addEventListener('click',function(){deleteAsset(asset,paid,del)});
       row.appendChild(del);
-    }
-    if(paid&&window.__bmtIsAdmin){
-      var wrap=document.createElement('div');
-      wrap.appendChild(row);
-      var codeLine=document.createElement('div');codeLine.className='file-admin-code';
-      var known=adminCodes&&Object.prototype.hasOwnProperty.call(adminCodes,asset.name)?adminCodes[asset.name]:undefined;
-      if(known){
-        var label=document.createElement('span');label.textContent='🔑 Mã mở khóa: ';
-        var codeEl=document.createElement('b');codeEl.textContent=known;
-        var copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='copy-btn';copyBtn.textContent='Sao chép';
-        copyBtn.addEventListener('click',function(){
-          function done(){showToast('Đã sao chép mã mở khóa ✓')}
-          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(known).then(done,function(){showToast('Chưa sao chép được, m tự chép mã nha')});
-          else showToast('Chưa sao chép được, m tự chép mã nha');
-        });
-        codeLine.appendChild(label);codeLine.appendChild(codeEl);codeLine.appendChild(copyBtn);
-      }else if(adminCodes){
-        codeLine.textContent='🔑 File cũ chưa lưu mã mở khóa, sửa mã ở phần dưới hoặc tải lên lại để hiện mã nha.';
-      }else{
-        codeLine.textContent='🔑 Đang lấy mã mở khóa…';
-      }
-      wrap.appendChild(codeLine);
-      return wrap;
     }
     return row;
   }
@@ -1223,6 +1189,24 @@ setInterval(function(){
     sel.value=paidCfg[cur]?cur:'';
     updateEditBlock();
   }
+  function fetchPurchases(){
+    var key=accountKey();
+    if(!window.__bmtAccessToken||key==='guest'){
+      ownedFiles={};ownedForAccount=key;purchasesLoaded=true;return Promise.resolve();
+    }
+    if(ownedForAccount!==key){ownedFiles={};ownedForAccount=key;purchasesLoaded=false}
+    return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/my-purchases?t='+Date.now(),
+      {cache:'no-store',headers:{'Authorization':'Bearer '+window.__bmtAccessToken}})
+      .then(function(r){return r.json().catch(function(){return null}).then(function(d){
+        if(accountKey()!==key)return; /* da chuyen tai khoan giua chung */
+        if(r.ok&&d&&Array.isArray(d.purchases)){
+          ownedFiles={};
+          d.purchases.forEach(function(p){if(p&&p.name)ownedFiles[p.name]=true});
+        }
+        purchasesLoaded=true;
+      })})
+      .catch(function(){purchasesLoaded=true});
+  }
   function refresh(){
     /* Danh sach file chi lay qua Giaulink. Giaulink loi thi hien thong bao
        tieng Viet kem nut Thu lai, khong goi thang kho chua nua. */
@@ -1242,22 +1226,13 @@ setInterval(function(){
           allAssets=Array.isArray(d.allAssets)?d.allAssets:d.files;
           paidCfg={};splitCfg={};
           d.files.forEach(function(a){
-            if(a.paid&&a.paid.hash)paidCfg[a.name]={price:a.paid.price,hash:a.paid.hash};
+            if(a.paid&&a.paid.price>0)paidCfg[a.name]={price:a.paid.price};
             if(a.source==='split'&&a.parts)splitCfg[a.name]={size:a.size,parts:a.parts};
           });
           if(Array.isArray(d.warnings))listWarnings=listWarnings.concat(d.warnings);
         });
     }
-    function fetchAdminCodes(){
-      if(!window.__bmtIsAdmin||!window.__bmtAccessToken){adminCodes=null;return Promise.resolve()}
-      return fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-codes?t='+Date.now(),
-        {cache:'no-store',headers:{'Authorization':'Bearer '+window.__bmtAccessToken}})
-        .then(function(r){return r.json().catch(function(){return null}).then(function(d){
-          adminCodes=(r.ok&&d&&d.codes)?d.codes:{};
-        })})
-        .catch(function(){adminCodes={}});
-    }
-    return viaProxy().then(fetchAdminCodes).then(function(){
+    return viaProxy().then(fetchPurchases).then(function(){
       filesLoaded=true;render();
       if(listWarnings.length&&assets.length)showToast(listWarnings[0]);
     }).catch(function(err){
@@ -1274,39 +1249,92 @@ setInterval(function(){
       });
     });
   }
-  /* Đăng nhập/đăng xuất xong thì vẽ lại danh sách để nút Xóa
-     chỉ xuất hiện với admin và biến mất ngay khi không còn là admin. */
-  window.__bmtRenderFiles=function(){if(filesLoaded)render()};
-  /* Mở khóa */
-  var backdrop=document.getElementById('unlock-backdrop');
-  function openUnlock(asset){
-    unlockTarget=asset;
-    document.getElementById('unlock-file').textContent=asset.name;
-    document.getElementById('unlock-price').textContent=fmtPrice(paidCfg[asset.name].price);
-    document.getElementById('unlock-code').value='';
+  /* Dang nhap/dang xuat/chuyen tai khoan: xoa quyen hien thi cua tai khoan
+     cu ngay, lay lai danh sach da mua cua tai khoan moi tu may chu. */
+  window.__bmtRenderFiles=function(){
+    if(ownedForAccount!==accountKey()){ownedFiles={};ownedForAccount=accountKey();purchasesLoaded=false}
+    if(filesLoaded)render();
+    fetchPurchases().then(function(){if(filesLoaded)render()});
+  };
+  /* Mua file bang so du */
+  var backdrop=document.getElementById('buy-backdrop');
+  var buyMsg=document.getElementById('buy-msg');
+  function setBuyMsg(text){
+    buyMsg.textContent=text||'';
+    buyMsg.classList.toggle('show',!!text);
+  }
+  function openBuy(asset){
+    buyTarget=asset;buying=false;
+    document.getElementById('buy-file').textContent=asset.name;
+    document.getElementById('buy-price').textContent=fmtPrice(paidCfg[asset.name].price);
+    var btn=document.getElementById('buy-btn');
+    btn.disabled=false;
+    setBuyMsg('');
+    if(!window.__bmtUser){
+      document.getElementById('buy-note').textContent='Bạn cần đăng nhập Tài khoản Acloud trước, rồi nạp tiền vào số dư để mua file này. Mua một lần là tải lại vĩnh viễn bằng tài khoản đó.';
+      btn.textContent='Đăng nhập để mua';
+    }else{
+      document.getElementById('buy-note').textContent='Tiền sẽ trừ thẳng vào số dư trên web của tài khoản đang đăng nhập. Mua một lần là tải lại vĩnh viễn, kể cả khi file cập nhật bản mới.';
+      btn.textContent='Mua ngay · '+fmtPrice(paidCfg[asset.name].price);
+    }
     backdrop.classList.add('show');
-    setTimeout(function(){document.getElementById('unlock-code').focus()},80);
   }
-  function closeUnlock(){backdrop.classList.remove('show');unlockTarget=null}
-  document.getElementById('unlock-close').addEventListener('click',closeUnlock);
-  backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeUnlock()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeUnlock()});
-  function tryUnlock(){
-    if(!unlockTarget)return;
-    if(window.__bmtAccountReady===false){showToast('Đang kiểm tra đăng nhập, chờ một chút nha');return}
-    var code=document.getElementById('unlock-code').value.trim();
-    if(!code){showToast('Nhập mã mở khóa đã nha');return}
-    var asset=unlockTarget,cfg=paidCfg[asset.name];
-    sha256(code).then(function(hash){
-      if(cfg&&hash===cfg.hash){
-        localStorage.setItem(unlockKey(asset.name),hash);
-        localStorage.setItem(codeKey(asset.name),code);
-        closeUnlock();render();showToast('Mở khóa thành công, bấm Tải xuống nha');
-      }else showToast('Mã chưa đúng, kiểm tra lại nha');
-    }).catch(function(){showToast('Trình duyệt không hỗ trợ kiểm tra mã')});
-  }
-  document.getElementById('unlock-btn').addEventListener('click',tryUnlock);
-  document.getElementById('unlock-code').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock()});
+  function closeBuy(){if(!buying){backdrop.classList.remove('show');buyTarget=null}}
+  document.getElementById('buy-close').addEventListener('click',closeBuy);
+  backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeBuy()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
+  document.getElementById('buy-topup-btn').addEventListener('click',function(){
+    closeBuy();
+    var topupBtn=document.getElementById('menu-topup');
+    if(topupBtn)topupBtn.click();
+  });
+  document.getElementById('buy-btn').addEventListener('click',function(){
+    if(!buyTarget||buying)return;
+    if(window.__bmtAccountReady===false){setBuyMsg('Đang kiểm tra đăng nhập, chờ một chút nha.');return}
+    if(!window.__bmtUser||!window.__bmtAccessToken){
+      closeBuy();
+      var authBtn=document.getElementById('menu-auth');
+      if(authBtn)authBtn.click();
+      return;
+    }
+    var asset=buyTarget,btn=document.getElementById('buy-btn');
+    buying=true;btn.disabled=true;btn.textContent='Đang mua…';setBuyMsg('');
+    fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/purchase',{
+      method:'POST',cache:'no-store',
+      headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
+      body:JSON.stringify({name:asset.name})
+    }).then(function(r){
+      return r.json().catch(function(){return null}).then(function(d){
+        if(!r.ok){
+          var err=new Error((d&&d.error)||('Chưa mua được file (lỗi '+r.status+'), thử lại nha'));
+          err.data=d;throw err;
+        }
+        return d;
+      });
+    }).then(function(d){
+      ownedFiles[asset.name]=true;ownedForAccount=accountKey();purchasesLoaded=true;
+      buying=false;backdrop.classList.remove('show');buyTarget=null;
+      render();
+      if(d&&d.status==='already_owned')showToast('Bạn đã mua file này rồi, tải xuống thoải mái nha ✓');
+      else showToast('Mua thành công ✓ Số dư còn '+fmtPrice(d&&d.balance)+'. Bấm Tải xuống nha');
+      /* Cap nhat so du hien trong menu/man hinh nap tien. */
+      if(d&&typeof d.balance==='number'){
+        var menuValue=document.getElementById('menu-balance-value');
+        var topupValue=document.getElementById('topup-balance-value');
+        if(menuValue)menuValue.textContent=fmtPrice(d.balance);
+        if(topupValue)topupValue.textContent=fmtPrice(d.balance);
+      }
+    }).catch(function(err){
+      buying=false;btn.disabled=false;
+      btn.textContent='Mua ngay · '+fmtPrice(paidCfg[asset.name].price);
+      var msg=(err&&err.message)||'Chưa mua được file, thử lại nha';
+      if(/Failed to fetch|NetworkError/i.test(msg))msg='Mạng đang lỗi, chưa rõ mua thành công chưa. Bấm Mua ngay lại nha, đã mua rồi thì không bị trừ thêm.';
+      setBuyMsg(msg);
+      /* Mang loi sau khi may chu da tru tien: tai lai quyen so huu de
+         nut chuyen thanh Tai xuong neu da mua thanh cong. */
+      fetchPurchases().then(function(){render()});
+    });
+  });
   /* Chủ web */
   var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
   toggle.addEventListener('click',function(){
@@ -1327,12 +1355,11 @@ setInterval(function(){
     var f=fileInput.files[0];
     document.getElementById('pick-label').textContent=f?('📄 '+f.name+' · '+fmtSize(f.size)):'📤 Bấm để chọn file tải lên (tối đa 10 GB)';
   });
-  function uploadBlob(blob,name,price,hash,part,onProgress,code){
-    /* Tai len qua proxy Giaulink: trinh duyet gui thang file (stream),
-       proxy xac thuc admin bang phien dang nhap Supabase roi day len
-       kho chua. File tren 1 GB duoc cat thanh phan 512 MB gui
-       lan luot kem thong tin phan may/tong may phan. Gia/hash tra phi
-       gui kem de proxy luu vao paid-files.json phia may chu. */
+  function uploadBlob(blob,name,opts,part,onProgress){
+    /* Tai len/cap nhat qua proxy Giaulink: trinh duyet gui thang file
+       (stream), proxy xac thuc admin bang phien dang nhap Supabase roi day
+       len kho chua. File tren 1 GB duoc cat thanh phan 512 MB gui lan luot.
+       Cap nhat gui kem ten file goc de may chu giu nguyen gia/quyen mua. */
     return new Promise(function(resolve,reject){
       if(!FILE_PROXY_URL){reject(new Error('Web chưa gắn địa chỉ máy chủ Giaulink nên chưa tải file lên được'));return}
       if(!window.__bmtAccessToken){reject(new Error('Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin rồi tải lên nha'));return}
@@ -1340,7 +1367,8 @@ setInterval(function(){
       xhr.open('POST',FILE_PROXY_URL.replace(/\/+$/,'')+'/upload?name='+encodeURIComponent(name));
       xhr.setRequestHeader('Authorization','Bearer '+window.__bmtAccessToken);
       xhr.setRequestHeader('Content-Type',blob.type||'application/octet-stream');
-      if(price>0&&hash){xhr.setRequestHeader('X-File-Price',String(price));xhr.setRequestHeader('X-File-Hash',hash);if(code)xhr.setRequestHeader('X-File-Code',encodeURIComponent(code))}
+      if(opts&&opts.price>0)xhr.setRequestHeader('X-File-Price',String(opts.price));
+      if(opts&&opts.updateTarget)xhr.setRequestHeader('X-Update-File',encodeURIComponent(opts.updateTarget));
       if(part){
         xhr.setRequestHeader('X-Part-Index',String(part.index));
         xhr.setRequestHeader('X-Part-Total',String(part.total));
@@ -1358,7 +1386,10 @@ setInterval(function(){
       xhr.send(blob);
     });
   }
-  function uploadAsset(file,price,hash,code){
+  function uploadAsset(file,opts){
+    /* opts: {price} tai len moi tra phi, {updateTarget} cap nhat file cu
+       (ten file moi tren web giu nguyen ten cu, ke ca file lon tach phan). */
+    var targetName=(opts&&opts.updateTarget)||file.name;
     var bar=document.getElementById('up-bar'),wrap=document.getElementById('up-progress');
     wrap.classList.add('show');bar.style.width='0%';
     function progress(loaded){
@@ -1369,55 +1400,79 @@ setInterval(function(){
     function done(result){wrap.classList.remove('show');return result}
     function fail(err){wrap.classList.remove('show');throw err}
     if(file.size<=1024*1024*1024){
-      return uploadBlob(file,file.name,price,hash,null,progress,code).then(done,fail);
+      return uploadBlob(file,targetName,opts,null,progress).then(done,fail);
     }
-    /* File tren 1 GB: cat thanh cac phan 512 MB, gui lan luot,
-       thanh tien trinh tinh tong the tren ca file. */
     var total=Math.ceil(file.size/PART_SIZE),index=0,lastResult=null;
     function next(){
       if(index>=total)return Promise.resolve(lastResult||{});
       index++;
       var start=(index-1)*PART_SIZE;
       var blob=file.slice(start,Math.min(start+PART_SIZE,file.size));
-      var partName=file.name+'.part'+String(index).padStart(3,'0');
-      status('Đang tải phần '+index+'/'+total+' của file '+file.name+'…');
-      return uploadBlob(blob,partName,price,hash,
-        {index:index,total:total,originalName:file.name,originalSize:file.size},
-        function(loaded){progress(start+loaded)},code)
+      var partName=targetName+'.part'+String(index).padStart(3,'0');
+      status('Đang tải phần '+index+'/'+total+' của file '+targetName+'…');
+      return uploadBlob(blob,partName,opts,
+        {index:index,total:total,originalName:targetName,originalSize:file.size},
+        function(loaded){progress(start+loaded)})
         .then(function(result){lastResult=result;return next()});
     }
     return next().then(done,fail);
   }
+  var updateInput=document.getElementById('update-input');
+  function pickUpdateFile(asset){
+    if(!window.__bmtIsAdmin){showToast('Chỉ tài khoản admin mới cập nhật file được nha');return}
+    if(updatingFileName||deletingFileName)return;
+    updateTargetAsset=asset;
+    updateInput.value='';
+    updateInput.click();
+  }
+  updateInput.addEventListener('change',function(){
+    var file=updateInput.files[0],asset=updateTargetAsset;
+    updateTargetAsset=null;
+    if(!file||!asset)return;
+    if(file.size===0){status('File rỗng, chọn file khác nha');showToast('File rỗng, chọn file khác nha');return}
+    if(file.size>MAX_SIZE){status('File nặng '+fmtSize(file.size)+', tối đa 10 GB thôi nha');return}
+    var paid=paidCfg[asset.name];
+    var question='Cập nhật file "'+asset.name+'" bằng bản mới "'+file.name+'" ('+fmtSize(file.size)+')?\n\n'
+      +'Tên file trên web giữ nguyên. '
+      +(paid?'Giá '+fmtPrice(paid.price)+' giữ nguyên, người đã mua tải bản mới miễn phí, không phải mua lại.':'File miễn phí vẫn miễn phí.')
+      +'\nLượt tải giữ nguyên. Bản cũ sẽ bị thay thế.';
+    if(!window.confirm(question))return;
+    updatingFileName=asset.name;render();
+    status('Đang cập nhật file '+asset.name+'…');
+    showToast('Đang cập nhật '+asset.name+'…');
+    uploadAsset(file,{updateTarget:asset.name}).then(function(result){
+      updatingFileName='';
+      status(result&&result.warning?result.warning:'Đã cập nhật file '+asset.name+' ✓ Giá, lượt tải và quyền người đã mua giữ nguyên');
+      showToast('Đã cập nhật '+asset.name+' ✓');
+      return refresh();
+    }).catch(function(err){
+      updatingFileName='';
+      var msg=(err&&err.message)||'Cập nhật chưa được, thử lại nha';
+      status(msg);showToast(msg);
+      return refresh().then(function(){status(msg)});
+    });
+  });
   function deleteAsset(asset,paid,btn){
     if(!window.__bmtIsAdmin){
       status('Chỉ tài khoản admin mới xóa file được nha');
       showToast('Chỉ tài khoản admin mới xóa file được nha');
       return;
     }
-    if(deletingFileName)return;
+    if(deletingFileName||updatingFileName)return;
     if(!window.__bmtAccessToken){
       var noLoginMsg='Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin rồi xóa nha';
       status(noLoginMsg);showToast(noLoginMsg);
       return;
     }
-    if(!FILE_PROXY_URL){
-      status('Web chưa gắn địa chỉ máy chủ Giaulink nên chưa xóa file được');
-      return;
-    }
     var isPaid=!!(paid||paidCfg[asset.name]);
     var question='Xóa file "'+asset.name+'" khỏi web?\n\n'
       +'File sẽ bị xóa khỏi kho chứa và người khác không tải xuống được nữa.'
-      +(isPaid?'\nGiá và mã mở khóa của file trả phí này cũng sẽ bị gỡ.':'')
+      +(isPaid?'\nGiá trả phí của file này cũng sẽ bị gỡ. Người đã mua sẽ không tải lại được nữa.':'')
       +'\n\nHành động này không hoàn tác trực tiếp trên web. M chắc chắn muốn xóa không?';
     if(!window.confirm(question))return;
-
     deletingFileName=asset.name;
     render();
     status('Đang xóa file '+asset.name+'…');
-
-    /* Xoa qua Giaulink: may chu xac thuc admin bang phien dang nhap
-       Supabase roi tu xoa bang khoa phia may chu, trinh duyet
-       khong can khoa rieng nua. */
     fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/delete-file',{
       method:'POST',cache:'no-store',
       headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
@@ -1428,7 +1483,6 @@ setInterval(function(){
         return d;
       });
     }).then(function(){
-      clearUnlockForFile(asset.name);
       deletingFileName='';
       status('Đã xóa file '+asset.name+' ✓ Danh sách đã cập nhật');
       showToast('Đã xóa file '+asset.name+' ✓');
@@ -1448,16 +1502,13 @@ setInterval(function(){
     if(!file){status('Chọn file trước đã nha');return}
     if(file.size===0){status('File rỗng, chọn file khác nha');return}
     if(file.size>MAX_SIZE){status('File nặng '+fmtSize(file.size)+', tối đa 10 GB thôi nha');return}
-    var price=0,code='';
+    var price=0;
     if(uploadPaid){
       price=parseInt(document.getElementById('up-price').value,10)||0;
-      code=document.getElementById('up-code').value.trim();
       if(price<1000){status('Giá tối thiểu 1.000đ nha');return}
-      if(!code){status('Đặt mã mở khóa đã nha');return}
     }
     uploadBtn.disabled=true;status('Đang chuẩn bị tải lên…');
-    (uploadPaid?sha256(code):Promise.resolve(''))
-      .then(function(hash){return uploadAsset(file,uploadPaid?price:0,hash,uploadPaid?code:'')})
+    uploadAsset(file,uploadPaid?{price:price}:{})
       .then(function(result){
         status(result&&result.warning?result.warning:'Tải lên xong ✓ File đã hiện trong danh sách');
         fileInput.value='';document.getElementById('pick-label').textContent='📤 Bấm để chọn file tải lên (tối đa 10 GB)';
@@ -1467,28 +1518,26 @@ setInterval(function(){
       .then(function(){uploadBtn.disabled=false});
   });
   document.getElementById('edit-save').addEventListener('click',function(){
-    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá/mã được nha');return}
+    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá được nha');return}
     var name=document.getElementById('edit-select').value;
     var price=parseInt(document.getElementById('edit-price').value,10)||0;
-    var code=document.getElementById('edit-code').value.trim();
     if(!name){status('Chọn file cần sửa đã nha');return}
     if(price<1000){status('Giá tối thiểu 1.000đ nha');return}
-    if(!code){status('Nhập mã mở khóa mới đã nha');return}
     if(!window.__bmtAccessToken){status('Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin nha');return}
-    status('Đang lưu giá/mã…');
+    status('Đang lưu giá…');
     fetch(FILE_PROXY_URL.replace(/\/+$/,'')+'/admin/paid-config',{
       method:'POST',cache:'no-store',
       headers:{'Authorization':'Bearer '+window.__bmtAccessToken,'Content-Type':'application/json'},
-      body:JSON.stringify({name:name,price:price,code:code})
+      body:JSON.stringify({name:name,price:price})
     }).then(function(r){
       return r.json().catch(function(){return null}).then(function(d){
-        if(!r.ok)throw new Error((d&&d.error)||('Lưu giá/mã chưa được (lỗi '+r.status+')'));
+        if(!r.ok)throw new Error((d&&d.error)||('Lưu giá chưa được (lỗi '+r.status+')'));
       });
-    }).then(function(){status('Đã lưu giá/mã cho '+name+' ✓');return refresh()})
+    }).then(function(){status('Đã lưu giá cho '+name+' ✓ Người đã mua không bị trừ thêm');return refresh()})
       .catch(function(err){status(err.message||'Có lỗi, thử lại nha')});
   });
   document.getElementById('edit-free').addEventListener('click',function(){
-    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá/mã được nha');return}
+    if(!window.__bmtIsAdmin){status('Chỉ tài khoản admin mới sửa giá được nha');return}
     var name=document.getElementById('edit-select').value;
     if(!name){status('Chọn file cần chuyển đã nha');return}
     if(!window.__bmtAccessToken){status('Phiên đăng nhập hết hạn, đăng xuất rồi đăng nhập lại admin nha');return}
