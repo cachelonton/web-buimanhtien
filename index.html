@@ -361,6 +361,12 @@ body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
 .admin-stats-box{padding:14px 10px;border-radius:17px;text-align:center;background:linear-gradient(130deg,rgba(245,158,11,.28),rgba(255,95,210,.26) 55%,rgba(124,58,237,.32));border:1px solid rgba(253,230,138,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .admin-stats-box small{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fde68a;text-transform:uppercase}
 .admin-stats-box strong{display:block;margin-top:3px;font-size:25px;font-weight:900;color:#fff;text-shadow:0 0 16px rgba(251,191,36,.75)}
+button.admin-stats-box{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+button.admin-stats-box:active{transform:scale(.97)}
+button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
+.admin-stats-box .admin-stats-tap{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#fef3c7}
+.admin-accounts-panel.flash{animation:adminAccountsFlash 1.2s ease}
+@keyframes adminAccountsFlash{0%,100%{box-shadow:0 0 28px rgba(56,189,248,.2),inset 0 1px 0 rgba(255,255,255,.3)}35%{box-shadow:0 0 0 3px rgba(125,211,252,.95),0 0 42px rgba(56,189,248,.75)}}
 .admin-stats-list{margin-top:10px;display:flex;flex-direction:column;gap:7px;max-height:430px;overflow-y:auto;scrollbar-width:none}
 .admin-stats-list::-webkit-scrollbar{display:none}
 .admin-stats-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
@@ -728,24 +734,24 @@ body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
     <button class="files-back" id="admin-stats-back" type="button">← Quay lại hồ sơ</button>
     <div class="topup-card">
       <h2>📊 Thống kê người dùng</h2>
-      <p class="topup-sub">Chỉ admin xem được. Số liệu lấy thẳng từ máy chủ, không hiện email của người khác.</p>
+      <p class="topup-sub">Chỉ admin xem được. Số liệu lấy thẳng từ máy chủ, email chỉ hiện cho admin. Mật khẩu không xem được.</p>
       <div class="admin-stats-grid">
-        <div class="admin-stats-box"><small>Tổng tài khoản</small><strong id="admin-stats-total">…</strong></div>
+        <button class="admin-stats-box" id="admin-stats-total-box" type="button" aria-controls="admin-accounts-panel"><small>Tổng tài khoản</small><strong id="admin-stats-total">…</strong><span class="admin-stats-tap">👥 Bấm để xem danh sách</span></button>
         <div class="admin-stats-box"><small>Tổng số dư</small><strong id="admin-stats-balance">…</strong></div>
         <div class="admin-stats-box"><small>Mới hôm nay</small><strong id="admin-stats-today">…</strong></div>
         <div class="admin-stats-box"><small>Mới 7 ngày qua</small><strong id="admin-stats-week">…</strong></div>
       </div>
-      <section class="admin-accounts-panel" aria-label="Danh sách tài khoản">
+      <section class="admin-accounts-panel" id="admin-accounts-panel" aria-label="Danh sách tài khoản">
         <div class="admin-accounts-head">
           <div>
             <h3>👥 Danh sách tài khoản</h3>
-            <p>Mỗi tài khoản hiện tên, số dư hiện tại, ngày tạo, tình trạng xác minh email và lần đăng nhập cuối.</p>
+            <p>Mỗi tài khoản hiện tên đăng nhập, email, số dư hiện tại, ngày tạo, tình trạng xác minh email và lần đăng nhập cuối.</p>
           </div>
           <span class="admin-accounts-count" id="admin-stats-users-count">Đang tải…</span>
         </div>
-        <span class="topup-label">Tìm theo tên tài khoản</span>
+        <span class="topup-label">Tìm theo tên tài khoản hoặc email</span>
         <div class="admin-balance-row">
-          <input class="topup-input" id="admin-stats-search" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
+          <input class="topup-input" id="admin-stats-search" type="text" maxlength="80" autocomplete="off" placeholder="Vd: ten_dang_nhap hoặc email">
           <button class="admin-balance-search" id="admin-stats-search-btn" type="button">Tìm</button>
         </div>
         <button class="topup-refresh" id="admin-stats-refresh" type="button">↻ Tải lại số liệu</button>
@@ -2595,6 +2601,15 @@ setInterval(function(){
     paint();
   }
   menuItem.addEventListener('click',openScreen);
+  var totalBox=document.getElementById('admin-stats-total-box');
+  var accountsPanel=document.getElementById('admin-accounts-panel');
+  if(totalBox&&accountsPanel)totalBox.addEventListener('click',function(){
+    accountsPanel.scrollIntoView({behavior:'smooth',block:'start'});
+    accountsPanel.classList.remove('flash');
+    void accountsPanel.offsetWidth;
+    accountsPanel.classList.add('flash');
+    setTimeout(function(){accountsPanel.classList.remove('flash')},1300);
+  });
   document.getElementById('admin-balance-back').addEventListener('click',function(){
     closeScreen();window.scrollTo({top:0,behavior:'smooth'});
   });
@@ -2694,7 +2709,8 @@ setInterval(function(){
   /* ===== Admin thong ke nguoi dung va nap tien =====
      Menu chi hien voi admin, nhung quyen that nam o may chu Supabase:
      ham admin_user_stats kiem tra email dang nhap, tai khoan thuong
-     goi thang cung bi tu choi. Khong lay/hien email cua nguoi khac. */
+     goi thang cung bi tu choi. Email chi tra ve sau khi may chu xac
+     nhan dung admin. Mat khau khong lay duoc va khong hien. */
   var menuItem=document.getElementById('menu-admin-stats');
   var searchInput=document.getElementById('admin-stats-search');
   var searchBtn=document.getElementById('admin-stats-search-btn');
@@ -2749,6 +2765,7 @@ setInterval(function(){
         +'<div class="admin-account-name">👤 '+esc(u.username)+'</div>'
         +'<div class="admin-account-balance"><small>Số dư hiện tại</small><strong>'+esc(fmt(u.balance))+'</strong></div></div>'
         +'<div class="admin-account-meta">'
+        +'<div class="wide"><small>Email</small><span>'+esc(u.email||'Chạy lại SQL thống kê để hiện email')+'</span></div>'
         +'<div><small>Ngày tạo</small><span>'+esc(fmtDate(u.created_at))+'</span></div>'
         +'<div><small>Xác minh email</small><span>'+(u.email_confirmed?'✅ Đã xác minh':'⚠️ Chưa xác minh')+'</span></div>'
         +'<div class="wide"><small>Lần đăng nhập cuối</small><span>'+esc(fmtDate(u.last_sign_in_at))+'</span></div>'
