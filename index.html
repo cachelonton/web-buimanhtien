@@ -467,7 +467,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <button class="files-back" id="auth-back" type="button">← Quay lại hồ sơ</button>
     <div class="auth-card">
       <h2 id="auth-title">☁️ Đăng nhập Tài khoản Acloud</h2>
-      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Tạo tài khoản ở đây rồi mở app Acloud đăng nhập bằng email + mật khẩu (dùng được cả trên web này, đăng nhập một lần là web nhớ luôn).</p>
+      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Trên web này đăng nhập bằng tên tài khoản hoặc email + mật khẩu; trong app Acloud đăng nhập bằng email + mật khẩu. Đăng nhập một lần là web nhớ luôn.</p>
       <div class="auth-tabs">
         <button type="button" id="auth-tab-login" class="on">Đăng nhập</button>
         <button type="button" id="auth-tab-signup">Tạo tài khoản</button>
@@ -478,8 +478,8 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
           <input class="auth-input" id="auth-username" type="text" placeholder="vd: tien_cache" autocomplete="username" maxlength="20">
           <p class="auth-hint">3–20 ký tự, chỉ chữ, số và dấu gạch dưới (_), không dấu cách. Mỗi tên chỉ một người dùng được, không trùng nhau.</p>
         </div>
-        <label class="auth-label" for="auth-email">Email</label>
-        <input class="auth-input" id="auth-email" type="email" placeholder="vd: tenban@gmail.com" autocomplete="email">
+        <label class="auth-label" for="auth-email" id="auth-email-label">Tên tài khoản hoặc email</label>
+        <input class="auth-input" id="auth-email" type="text" placeholder="vd: tien_cache hoặc tenban@gmail.com" autocomplete="username">
         <label class="auth-label" for="auth-pass">Mật khẩu</label>
         <div class="auth-pass-row">
           <input class="auth-input" id="auth-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="current-password">
@@ -1383,7 +1383,7 @@ setInterval(function(){
   var mode='login';
   var tabLogin=document.getElementById('auth-tab-login'),tabSignup=document.getElementById('auth-tab-signup');
   var title=document.getElementById('auth-title'),submit=document.getElementById('auth-submit');
-  var emailEl=document.getElementById('auth-email'),passEl=document.getElementById('auth-pass');
+  var emailEl=document.getElementById('auth-email'),emailLabel=document.getElementById('auth-email-label'),passEl=document.getElementById('auth-pass');
   var usernameEl=document.getElementById('auth-username'),usernameWrap=document.getElementById('auth-username-wrap');
   var msg=document.getElementById('auth-msg'),switchText=document.getElementById('auth-switch');
   var menuAuth=document.getElementById('menu-auth'),menuUser=document.getElementById('menu-user');
@@ -1400,6 +1400,10 @@ setInterval(function(){
     title.textContent=login?'☁️ Đăng nhập Tài khoản Acloud':'✨ Tạo Tài khoản Acloud';
     submit.textContent=login?'Đăng nhập':'Tạo tài khoản';
     passEl.setAttribute('autocomplete',login?'current-password':'new-password');
+    emailLabel.textContent=login?'Tên tài khoản hoặc email':'Email';
+    emailEl.type=login?'text':'email';
+    emailEl.placeholder=login?'vd: tien_cache hoặc tenban@gmail.com':'vd: tenban@gmail.com';
+    emailEl.setAttribute('autocomplete',login?'username':'email');
     usernameWrap.hidden=login;
     switchText.innerHTML=login?'Chưa có Tài khoản Acloud? <button type="button" id="auth-switch-btn">Tạo tài khoản</button>'
                               :'Đã có Tài khoản Acloud? <button type="button" id="auth-switch-btn">Đăng nhập</button>';
@@ -1482,7 +1486,7 @@ setInterval(function(){
   }
   function friendlyError(err){
     var m=((err&&err.message)||'').toLowerCase();
-    if(m.indexOf('invalid login credentials')>-1)return 'Sai email hoặc mật khẩu rồi, kiểm tra lại nha.';
+    if(m.indexOf('invalid login credentials')>-1)return 'Sai tên tài khoản/email hoặc mật khẩu rồi, kiểm tra lại nha.';
     if(m.indexOf('already registered')>-1||m.indexOf('already exists')>-1)return 'Email này đã có tài khoản rồi, bấm Đăng nhập nha.';
     if(m.indexOf('password')>-1&&(m.indexOf('weak')>-1||m.indexOf('at least')>-1||m.indexOf('short')>-1))return 'Mật khẩu yếu quá, đặt ít nhất 6 ký tự nha.';
     if(m.indexOf('email not confirmed')>-1)return 'Email chưa được xác nhận. Mở hộp thư bấm link xác nhận rồi đăng nhập lại nha.';
@@ -1498,18 +1502,39 @@ setInterval(function(){
     e.preventDefault();
     if(!configured){showMsg('Chủ web chưa bật đăng nhập. Quay lại sau nha!');return}
     var email=emailEl.value.trim(),pass=passEl.value;
-    if(!email||email.indexOf('@')<1){showMsg('Nhập email đúng định dạng nha, vd: tenban@gmail.com');return}
+    if(mode==='signup'&&(!email||email.indexOf('@')<1)){showMsg('Nhập email đúng định dạng nha, vd: tenban@gmail.com');return}
+    if(mode==='login'&&!email){showMsg('Nhập tên tài khoản hoặc email nha.');return}
     if(!pass||pass.length<6){showMsg('Mật khẩu ít nhất 6 ký tự nha.');return}
     submit.disabled=true;submit.textContent='Đang xử lý…';showMsg('');
     var done=function(){submit.disabled=false;submit.textContent=mode==='login'?'Đăng nhập':'Tạo tài khoản'};
     if(mode==='login'){
-      sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
-        done();
-        if(res.error){showMsg(friendlyError(res.error));return}
-        renderUser(res.data.user,true);
-        showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+email+'! Mở app Acloud đăng nhập bằng email + mật khẩu này nha.',true);
-        setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
-      }).catch(function(err){done();showMsg(friendlyError(err))});
+      var wrongLogin='Sai tên tài khoản/email hoặc mật khẩu rồi, kiểm tra lại nha.';
+      var doLogin=function(loginEmail,displayName){
+        sb.auth.signInWithPassword({email:loginEmail,password:pass}).then(function(res){
+          done();
+          if(res.error){showMsg(friendlyError(res.error));return}
+          renderUser(res.data.user,true);
+          var greet=metaUsername(res.data.user)||displayName||'bạn';
+          showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+greet+'!',true);
+          setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
+        }).catch(function(err){done();showMsg(friendlyError(err))});
+      };
+      if(email.indexOf('@')>-1){
+        if(email.indexOf('@')<1||email.indexOf('.')<0){done();showMsg(wrongLogin);return}
+        doLogin(email,'');
+      }else{
+        if(!/^[A-Za-z0-9_]{3,20}$/.test(email)){done();showMsg(wrongLogin);return}
+        /* Tra email theo tên tài khoản (không phân biệt hoa thường).
+           Không hiện email ra giao diện; tên không tồn tại cũng báo
+           chung một câu như sai mật khẩu. */
+        var loginPattern=email.replace(/[%_\\]/g,'\\$&');
+        sb.from('profiles').select('username,email').ilike('username',loginPattern).limit(5).then(function(check){
+          if(check.error){done();showMsg(friendlyError(check.error));return}
+          var row=(check.data||[]).filter(function(r){return r.username&&r.username.toLowerCase()===email.toLowerCase()&&r.email})[0];
+          if(!row){done();showMsg(wrongLogin);return}
+          doLogin(row.email,row.username);
+        }).catch(function(err){done();showMsg(friendlyError(err))});
+      }
     }else{
       var username=usernameEl.value.trim();
       if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
