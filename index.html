@@ -368,6 +368,26 @@ body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
 .admin-stats-user-info strong{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-stats-user-info span{display:block;margin-top:2px;font-size:11.5px;color:#d8ccff;line-height:1.5}
 .admin-stats-user-balance{flex:none;font-size:13.5px;font-weight:900;color:#6ee7b7}
+.admin-accounts-panel{margin-top:20px;padding:16px 14px;border-radius:22px;background:linear-gradient(155deg,rgba(56,189,248,.2),rgba(168,85,247,.22) 55%,rgba(255,95,210,.18));border:1.5px solid rgba(125,211,252,.65);box-shadow:0 0 28px rgba(56,189,248,.2),inset 0 1px 0 rgba(255,255,255,.3)}
+.admin-accounts-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.admin-accounts-head h3{margin:0;font-size:20px;line-height:1.25;color:#fff;text-shadow:0 0 16px rgba(125,211,252,.75)}
+.admin-accounts-head p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#e0e7ff}
+.admin-accounts-count{flex:none;padding:6px 10px;border-radius:999px;background:rgba(14,165,233,.28);border:1px solid rgba(125,211,252,.7);font-size:12px;font-weight:900;color:#e0f2fe;white-space:nowrap}
+.admin-accounts-panel .topup-label{margin-top:14px}
+.admin-accounts-list{margin-top:12px;max-height:none;overflow:visible}
+.admin-account-card{padding:13px;border-radius:17px;background:rgba(15,8,38,.42);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.admin-account-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-account-name{min-width:0;font-size:16px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-account-balance{flex:none;text-align:right}
+.admin-account-balance small{display:block;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#a7f3d0}
+.admin-account-balance strong{display:block;margin-top:1px;font-size:17px;font-weight:900;color:#6ee7b7;text-shadow:0 0 14px rgba(52,211,153,.55)}
+.admin-account-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.admin-account-meta div{padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.admin-account-meta small{display:block;font-size:10px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;color:#c4b5fd}
+.admin-account-meta span{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:#f5f3ff;overflow-wrap:anywhere}
+.admin-account-meta .wide{grid-column:1/-1}
+.admin-history-panel{margin-top:20px;padding:16px 14px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(240,171,252,.42)}
+.admin-history-panel>h3{margin-top:0}
 
 
 @keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -715,6 +735,23 @@ body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
         <div class="admin-stats-box"><small>Mới hôm nay</small><strong id="admin-stats-today">…</strong></div>
         <div class="admin-stats-box"><small>Mới 7 ngày qua</small><strong id="admin-stats-week">…</strong></div>
       </div>
+      <section class="admin-accounts-panel" aria-label="Danh sách tài khoản">
+        <div class="admin-accounts-head">
+          <div>
+            <h3>👥 Danh sách tài khoản</h3>
+            <p>Mỗi tài khoản hiện tên, số dư hiện tại, ngày tạo, tình trạng xác minh email và lần đăng nhập cuối.</p>
+          </div>
+          <span class="admin-accounts-count" id="admin-stats-users-count">Đang tải…</span>
+        </div>
+        <span class="topup-label">Tìm theo tên tài khoản</span>
+        <div class="admin-balance-row">
+          <input class="topup-input" id="admin-stats-search" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
+          <button class="admin-balance-search" id="admin-stats-search-btn" type="button">Tìm</button>
+        </div>
+        <button class="topup-refresh" id="admin-stats-refresh" type="button">↻ Tải lại số liệu</button>
+        <p class="topup-msg" id="admin-stats-msg"></p>
+        <div class="admin-stats-list admin-accounts-list" id="admin-stats-users"><div class="topup-empty">Đang tải danh sách tài khoản…</div></div>
+      </section>
       <h3 class="topup-history-title">💳 Nạp tiền</h3>
       <div class="admin-stats-grid">
         <div class="admin-stats-box"><small>Tổng tiền nạp</small><strong id="admin-stats-topup-total">…</strong></div>
@@ -722,24 +759,17 @@ body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
         <div class="admin-stats-box"><small>Nạp hôm nay</small><strong id="admin-stats-topup-today">…</strong></div>
         <div class="admin-stats-box"><small>Nạp 7 ngày qua</small><strong id="admin-stats-topup-week">…</strong></div>
       </div>
-      <span class="topup-label">Tìm theo tên tài khoản</span>
-      <div class="admin-balance-row">
-        <input class="topup-input" id="admin-stats-search" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
-        <button class="admin-balance-search" id="admin-stats-search-btn" type="button">Tìm</button>
-      </div>
-      <button class="topup-refresh" id="admin-stats-refresh" type="button">↻ Tải lại số liệu</button>
-      <p class="topup-msg" id="admin-stats-msg"></p>
-      <h3 class="topup-history-title">👥 Tài khoản mới nhất</h3>
-      <div class="admin-stats-list" id="admin-stats-users"><div class="topup-empty">Đang tải…</div></div>
-      <h3 class="topup-history-title">🧾 Lịch sử nạp / giao dịch</h3>
-      <div class="topup-amounts" id="admin-stats-type-filter" style="grid-template-columns:repeat(4,1fr)">
-        <button type="button" data-type="" class="on">Tất cả</button>
-        <button type="button" data-type="topup">Nạp tiền</button>
-        <button type="button" data-type="purchase">Mua file</button>
-        <button type="button" data-type="adjust">Admin chỉnh</button>
-      </div>
-      <div class="admin-stats-list" id="admin-stats-topups"><div class="topup-empty">Đang tải…</div></div>
-      <button class="topup-refresh" id="admin-stats-more" type="button" hidden>Xem thêm</button>
+      <section class="admin-history-panel" aria-label="Lịch sử nạp và giao dịch">
+        <h3 class="topup-history-title">🧾 Lịch sử nạp / giao dịch</h3>
+        <div class="topup-amounts" id="admin-stats-type-filter" style="grid-template-columns:repeat(4,1fr)">
+          <button type="button" data-type="" class="on">Tất cả</button>
+          <button type="button" data-type="topup">Nạp tiền</button>
+          <button type="button" data-type="purchase">Mua file</button>
+          <button type="button" data-type="adjust">Admin chỉnh</button>
+        </div>
+        <div class="admin-stats-list" id="admin-stats-topups"><div class="topup-empty">Đang tải…</div></div>
+        <button class="topup-refresh" id="admin-stats-more" type="button" hidden>Xem thêm</button>
+      </section>
     </div>
   </section>
 </main>
@@ -2712,11 +2742,17 @@ setInterval(function(){
     setText('admin-stats-topup-today',fmt(data.topup_today_amount)+' · '+num(data.topup_today_count)+' lần');
     setText('admin-stats-topup-week',fmt(data.topup_week_amount)+' · '+num(data.topup_week_count)+' lần');
     var users=Array.isArray(data.users)?data.users:[];
+    var searching=!!searchInput.value.trim();
+    setText('admin-stats-users-count',num(users.length)+(searching?' tài khoản khớp':' tài khoản'));
     usersEl.innerHTML=users.length?users.map(function(u){
-      return '<div class="admin-stats-user"><div class="admin-stats-user-info"><strong>'+esc(u.username)+'</strong>'
-        +'<span>Tạo: '+esc(fmtDate(u.created_at))+(u.email_confirmed?' · đã xác minh email':' · chưa xác minh email')
-        +'<br>Đăng nhập cuối: '+esc(fmtDate(u.last_sign_in_at))+'</span></div>'
-        +'<div class="admin-stats-user-balance">'+esc(fmt(u.balance))+'</div></div>';
+      return '<article class="admin-account-card"><div class="admin-account-top">'
+        +'<div class="admin-account-name">👤 '+esc(u.username)+'</div>'
+        +'<div class="admin-account-balance"><small>Số dư hiện tại</small><strong>'+esc(fmt(u.balance))+'</strong></div></div>'
+        +'<div class="admin-account-meta">'
+        +'<div><small>Ngày tạo</small><span>'+esc(fmtDate(u.created_at))+'</span></div>'
+        +'<div><small>Xác minh email</small><span>'+(u.email_confirmed?'✅ Đã xác minh':'⚠️ Chưa xác minh')+'</span></div>'
+        +'<div class="wide"><small>Lần đăng nhập cuối</small><span>'+esc(fmtDate(u.last_sign_in_at))+'</span></div>'
+        +'</div></article>';
     }).join(''):'<div class="topup-empty">Không tìm thấy tài khoản nào.</div>';
   }
   var historyType='',historyOffset=0,historyTotal=0,historyBusy=false;
@@ -2824,7 +2860,8 @@ setInterval(function(){
   window.addEventListener('bmt-auth',function(){
     if(!isAdmin()){
       closeScreen();searchInput.value='';loaded=false;
-      usersEl.innerHTML='<div class="topup-empty">Đang tải…</div>';
+      usersEl.innerHTML='<div class="topup-empty">Đang tải danh sách tài khoản…</div>';
+      setText('admin-stats-users-count','Đang tải…');
       topupsEl.innerHTML='<div class="topup-empty">Đang tải…</div>';
       moreBtn.hidden=true;historyOffset=0;historyTotal=0;
       showMsg('');
