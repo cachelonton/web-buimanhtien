@@ -322,6 +322,24 @@ body.topup-view .stage{align-items:flex-start;padding-top:76px}
 .topup-tx-amount{flex:none;font-size:14px;font-weight:900;color:#6ee7b7}
 .topup-tx-amount.minus{color:#fca5a5}
 .topup-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px}
+.admin-balance-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.admin-balance-view #profile,body.admin-balance-view .files-screen,body.admin-balance-view .auth-screen,body.admin-balance-view .topup-screen{display:none}
+body.admin-balance-view .admin-balance-screen{display:block}
+body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
+.admin-balance-result{margin-top:16px;padding:16px;border-radius:19px;text-align:center;background:linear-gradient(130deg,rgba(245,158,11,.3),rgba(255,95,210,.28) 55%,rgba(124,58,237,.34));border:1px solid rgba(253,230,138,.55);box-shadow:0 0 24px rgba(245,158,11,.22),inset 0 1px 0 rgba(255,255,255,.32)}
+.admin-balance-result small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#fde68a;text-transform:uppercase}
+.admin-balance-result strong{display:block;margin-top:3px;font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 18px rgba(251,191,36,.8)}
+.admin-balance-result span{display:block;margin-top:3px;font-size:13px;font-weight:800;color:#f5d0fe}
+.admin-balance-row{display:flex;gap:8px;margin-top:9px}
+.admin-balance-row .topup-input{margin-top:0}
+.admin-balance-search{flex:none;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:0 17px;border-radius:13px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 16px rgba(255,95,210,.45)}
+.admin-balance-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.admin-balance-actions button{border:1px solid rgba(255,255,255,.35);cursor:pointer;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:13px 4px;border-radius:13px;transition:transform .15s,opacity .15s}
+.admin-balance-actions button:active{transform:scale(.96)}
+.admin-balance-actions button:disabled{opacity:.45;cursor:not-allowed}
+.admin-balance-add{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 0 16px rgba(52,211,153,.4)}
+.admin-balance-subtract{background:linear-gradient(135deg,#dc2626,#fb7185);box-shadow:0 0 16px rgba(251,113,133,.4)}
+.admin-balance-set{background:linear-gradient(135deg,#f59e0b,#ff5fd2);box-shadow:0 0 16px rgba(245,158,11,.45)}
 
 
 @keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -398,6 +416,7 @@ body.topup-view .stage{align-items:flex-start;padding-top:76px}
     <button class="menu-item" type="button" data-file-tab="free"><span class="menu-icon">📁</span><span>Miễn phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>Trả phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-topup"><span class="menu-icon">💳</span><span>Nạp tiền</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" id="menu-admin-balance" hidden><span class="menu-icon">👑</span><span>Chỉnh số dư</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
     <button class="menu-item" type="button" id="menu-support" hidden><span class="menu-icon">💬</span><span>Tin hỗ trợ</span><span class="menu-arrow">›</span></button>
@@ -614,6 +633,34 @@ body.topup-view .stage{align-items:flex-start;padding-top:76px}
         <h3 class="topup-history-title">🧾 Lịch sử nạp / biến động số dư</h3>
         <div class="topup-history" id="topup-history"><div class="topup-empty">Đang tải lịch sử…</div></div>
       </div>
+    </div>
+  </section>
+  <section class="admin-balance-screen" id="admin-balance-screen" aria-label="Admin chỉnh số dư tài khoản">
+    <button class="files-back" id="admin-balance-back" type="button">← Quay lại hồ sơ</button>
+    <div class="topup-card">
+      <h2>👑 Chỉnh số dư</h2>
+      <p class="topup-sub">Chỉ admin dùng được. Nhập tên đăng nhập để xem số dư, rồi cộng, trừ hoặc đặt lại số dư cho tài khoản đó.</p>
+      <span class="topup-label">Tên đăng nhập</span>
+      <div class="admin-balance-row">
+        <input class="topup-input" id="admin-balance-username" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
+        <button class="admin-balance-search" id="admin-balance-search" type="button">Xem số dư</button>
+      </div>
+      <div class="admin-balance-result" id="admin-balance-result" hidden>
+        <small>Số dư hiện tại</small>
+        <strong id="admin-balance-value">0đ</strong>
+        <span id="admin-balance-target"></span>
+      </div>
+      <span class="topup-label">Số tiền</span>
+      <input class="topup-input" id="admin-balance-amount" type="number" min="0" max="500000000" step="1000" inputmode="numeric" placeholder="Nhập số tiền, vd 50000">
+      <span class="topup-label">Ghi chú (không bắt buộc)</span>
+      <input class="topup-input" id="admin-balance-note" type="text" maxlength="200" autocomplete="off" placeholder="Vd: tặng thưởng, hoàn tiền...">
+      <div class="admin-balance-actions">
+        <button class="admin-balance-add" id="admin-balance-add" type="button" disabled>＋ Cộng</button>
+        <button class="admin-balance-subtract" id="admin-balance-subtract" type="button" disabled>－ Trừ</button>
+        <button class="admin-balance-set" id="admin-balance-set" type="button" disabled>Đặt số dư</button>
+      </div>
+      <p class="topup-note">📌 Mọi lần chỉnh đều ghi vào lịch sử biến động của tài khoản đó với nội dung <b>Admin chỉnh số dư</b>.</p>
+      <p class="topup-msg" id="admin-balance-msg"></p>
     </div>
   </section>
 </main>
@@ -2146,6 +2193,174 @@ setInterval(function(){
   },8000);
   setInterval(function(){if(me())refresh(true)},45000);
   paintMenuBalance();paintQr();refresh(true);
+})();
+</script>
+<script>
+(function(){
+  /* ===== Admin chinh so du tai khoan khac bang ten dang nhap =====
+     Menu chi hien voi admin, nhung quyen that nam o may chu Supabase:
+     ham admin_* kiem tra email dang nhap, tai khoan thuong goi thang
+     cung bi tu choi. Khong lay/hien email cua tai khoan duoc chinh. */
+  var menuItem=document.getElementById('menu-admin-balance');
+  var usernameInput=document.getElementById('admin-balance-username');
+  var searchBtn=document.getElementById('admin-balance-search');
+  var resultBox=document.getElementById('admin-balance-result');
+  var valueEl=document.getElementById('admin-balance-value');
+  var targetEl=document.getElementById('admin-balance-target');
+  var amountInput=document.getElementById('admin-balance-amount');
+  var noteInput=document.getElementById('admin-balance-note');
+  var msg=document.getElementById('admin-balance-msg');
+  var buttons={
+    add:document.getElementById('admin-balance-add'),
+    subtract:document.getElementById('admin-balance-subtract'),
+    set:document.getElementById('admin-balance-set')
+  };
+  if(!menuItem||!usernameInput||!searchBtn)return;
+  var targetUsername='',targetBalance=null,busy=false;
+
+  function fmt(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+  function isAdmin(){return !!window.__bmtIsAdmin}
+  function showMsg(text,ok){
+    msg.textContent=text||'';
+    msg.classList.toggle('show',!!text);
+    msg.classList.toggle('ok',!!ok);
+  }
+  function paint(){
+    menuItem.hidden=!isAdmin();
+    var ready=isAdmin()&&!!targetUsername&&targetBalance!==null&&!busy;
+    buttons.add.disabled=!ready;
+    buttons.subtract.disabled=!ready;
+    buttons.set.disabled=!ready;
+    searchBtn.disabled=busy;
+    if(targetUsername&&targetBalance!==null){
+      resultBox.hidden=false;
+      valueEl.textContent=fmt(targetBalance);
+      targetEl.textContent='Tài khoản: '+targetUsername;
+    }else{
+      resultBox.hidden=true;
+    }
+  }
+  function clearTarget(){
+    targetUsername='';targetBalance=null;paint();
+  }
+  function friendly(err){
+    var m=String((err&&err.message)||err||'');
+    if(/admin_only/i.test(m))return 'Chỉ tài khoản admin mới chỉnh số dư được nha.';
+    if(/user_not_found/i.test(m))return 'Không tìm thấy tài khoản với tên đăng nhập này.';
+    if(/invalid_username/i.test(m))return 'Tên đăng nhập gồm 3–20 ký tự chữ, số hoặc dấu gạch dưới nha.';
+    if(/insufficient_balance/i.test(m))return 'Số dư của tài khoản không đủ để trừ số tiền này.';
+    if(/invalid_amount/i.test(m))return 'Số tiền chưa hợp lệ nha.';
+    if(/admin_get_wallet_by_username|admin_adjust_wallet_by_username|schema cache|does not exist/i.test(m))
+      return 'Chủ web cần chạy SQL bật chỉnh số dư một lần trước nha.';
+    return 'Chưa làm được: '+m;
+  }
+  function closeMenu(){
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+  }
+  function closeScreen(){document.body.classList.remove('admin-balance-view')}
+  function openScreen(){
+    if(!isAdmin())return;
+    document.body.classList.remove('files-view','auth-view','topup-view');
+    document.body.classList.add('admin-balance-view');
+    closeMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+    paint();
+  }
+  menuItem.addEventListener('click',openScreen);
+  document.getElementById('admin-balance-back').addEventListener('click',function(){
+    closeScreen();window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance').forEach(function(item){
+    item.addEventListener('click',closeScreen);
+  });
+  usernameInput.addEventListener('input',function(){
+    if(usernameInput.value.trim().toLowerCase()!==targetUsername.toLowerCase())clearTarget();
+    showMsg('');
+  });
+  usernameInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();searchBtn.click()}
+  });
+
+  searchBtn.addEventListener('click',function(){
+    var client=window.__bmtSupabase;
+    var username=usernameInput.value.trim();
+    if(!isAdmin()){showMsg('Chỉ tài khoản admin mới chỉnh số dư được nha.');return}
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+      clearTarget();showMsg('Tên đăng nhập gồm 3–20 ký tự chữ, số hoặc dấu gạch dưới nha.');return;
+    }
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    busy=true;paint();showMsg('Đang tìm tài khoản…');
+    client.rpc('admin_get_wallet_by_username',{p_username:username}).then(function(res){
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      if(!row)throw new Error('user_not_found');
+      targetUsername=String(row.username||username);
+      usernameInput.value=targetUsername;
+      targetBalance=Number(row.balance)||0;
+      showMsg('Đã tìm thấy tài khoản '+targetUsername+' ✓',true);
+    }).catch(function(err){
+      clearTarget();showMsg(friendly(err));
+    }).then(function(){busy=false;paint()});
+  });
+
+  function adjust(mode){
+    var client=window.__bmtSupabase;
+    var amount=Math.floor(Number(amountInput.value)||0);
+    if(!isAdmin()||!targetUsername||targetBalance===null)return;
+    if(mode==='set'?(amount<0||amount>500000000||amountInput.value===''):(amount<=0||amount>500000000)){
+      showMsg(mode==='set'?'Nhập số dư muốn đặt từ 0đ đến 500.000.000đ nha.':'Nhập số tiền từ 1đ đến 500.000.000đ nha.');
+      return;
+    }
+    var action=mode==='add'?'Cộng '+fmt(amount)+' vào':(mode==='subtract'?'Trừ '+fmt(amount)+' khỏi':'Đặt số dư thành '+fmt(amount)+' cho');
+    if(!window.confirm(action+' tài khoản '+targetUsername+'?\nSố dư hiện tại: '+fmt(targetBalance)))return;
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    busy=true;paint();showMsg('Đang chỉnh số dư…');
+    client.rpc('admin_adjust_wallet_by_username',{
+      p_username:targetUsername,
+      p_mode:mode,
+      p_amount:amount,
+      p_note:noteInput.value.trim()||null
+    }).then(function(res){
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      if(!row)throw new Error('Chưa nhận được kết quả');
+      targetUsername=String(row.username||targetUsername);
+      targetBalance=Number(row.balance)||0;
+      var delta=Number(row.delta)||0;
+      if(row.status==='unchanged'){
+        showMsg('Số dư của '+targetUsername+' đã là '+fmt(targetBalance)+' rồi, không thay đổi.',true);
+      }else{
+        showMsg('Đã chỉnh số dư '+targetUsername+': '+(delta>=0?'+':'−')+fmt(Math.abs(delta))+' → '+fmt(targetBalance)+' ✓',true);
+        showToast('Đã chỉnh số dư '+targetUsername);
+      }
+      amountInput.value='';noteInput.value='';
+      /* Neu admin chinh chinh minh thi cap nhat ngay so du dang hien. */
+      var me=window.__bmtUser;
+      if(me&&client.from){
+        client.from('profiles').select('username').eq('id',me.id).maybeSingle().then(function(sel){
+          if(sel&&sel.data&&String(sel.data.username||'').toLowerCase()===targetUsername.toLowerCase()){
+            var menuValue=document.getElementById('menu-balance-value');
+            var topupValue=document.getElementById('topup-balance-value');
+            if(menuValue)menuValue.textContent=fmt(targetBalance);
+            if(topupValue)topupValue.textContent=fmt(targetBalance);
+          }
+        },function(){});
+      }
+    }).catch(function(err){
+      showMsg(friendly(err));
+    }).then(function(){busy=false;paint()});
+  }
+  buttons.add.addEventListener('click',function(){adjust('add')});
+  buttons.subtract.addEventListener('click',function(){adjust('subtract')});
+  buttons.set.addEventListener('click',function(){adjust('set')});
+
+  window.addEventListener('bmt-auth',function(){
+    if(!isAdmin()){closeScreen();clearTarget();usernameInput.value='';amountInput.value='';noteInput.value='';showMsg('')}
+    paint();
+  });
+  paint();
 })();
 </script>
 </body>
