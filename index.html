@@ -267,6 +267,62 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
 .menu-admin-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ff5fd2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.4px;vertical-align:1px}
 .menu-logout{flex:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;cursor:pointer}
 
+/* ===== Nap tien chuyen khoan + so du ===== */
+.menu-balance{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;margin-top:13px;padding:12px 13px;border-radius:17px;border:1px solid rgba(253,230,138,.55);background:linear-gradient(120deg,rgba(245,158,11,.32),rgba(255,95,210,.3) 55%,rgba(124,58,237,.34));color:#fff;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28),0 0 20px rgba(245,158,11,.25),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,background .15s}
+.menu-balance:hover{background:linear-gradient(120deg,rgba(245,158,11,.42),rgba(255,95,210,.4) 55%,rgba(124,58,237,.42))}
+.menu-balance:active{transform:scale(.98)}
+.menu-balance-icon{flex:none;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(145deg,#fbbf24,#ff5fd2);box-shadow:0 0 16px rgba(251,191,36,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.menu-balance-text{flex:1;min-width:0}
+.menu-balance-text small{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fde68a;text-transform:uppercase}
+.menu-balance-text strong{display:block;margin-top:1px;font-size:17px;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(251,191,36,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-balance-arrow{flex:none;color:#fde68a;font-size:21px;font-weight:900}
+.topup-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.topup-view #profile,body.topup-view .files-screen,body.topup-view .auth-screen{display:none}
+body.topup-view .topup-screen{display:block}
+body.topup-view .stage{align-items:flex-start;padding-top:76px}
+.topup-card{padding:20px;border-radius:24px;background:linear-gradient(155deg,rgba(255,95,210,.24),rgba(76,29,149,.5) 60%,rgba(30,10,60,.62));border:1px solid rgba(240,171,252,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 30px rgba(255,95,210,.25),inset 0 1px 0 rgba(255,255,255,.3);text-align:left}
+.topup-card h2{font-size:20px;color:#ffd7f2;text-shadow:0 0 12px rgba(255,95,210,.8);text-align:center}
+.topup-sub{margin-top:6px;font-size:12.5px;color:#e9d5ff;text-align:center;line-height:1.55}
+.topup-balance{margin-top:16px;padding:16px;border-radius:19px;text-align:center;background:linear-gradient(130deg,rgba(245,158,11,.3),rgba(255,95,210,.28) 55%,rgba(124,58,237,.34));border:1px solid rgba(253,230,138,.55);box-shadow:0 0 24px rgba(245,158,11,.22),inset 0 1px 0 rgba(255,255,255,.32)}
+.topup-balance small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#fde68a;text-transform:uppercase}
+.topup-balance strong{display:block;margin-top:3px;font-size:31px;font-weight:900;color:#fff;text-shadow:0 0 18px rgba(251,191,36,.8)}
+.topup-balance span{display:block;margin-top:3px;font-size:12px;color:#f5d0fe}
+.topup-label{display:block;margin-top:17px;font-size:12.5px;font-weight:800;color:#f5d0fe}
+.topup-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.topup-amounts button{border:1px solid rgba(240,171,252,.42);background:rgba(255,255,255,.09);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px 4px;border-radius:13px;cursor:pointer;transition:background .15s,transform .15s}
+.topup-amounts button:active{transform:scale(.96)}
+.topup-amounts button.on{background:linear-gradient(135deg,#f59e0b,#ff5fd2);border-color:rgba(255,255,255,.65);box-shadow:0 0 16px rgba(245,158,11,.5)}
+.topup-input{width:100%;box-sizing:border-box;margin-top:9px;border:1px solid rgba(240,171,252,.45);background:rgba(20,8,40,.55);color:#fff;border-radius:13px;padding:12px 14px;font-family:inherit;font-size:15px;font-weight:800;outline:none}
+.topup-input:focus{border-color:#f0abfc;box-shadow:0 0 0 3px rgba(255,95,210,.25)}
+.topup-input::placeholder{color:rgba(233,213,255,.5);font-weight:600}
+.topup-qr-wrap{margin-top:17px;padding:15px;border-radius:20px;background:rgba(255,255,255,.94);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.topup-qr-wrap img{display:block;width:min(270px,100%);height:auto;margin:0 auto;border-radius:12px;background:#fff}
+.topup-qr-wrap p{margin-top:10px;font-size:12.5px;line-height:1.55;color:#4c1d95;font-weight:700}
+.topup-rows{margin-top:15px;display:flex;flex-direction:column;gap:8px}
+.topup-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.topup-row-text{flex:1;min-width:0}
+.topup-row-text small{display:block;font-size:11px;font-weight:800;color:#e9d5ff;text-transform:uppercase;letter-spacing:.35px}
+.topup-row-text strong{display:block;margin-top:2px;font-size:14.5px;font-weight:900;color:#fff;word-break:break-all}
+.topup-copy{flex:none;border:1px solid rgba(253,230,138,.65);background:rgba(253,230,138,.14);color:#fde68a;font-family:inherit;font-size:12px;font-weight:900;padding:8px 12px;border-radius:99px;cursor:pointer}
+.topup-copy:active{transform:scale(.94)}
+.topup-note{margin-top:14px;padding:12px 13px;border-radius:15px;background:linear-gradient(135deg,rgba(255,95,210,.18),rgba(88,101,242,.18));border:1px solid rgba(240,171,252,.45);font-size:12.5px;line-height:1.65;color:#f5d0fe}
+.topup-note b{color:#fff}
+.topup-msg{display:none;margin-top:13px;font-size:13px;line-height:1.55;text-align:center;padding:11px 13px;border-radius:13px;background:rgba(255,95,210,.14);border:1px solid rgba(240,171,252,.4);color:#ffd7f2}
+.topup-msg.show{display:block}
+.topup-msg.ok{background:rgba(52,211,153,.15);border-color:rgba(110,231,183,.5);color:#a7f3d0}
+.topup-login{width:100%;margin-top:16px;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;padding:14px;border-radius:14px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 22px rgba(255,95,210,.55)}
+.topup-refresh{width:100%;margin-top:12px;border:1px solid rgba(240,171,252,.5);background:rgba(255,255,255,.1);color:#ffd7f2;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px;border-radius:13px;cursor:pointer}
+.topup-history-title{margin-top:20px;font-size:15px;font-weight:900;color:#ffd7f2}
+.topup-history{margin-top:10px;display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto;scrollbar-width:none}
+.topup-history::-webkit-scrollbar{display:none}
+.topup-tx{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+.topup-tx-info{flex:1;min-width:0}
+.topup-tx-info strong{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topup-tx-info span{display:block;margin-top:2px;font-size:11.5px;color:#d8ccff}
+.topup-tx-amount{flex:none;font-size:14px;font-weight:900;color:#6ee7b7}
+.topup-tx-amount.minus{color:#fca5a5}
+.topup-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px}
+
 
 @keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes supportPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
@@ -331,11 +387,17 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <div class="menu-head-text"><strong>Bùi Mạnh Tiến</strong><span>✦ menu của Tiến ✦</span></div>
     <button class="menu-close" id="menu-close" type="button" aria-label="Đóng menu">×</button>
   </div>
+  <button class="menu-balance" id="menu-balance" type="button" aria-label="Xem số dư và nạp tiền">
+    <span class="menu-balance-icon">💳</span>
+    <span class="menu-balance-text"><small>Số dư của bạn</small><strong id="menu-balance-value">Đăng nhập để xem số dư</strong></span>
+    <span class="menu-balance-arrow">›</span>
+  </button>
   <div class="menu-list">
     <button class="menu-item" type="button" data-target="profile"><span class="menu-icon">👤</span><span>Hồ sơ</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-target="player"><span class="menu-icon">🎵</span><span>Nhạc</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-file-tab="free"><span class="menu-icon">📁</span><span>Miễn phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>Trả phí</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" id="menu-topup"><span class="menu-icon">💳</span><span>Nạp tiền</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
     <button class="menu-item" type="button" id="menu-support" hidden><span class="menu-icon">💬</span><span>Tin hỗ trợ</span><span class="menu-arrow">›</span></button>
@@ -496,6 +558,61 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
       </form>
       <p class="auth-msg" id="auth-msg"></p>
       <p class="auth-switch" id="auth-switch">Chưa có Tài khoản Acloud? <button type="button" id="auth-switch-btn">Tạo tài khoản</button></p>
+    </div>
+  </section>
+
+  <section class="topup-screen" id="topup-screen" aria-label="Nạp tiền vào số dư">
+    <button class="files-back" id="topup-back" type="button">← Quay lại hồ sơ</button>
+    <div class="topup-card">
+      <h2>💳 Nạp tiền</h2>
+      <p class="topup-sub">Chuyển khoản MB Bank bằng mã QR, tiền vào là số dư tự cộng ngay, không cần nhắn admin.</p>
+      <div id="topup-guest">
+        <p class="topup-note">Bạn cần <b>đăng nhập Tài khoản Acloud</b> trước để tiền nạp vào đúng số dư của bạn.</p>
+        <button class="topup-login" id="topup-login-btn" type="button">Đăng nhập / Tạo tài khoản</button>
+      </div>
+      <div id="topup-main" hidden>
+        <div class="topup-balance">
+          <small>Số dư hiện tại</small>
+          <strong id="topup-balance-value">Đang tải…</strong>
+          <span id="topup-balance-user"></span>
+        </div>
+        <span class="topup-label">Chọn số tiền nạp</span>
+        <div class="topup-amounts" id="topup-amounts">
+          <button type="button" data-amount="10000">10.000đ</button>
+          <button type="button" data-amount="20000">20.000đ</button>
+          <button type="button" data-amount="50000" class="on">50.000đ</button>
+          <button type="button" data-amount="100000">100.000đ</button>
+          <button type="button" data-amount="200000">200.000đ</button>
+          <button type="button" data-amount="500000">500.000đ</button>
+        </div>
+        <input class="topup-input" id="topup-custom" type="number" min="1000" max="100000000" step="1000" inputmode="numeric" placeholder="Hoặc nhập số tiền khác (từ 1.000đ)">
+        <div class="topup-qr-wrap">
+          <img id="topup-qr" alt="Mã QR chuyển khoản MB Bank nạp tiền" width="270" height="270">
+          <p>Mở app ngân hàng quét mã này để chuyển khoản.<br>Số tiền và nội dung đã điền sẵn, đừng sửa nội dung nha.</p>
+        </div>
+        <div class="topup-rows">
+          <div class="topup-row">
+            <div class="topup-row-text"><small>Ngân hàng · Chủ tài khoản</small><strong>MB Bank · BUI MANH TIEN</strong></div>
+          </div>
+          <div class="topup-row">
+            <div class="topup-row-text"><small>Số tài khoản</small><strong id="topup-account">0384295030</strong></div>
+            <button class="topup-copy" type="button" data-copy="account">Sao chép</button>
+          </div>
+          <div class="topup-row">
+            <div class="topup-row-text"><small>Số tiền</small><strong id="topup-amount-text">50.000đ</strong></div>
+            <button class="topup-copy" type="button" data-copy="amount">Sao chép</button>
+          </div>
+          <div class="topup-row">
+            <div class="topup-row-text"><small>Nội dung chuyển khoản (bắt buộc đúng)</small><strong id="topup-code">Đang tải mã của bạn…</strong></div>
+            <button class="topup-copy" type="button" data-copy="code">Sao chép</button>
+          </div>
+        </div>
+        <p class="topup-note">📌 <b>Lưu ý:</b> giữ nguyên nội dung chuyển khoản ở trên, đó là mã riêng của tài khoản bạn để hệ thống cộng đúng người. Chuyển xong số dư tự cập nhật trong ít giây, trang này tự kiểm tra lại liên tục.</p>
+        <button class="topup-refresh" id="topup-refresh" type="button">↻ Kiểm tra lại số dư</button>
+        <p class="topup-msg" id="topup-msg"></p>
+        <h3 class="topup-history-title">🧾 Lịch sử nạp / biến động số dư</h3>
+        <div class="topup-history" id="topup-history"><div class="topup-empty">Đang tải lịch sử…</div></div>
+      </div>
     </div>
   </section>
 </main>
@@ -1404,6 +1521,7 @@ setInterval(function(){
   var ownerCard=document.getElementById('owner-card');
   var configured=!!(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase);
   var sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+  window.__bmtSupabase=sb;
 
   function showMsg(text,ok){msg.textContent=text||'';msg.classList.toggle('show',!!text);msg.classList.toggle('ok',!!ok)}
   function setMode(m){
@@ -1787,6 +1905,224 @@ setInterval(function(){
   checkBadge();setInterval(checkBadge,30000);
   window.addEventListener('storage',onAuth);
   window.addEventListener('bmt-auth',onAuth);
+})();
+</script>
+
+<script>
+(function(){
+  /* ===== Nap tien chuyen khoan MB Bank, tu dong cong so du qua SePay =====
+     Moi tai khoan co mot ma nap rieng (may chu cap, khong doan duoc).
+     QR VietQR dien san so tien + noi dung la ma nap do; tien vao dung
+     tai khoan MB cua chu web thi may chu tu cong vao so du cua dung
+     tai khoan. Trang chi doc so du/lich su cua chinh minh. */
+  var BANK_CODE='MB', BANK_ACCOUNT='0384295030', BANK_NAME='BUI MANH TIEN';
+  var menuBalance=document.getElementById('menu-balance');
+  var menuBalanceValue=document.getElementById('menu-balance-value');
+  var menuTopup=document.getElementById('menu-topup');
+  var guestBox=document.getElementById('topup-guest');
+  var mainBox=document.getElementById('topup-main');
+  var balanceValue=document.getElementById('topup-balance-value');
+  var balanceUser=document.getElementById('topup-balance-user');
+  var qrImg=document.getElementById('topup-qr');
+  var codeEl=document.getElementById('topup-code');
+  var amountText=document.getElementById('topup-amount-text');
+  var customInput=document.getElementById('topup-custom');
+  var msg=document.getElementById('topup-msg');
+  var historyBox=document.getElementById('topup-history');
+  if(!menuBalance||!menuTopup)return;
+
+  var amount=50000, topupCode='', balance=null, currentUserId='', loading=false, lastBalance=null;
+
+  function fmt(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+  function me(){return window.__bmtUser||null}
+  function sb(){return window.__bmtSupabase||null}
+  function showMsg(text,ok){
+    msg.textContent=text||'';
+    msg.classList.toggle('show',!!text);
+    msg.classList.toggle('ok',!!ok);
+  }
+  function paintMenuBalance(){
+    if(!me()){menuBalanceValue.textContent='Đăng nhập để xem số dư';return}
+    menuBalanceValue.textContent=(balance===null?'Đang tải số dư…':fmt(balance));
+  }
+  function paintQr(){
+    amountText.textContent=fmt(amount);
+    if(!topupCode){qrImg.removeAttribute('src');return}
+    qrImg.src='https://img.vietqr.io/image/'+BANK_CODE+'-'+BANK_ACCOUNT+'-compact2.png'
+      +'?amount='+encodeURIComponent(amount)
+      +'&addInfo='+encodeURIComponent(topupCode)
+      +'&accountName='+encodeURIComponent(BANK_NAME);
+  }
+  function setAmount(n,fromCustom){
+    n=Math.floor(Number(n)||0);
+    if(n<1000)n=1000;
+    if(n>100000000)n=100000000;
+    amount=n;
+    document.querySelectorAll('#topup-amounts button').forEach(function(b){
+      b.classList.toggle('on',Number(b.getAttribute('data-amount'))===amount);
+    });
+    if(!fromCustom)customInput.value='';
+    paintQr();
+  }
+  document.querySelectorAll('#topup-amounts button').forEach(function(b){
+    b.addEventListener('click',function(){setAmount(b.getAttribute('data-amount'))});
+  });
+  customInput.addEventListener('input',function(){
+    var n=Math.floor(Number(customInput.value)||0);
+    if(n>=1000)setAmount(n,true);
+  });
+  customInput.addEventListener('change',function(){
+    if(customInput.value)setAmount(customInput.value,true);
+  });
+
+  function copyText(text,label){
+    function done(){showToast('Đã sao chép '+label)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done()}catch(e){showToast('Chưa sao chép được, bạn chép tay nha')}
+      ta.remove();
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var kind=b.getAttribute('data-copy');
+      if(kind==='account')copyText(BANK_ACCOUNT,'số tài khoản');
+      else if(kind==='amount')copyText(String(amount),'số tiền');
+      else if(kind==='code'){
+        if(topupCode)copyText(topupCode,'nội dung chuyển khoản');
+        else showToast('Mã nạp đang tải, chờ một chút nha');
+      }
+    });
+  });
+
+  function esc(t){
+    return String(t==null?'':t).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function txLabel(tx){
+    if(tx.type==='topup')return '💳 Nạp tiền chuyển khoản';
+    if(tx.type==='purchase')return '🛒 '+(tx.note||'Mua file bằng số dư');
+    return '✏️ '+(tx.note||'Điều chỉnh số dư');
+  }
+  function renderHistory(rows){
+    if(!rows||!rows.length){
+      historyBox.innerHTML='<div class="topup-empty">Chưa có lần nạp nào. Chuyển khoản bằng mã QR ở trên là lịch sử hiện tại đây.</div>';
+      return;
+    }
+    historyBox.innerHTML=rows.map(function(tx){
+      var when='';
+      try{when=new Date(tx.created_at).toLocaleString('vi-VN')}catch(e){}
+      var plus=Number(tx.amount)>=0;
+      return '<div class="topup-tx"><div class="topup-tx-info"><strong>'+esc(txLabel(tx))+'</strong>'
+        +'<span>'+esc(when)+' · Số dư sau đó: '+esc(fmt(tx.balance_after))+'</span></div>'
+        +'<span class="topup-tx-amount'+(plus?'':' minus')+'">'+(plus?'+':'−')+esc(fmt(Math.abs(Number(tx.amount))))+'</span></div>';
+    }).join('');
+  }
+
+  function refresh(quiet){
+    var user=me(),client=sb();
+    paintMenuBalance();
+    if(!user){
+      guestBox.hidden=false;mainBox.hidden=true;
+      balance=null;topupCode='';lastBalance=null;paintMenuBalance();
+      return Promise.resolve();
+    }
+    guestBox.hidden=true;mainBox.hidden=false;
+    if(currentUserId!==user.id){
+      currentUserId=user.id;balance=null;topupCode='';lastBalance=null;
+      balanceValue.textContent='Đang tải…';codeEl.textContent='Đang tải mã của bạn…';
+      historyBox.innerHTML='<div class="topup-empty">Đang tải lịch sử…</div>';
+      paintQr();paintMenuBalance();
+    }
+    balanceUser.textContent='Tài khoản: '+((user.user_metadata&&user.user_metadata.username)||user.email||'');
+    if(!client){
+      if(!quiet)showMsg('Chủ web chưa bật đăng nhập nên chưa nạp tiền được.');
+      return Promise.resolve();
+    }
+    if(loading)return Promise.resolve();
+    loading=true;
+    return client.rpc('get_or_create_my_wallet').then(function(res){
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      if(!row)throw new Error('Chưa lấy được số dư');
+      var newBalance=Number(row.balance)||0;
+      if(lastBalance!==null&&newBalance>lastBalance&&document.body.classList.contains('topup-view')){
+        showMsg('Đã cộng '+fmt(newBalance-lastBalance)+' vào số dư của bạn ✓',true);
+        showToast('Nạp tiền thành công +'+fmt(newBalance-lastBalance));
+      }else if(!quiet){
+        showMsg('');
+      }
+      balance=newBalance;lastBalance=newBalance;
+      topupCode=String(row.topup_code||'');
+      balanceValue.textContent=fmt(balance);
+      codeEl.textContent=topupCode||'Chưa có mã nạp';
+      paintMenuBalance();paintQr();
+      return client.from('wallet_transactions')
+        .select('type,amount,balance_after,note,created_at')
+        .order('created_at',{ascending:false}).limit(30);
+    }).then(function(res){
+      if(res&&res.error)throw res.error;
+      if(res)renderHistory(res.data||[]);
+    }).catch(function(err){
+      var m=String((err&&err.message)||err||'');
+      if(!quiet){
+        if(/wallet|get_or_create_my_wallet|schema cache|does not exist/i.test(m)){
+          showMsg('Chủ web chưa bật nạp tiền (cần chạy SQL tạo bảng số dư một lần). Quay lại sau nha!');
+        }else{
+          showMsg('Chưa tải được số dư: '+m);
+        }
+      }
+      if(balance===null)balanceValue.textContent='Chưa tải được';
+    }).then(function(){loading=false});
+  }
+
+  function closeMenu(){
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+  }
+  function openTopup(){
+    document.body.classList.remove('files-view','auth-view');
+    document.body.classList.add('topup-view');
+    closeMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+    refresh(false);
+  }
+  function closeTopup(){document.body.classList.remove('topup-view')}
+  menuTopup.addEventListener('click',openTopup);
+  menuBalance.addEventListener('click',openTopup);
+  document.getElementById('topup-back').addEventListener('click',function(){
+    closeTopup();window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('topup-login-btn').addEventListener('click',function(){
+    closeTopup();
+    var authBtn=document.getElementById('menu-auth');
+    if(authBtn)authBtn.click();
+  });
+  document.getElementById('topup-refresh').addEventListener('click',function(){refresh(false)});
+  /* Chuyen sang man hinh khac thi dong man hinh nap tien */
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support').forEach(function(item){
+    item.addEventListener('click',closeTopup);
+  });
+  window.addEventListener('bmt-auth',function(){
+    if(!me()){currentUserId='';balance=null;topupCode='';lastBalance=null}
+    paintMenuBalance();
+    refresh(true);
+  });
+  /* Tu cap nhat so du: dang o man hinh nap tien kiem tra moi 8 giay,
+     con lai kiem tra cham hon de so du trong menu luon moi. */
+  setInterval(function(){
+    if(!me())return;
+    if(document.body.classList.contains('topup-view'))refresh(true);
+  },8000);
+  setInterval(function(){if(me())refresh(true)},45000);
+  paintMenuBalance();paintQr();refresh(true);
 })();
 </script>
 </body>
