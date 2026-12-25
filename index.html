@@ -1444,6 +1444,12 @@ setInterval(function(){
        dang nhap, de khong hien nham trang thai cua khach. */
     window.__bmtAccountKey=user?('user:'+(user.id||(user.email||'').trim().toLowerCase())):'guest';
     window.__bmtAccountReady=accountReady!==false;
+    /* Trang thai dang nhap dung chung cho khung nhan tin ho tro,
+       tranh khung chat tu doc lai phien trong bo nho trinh duyet
+       theo dinh dang cu roi tuong chua dang nhap. */
+    window.__bmtUser=user||null;
+    if(!user)window.__bmtAccessToken='';
+    try{window.dispatchEvent(new CustomEvent('bmt-auth'))}catch(e){}
     menuUser.classList.toggle('show',logged);
     menuAuth.style.display=logged?'none':'';
     if(logged)menuEmail.textContent=metaUsername(user)||user.email||'Tài khoản Acloud của bạn';
@@ -1513,6 +1519,7 @@ setInterval(function(){
         sb.auth.signInWithPassword({email:loginEmail,password:pass}).then(function(res){
           done();
           if(res.error){showMsg(friendlyError(res.error));return}
+          window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
           renderUser(res.data.user,true);
           var greet=metaUsername(res.data.user)||displayName||'bạn';
           showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+greet+'!',true);
@@ -1555,6 +1562,7 @@ setInterval(function(){
           var finishSignup=function(){
             done();
             if(res.data&&res.data.session){
+              window.__bmtAccessToken=res.data.session.access_token||'';
               renderUser(user,true);
               showMsg('Tạo Tài khoản Acloud thành công ✓ Chào '+username+'! Giờ mở app Acloud đăng nhập bằng email + mật khẩu vừa tạo nha.',true);
               setTimeout(function(){closeAuth();window.scrollTo({top:0,behavior:'smooth'})},900);
@@ -1621,11 +1629,41 @@ setInterval(function(){
       title=document.getElementById('support-title'),badge=document.getElementById('support-badge'),
       menuItem=document.getElementById('menu-support');
   var threadId=null,adminThread=null,poll=null,lastSend=0;
+  function parseStored(raw){
+    if(!raw)return null;
+    try{
+      var text=raw;
+      if(text.indexOf('base64-')===0){
+        var bin=atob(text.slice(7)),bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        text=new TextDecoder().decode(bytes);
+      }
+      var v=JSON.parse(text);
+      var ses=v&&v.access_token?v:(v&&v.currentSession);
+      if(ses&&ses.access_token){
+        if(!ses.user){
+          try{var pay=JSON.parse(atob(ses.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+            ses.user={id:pay.sub,email:pay.email,user_metadata:pay.user_metadata||{}}}catch(e){}
+        }
+        return ses;
+      }
+    }catch(e){}
+    return null;
+  }
   function session(){
-    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-      if(k&&k.indexOf('sb-')===0&&k.slice(-11)==='auth-token'){
-        var v=JSON.parse(localStorage.getItem(k));var ses=v&&v.access_token?v:(v&&v.currentSession);
-        if(ses&&ses.access_token)return ses;}}}catch(e){}
+    /* Uu tien trang thai dang nhap trang da xac nhan (dang nhap xong,
+       khoi phuc phien, dang xuat deu cap nhat vao day). */
+    if(window.__bmtAccessToken&&window.__bmtUser)
+      return {access_token:window.__bmtAccessToken,user:window.__bmtUser};
+    if(window.__bmtAccountReady&&!window.__bmtUser)return null;
+    try{
+      var chunks={};
+      for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;
+        var m=k.match(/^(sb-.*-auth-token)(?:\.(\d+))?$/);
+        if(m){if(m[2]===undefined){var ses=parseStored(localStorage.getItem(k));if(ses)return ses}
+          else (chunks[m[1]]=chunks[m[1]]||[])[+m[2]]=localStorage.getItem(k)}}
+      for(var base in chunks){var joined=chunks[base].join('');var s2=parseStored(joined);if(s2)return s2}
+    }catch(e){}
     return null;
   }
   function me(){var s=session();return s&&s.user?s.user:null}
@@ -1727,8 +1765,16 @@ setInterval(function(){
                    :'support_threads?user_id=eq.'+u.id+'&user_unread=eq.true&select=id';
     api(q).then(function(rows){badge.hidden=!rows.length;badge.textContent=rows.length}).catch(function(){});
   }
+  var lastUserId=(me()||{}).id||'';
+  function onAuth(){
+    var id=(me()||{}).id||'';
+    if(id!==lastUserId){lastUserId=id;threadId=null;adminThread=null}
+    checkBadge();
+    if(panel.classList.contains('open'))refresh();
+  }
   checkBadge();setInterval(checkBadge,30000);
-  window.addEventListener('storage',checkBadge);
+  window.addEventListener('storage',onAuth);
+  window.addEventListener('bmt-auth',onAuth);
 })();
 </script>
 </body>
