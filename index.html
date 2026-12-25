@@ -590,9 +590,9 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
       <p class="auth-msg" id="auth-msg"></p>
       <div class="auth-verify" id="auth-verify" hidden>
         <h3 id="auth-verify-title">📩 Xác minh email</h3>
-        <p id="auth-verify-text">Kiểm tra hộp thư của bạn rồi bấm link xác minh, hoặc nhập mã 6 số trong thư vào đây.</p>
-        <label class="auth-label" for="auth-otp" style="text-align:left">Mã xác minh 6 số</label>
-        <input class="auth-input" id="auth-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
+        <p id="auth-verify-text">Kiểm tra hộp thư của bạn rồi bấm link xác minh, hoặc nhập mã xác minh trong thư vào đây.</p>
+        <label class="auth-label" for="auth-otp" style="text-align:left">Mã xác minh</label>
+        <input class="auth-input" id="auth-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="--------">
         <div class="auth-verify-row">
           <button type="button" id="auth-otp-submit">Xác minh</button>
           <button type="button" id="auth-otp-resend" class="ghost">Gửi lại thư</button>
@@ -1677,7 +1677,7 @@ setInterval(function(){
   function showVerify(kind,email,displayName,text){
     pendingVerify={kind:kind,email:String(email||'').trim(),displayName:displayName||''};
     verifyTitle.textContent=kind==='signup'?'📩 Xác minh email để tạo tài khoản':'🛡️ Máy mới: xác minh email';
-    verifyText.textContent=text||('Thư xác minh đã gửi tới '+pendingVerify.email+'. Bấm link trong thư, hoặc nhập mã 6 số trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
+    verifyText.textContent=text||('Thư xác minh đã gửi tới '+pendingVerify.email+'. Bấm link trong thư, hoặc nhập mã xác minh trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
     otpEl.value='';verifyBox.hidden=false;
     setTimeout(function(){try{otpEl.focus()}catch(e){}},80);
   }
@@ -1689,7 +1689,7 @@ setInterval(function(){
   function sendDeviceCode(email,displayName){
     return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:authRedirectUrl()}}).then(function(res){
       if(res.error)throw res.error;
-      showVerify('device',email,displayName,'Đây là máy/trình duyệt mới nên cần xác minh email. Mã 6 số đã gửi tới '+email+', nhập mã vào đây để vào. Máy này sẽ được nhớ 90 ngày.');
+      showVerify('device',email,displayName,'Đây là máy/trình duyệt mới nên cần xác minh email. Mã xác minh đã gửi tới '+email+', nhập mã vào đây để vào. Máy này sẽ được nhớ 90 ngày.');
       startResendCooldown();
     });
   }
@@ -1828,7 +1828,7 @@ setInterval(function(){
             suppressAuthRender=false;done();
             if(/email not confirmed/i.test(res.error.message||'')){
               showMsg('Email của tài khoản này chưa được xác minh. Bấm Gửi lại thư rồi xác minh trước khi đăng nhập nha.');
-              showVerify('signup',loginEmail,displayName,'Tài khoản này chưa xác minh email. Bấm Gửi lại thư, rồi bấm link trong thư hoặc nhập mã 6 số vào đây.');
+              showVerify('signup',loginEmail,displayName,'Tài khoản này chưa xác minh email. Bấm Gửi lại thư, rồi bấm link trong thư hoặc nhập mã xác minh vào đây.');
             }else showMsg(friendlyError(res.error));
             return;
           }
@@ -1848,7 +1848,7 @@ setInterval(function(){
             done();showMsg('Mật khẩu đúng ✓ Còn một bước xác minh email cho máy mới nữa nha.',true);
           }).catch(function(err){
             suppressAuthRender=false;done();renderUser(null,true);
-            showVerify('device',loginEmail,greet,'Đây là máy/trình duyệt mới nên cần xác minh email. Bấm Gửi lại thư để nhận mã 6 số tới '+loginEmail+'.');
+            showVerify('device',loginEmail,greet,'Đây là máy/trình duyệt mới nên cần xác minh email. Bấm Gửi lại thư để nhận mã xác minh tới '+loginEmail+'.');
             showMsg(friendlyError(err));
           });
         }).catch(function(err){suppressAuthRender=false;done();showMsg(friendlyError(err))});
@@ -1894,7 +1894,7 @@ setInterval(function(){
             var showSignupVerify=function(){
               suppressAuthRender=false;done();renderUser(null,true);setMode('login');
               emailEl.value=email;
-              showVerify('signup',email,username,'Tài khoản đã tạo nhưng chưa dùng được. Mở hộp thư '+email+' bấm link xác minh, hoặc nhập mã 6 số trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
+              showVerify('signup',email,username,'Tài khoản đã tạo nhưng chưa dùng được. Mở hộp thư '+email+' bấm link xác minh, hoặc nhập mã xác minh trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
               showMsg('Đã gửi thư xác minh tới '+email+' ✓ Xác minh xong mới đăng nhập được nha.',true);
               startResendCooldown();
             };
@@ -1922,7 +1922,7 @@ setInterval(function(){
   otpSubmit.addEventListener('click',function(){
     if(!pendingVerify||!sb)return;
     var code=otpEl.value.replace(/\D/g,'');
-    if(code.length!==6){showMsg('Nhập đủ mã xác minh 6 số trong thư nha.');return}
+    if(code.length<6||code.length>8){showMsg('Nhập đủ mã xác minh trong thư nha.');return}
     otpSubmit.disabled=true;otpSubmit.textContent='Đang xác minh…';showMsg('');
     var pending=pendingVerify;
     sb.auth.verifyOtp({email:pending.email,token:code,type:pending.kind==='signup'?'signup':'email'}).then(function(res){
@@ -1983,7 +1983,7 @@ setInterval(function(){
           var pendingEmail=session.user.email,pendingName=metaUsername(session.user);
           sb.auth.signOut({scope:'local'}).then(function(){
             suppressAuthRender=false;renderUser(null,true);openAuth();
-            showVerify('device',pendingEmail,pendingName,'Máy/trình duyệt này chưa được xác minh cho tài khoản của bạn. Bấm Gửi lại thư để nhận mã 6 số, nhập mã vào đây để vào.');
+            showVerify('device',pendingEmail,pendingName,'Máy/trình duyệt này chưa được xác minh cho tài khoản của bạn. Bấm Gửi lại thư để nhận mã xác minh, nhập mã vào đây để vào.');
             showMsg('Cần xác minh email cho máy mới trước khi dùng tài khoản nha.');
           }).catch(function(){suppressAuthRender=false;renderUser(null,true)});
           return;
