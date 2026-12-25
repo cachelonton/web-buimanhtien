@@ -164,9 +164,11 @@ h1::after{right:0;animation-delay:.9s}
 .file-row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
 .file-icon{width:36px;height:36px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(145deg,rgba(255,95,210,.4),rgba(124,58,237,.4))}
 .file-info{flex:1;min-width:0}
-.file-name{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file-meta{display:block;font-size:11.5px;color:#d8ccff;margin-top:1px}
+.file-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.file-name{display:block;flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta{display:block;font-size:11.5px;color:#d8ccff;margin-top:2px}
 .file-price{color:#fde68a;font-weight:800}
+.file-price-badge{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,rgba(253,230,138,.95),rgba(251,191,36,.9));border:1px solid rgba(255,255,255,.65);box-shadow:0 0 12px rgba(251,191,36,.45),inset 0 1px 0 rgba(255,255,255,.75);color:#713f12;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
 .file-btn{flex:none;border:none;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:99px;background:linear-gradient(135deg,#ff5fd2,#a855f7);box-shadow:0 0 14px rgba(255,95,210,.45)}
 .file-btn:active{transform:scale(.95)}
 .file-delete-btn{flex:none;border:1px solid rgba(248,113,113,.7);cursor:pointer;color:#fecaca;font-family:inherit;font-size:12px;font-weight:800;padding:8px 10px;border-radius:99px;background:rgba(239,68,68,.18);box-shadow:0 0 12px rgba(239,68,68,.22)}
@@ -966,14 +968,19 @@ setInterval(function(){
     var icon=document.createElement('span');icon.className='file-icon';icon.textContent=iconFor(asset.name);
     var info=document.createElement('span');info.className='file-info';
     var name=document.createElement('span');name.className='file-name';name.textContent=asset.name;name.title=asset.name;
+    var nameLine=document.createElement('span');nameLine.className='file-name-line';
+    nameLine.appendChild(name);
+    if(paid){
+      var price=document.createElement('span');price.className='file-price-badge';
+      price.textContent='💰 '+fmtPrice(paidCfg[asset.name].price);
+      price.title='Giá file: '+fmtPrice(paidCfg[asset.name].price);
+      nameLine.appendChild(price);
+    }
     var meta=document.createElement('span');meta.className='file-meta';
     var downloads=(typeof asset.downloads==='number')?asset.downloads:(downloadCounts[asset.name]||0);
     var dlText=' · ⬇ '+Number(downloads||0).toLocaleString('vi-VN')+' lượt tải';
-    if(paid){
-      var price=document.createElement('span');price.className='file-price';price.textContent=fmtPrice(paidCfg[asset.name].price);
-      meta.appendChild(price);meta.appendChild(document.createTextNode(' · '+fmtSize(asset.size)+dlText));
-    }else meta.textContent=fmtSize(asset.size)+dlText;
-    info.appendChild(name);info.appendChild(meta);
+    meta.textContent=fmtSize(asset.size)+dlText;
+    info.appendChild(nameLine);info.appendChild(meta);
     row.appendChild(icon);row.appendChild(info);
     if(paid&&!isUnlocked(asset)){
       var btn=document.createElement('button');btn.type='button';btn.className='file-btn';btn.textContent='🔒 Mở khóa';
