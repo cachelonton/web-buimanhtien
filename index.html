@@ -261,6 +261,51 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
 .menu-admin-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ff5fd2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.4px;vertical-align:1px}
 .menu-logout{flex:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;cursor:pointer}
 
+
+@keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes supportPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes supportMsgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes supportPulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.65)}100%{box-shadow:0 0 0 10px rgba(245,158,11,0)}}
+.support-btn{position:fixed;right:16px;bottom:16px;z-index:27;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(145deg,#ff7ad9,#a855f7 55%,#6d28d9);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 26px rgba(255,95,210,.6),inset 0 1px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;animation:supportFloat 3.2s ease-in-out infinite;transition:transform .18s}
+.support-btn:hover{transform:scale(1.07)}
+.support-btn:active{transform:scale(.93)}
+.support-badge{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border:2px solid #fff;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;animation:supportPulse 1.6s ease-out infinite}
+.support-panel{position:fixed;right:16px;bottom:86px;z-index:27;width:min(372px,calc(100vw - 24px));height:min(540px,calc(100svh - 108px));display:none;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,rgba(255,95,210,.34),rgba(76,29,149,.78) 52%,rgba(26,8,54,.92));border:1px solid rgba(240,171,252,.65);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 28px 64px rgba(0,0,0,.6),0 0 38px rgba(255,95,210,.35)}
+.support-panel.open{display:flex;animation:supportPop .28s cubic-bezier(.2,1.4,.4,1)}
+.support-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(90deg,rgba(255,95,210,.28),rgba(124,58,237,.28));border-bottom:1px solid rgba(255,255,255,.2)}
+.support-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(145deg,#ff7ad9,#7c3aed);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 16px rgba(255,95,210,.55)}
+.support-head-text{flex:1;min-width:0}
+.support-head strong{display:block;font-size:15px;color:#ffe4f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.support-head small{display:block;font-size:11px;color:#f0abfc;margin-top:1px}
+.support-close{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;width:33px;height:33px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;transition:transform .15s,background .15s}
+.support-close:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}
+.support-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:rgba(240,171,252,.5) transparent}
+.support-body::-webkit-scrollbar{width:5px}
+.support-body::-webkit-scrollbar-thumb{background:rgba(240,171,252,.45);border-radius:99px}
+.support-note{margin:auto;font-size:13.5px;line-height:1.6;color:#f3e8ff;text-align:center;padding:18px 14px;background:rgba(255,255,255,.08);border:1px dashed rgba(240,171,252,.45);border-radius:18px}
+.support-note button{margin-top:12px;border:none;border-radius:99px;padding:11px 20px;background:linear-gradient(90deg,#ff5fd2,#a855f7);color:#fff;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(255,95,210,.4)}
+.support-msg{max-width:82%;padding:10px 13px;border-radius:18px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;animation:supportMsgIn .25s ease}
+.support-msg.mine{align-self:flex-end;background:linear-gradient(135deg,#ff5fd2,#a855f7);border-bottom-right-radius:6px;box-shadow:0 6px 16px rgba(255,95,210,.35)}
+.support-msg.theirs{align-self:flex-start;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.14);border-bottom-left-radius:6px}
+.support-msg small{display:block;margin-top:5px;font-size:10px;opacity:.78;text-align:right}
+.support-msg.theirs small{text-align:left}
+.support-thread{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:rgba(255,255,255,.09);color:#fff;font-family:inherit;padding:11px 13px;cursor:pointer;transition:background .15s,transform .15s}
+.support-thread:hover{background:rgba(255,255,255,.17);transform:translateX(2px)}
+.support-thread .support-avatar{width:38px;height:38px;font-size:15px;font-weight:900}
+.support-thread-info{flex:1;min-width:0}
+.support-thread strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.support-thread span{display:block;font-size:12px;color:#e9d5ff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.support-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.8)}
+.support-foot{display:flex;align-items:flex-end;gap:9px;padding:12px;background:rgba(20,5,45,.35);border-top:1px solid rgba(255,255,255,.18)}
+.support-foot textarea{flex:1;resize:none;border:1.5px solid rgba(240,171,252,.4);border-radius:17px;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:14px;line-height:1.4;padding:11px 13px;outline:none;max-height:96px;transition:border-color .15s,background .15s}
+.support-foot textarea:focus{border-color:#ff7ad9;background:rgba(255,255,255,.17)}
+.support-foot textarea::placeholder{color:#e9d5ff}
+.support-send{flex:none;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(145deg,#ff7ad9,#7c3aed);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(255,95,210,.45);transition:transform .15s}
+.support-send:hover{transform:scale(1.08) rotate(-8deg)}
+.support-send:active{transform:scale(.92)}
+.support-send:disabled{opacity:.5}
+.support-back{align-self:flex-start;border:1px solid rgba(240,171,252,.45);background:rgba(255,255,255,.1);color:#ffd7f2;font-family:inherit;font-weight:800;cursor:pointer;padding:7px 14px;border-radius:99px}
+@media (max-width:480px){.support-panel{right:12px;bottom:82px}.support-btn{right:14px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -287,6 +332,7 @@ body.auth-view .stage{align-items:flex-start;padding-top:76px}
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>Trả phí</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
+    <button class="menu-item" type="button" id="menu-support" hidden><span class="menu-icon">💬</span><span>Tin hỗ trợ</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-auth"><span class="menu-icon">☁️</span><span>Tài khoản Acloud</span><span class="menu-arrow">›</span></button>
   </div>
   <div class="menu-user" id="menu-user">
@@ -1526,6 +1572,138 @@ setInterval(function(){
       renderUser(session?session.user:null,true);
     });
   }
+})();
+</script>
+
+<button class="support-btn" id="support-btn" type="button" aria-label="Nhắn tin hỗ trợ">💬<span class="support-badge" id="support-badge" hidden>0</span></button>
+<div class="support-panel" id="support-panel" aria-hidden="true">
+  <div class="support-head"><span class="support-avatar">💬</span><span class="support-head-text"><strong id="support-title">Nhắn tin hỗ trợ</strong><small>Admin trả lời tại đây 💗</small></span><button class="support-close" id="support-close" type="button" aria-label="Đóng">×</button></div>
+  <div class="support-body" id="support-body"></div>
+  <div class="support-foot" id="support-foot" hidden>
+    <textarea id="support-input" rows="1" maxlength="1000" placeholder="Nhập tin nhắn..."></textarea>
+    <button class="support-send" id="support-send" type="button" aria-label="Gửi tin nhắn">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var URL_='https://wdilafiribsxszdnuwkx.supabase.co';
+  var KEY='sb_publishable_ZCW6kKQr56wZo-G4Bmh7_g_IBaSOT1r';
+  var ADMIN='buimanhtien201209@gmail.com';
+  var btn=document.getElementById('support-btn'),panel=document.getElementById('support-panel'),
+      body=document.getElementById('support-body'),foot=document.getElementById('support-foot'),
+      input=document.getElementById('support-input'),sendBtn=document.getElementById('support-send'),
+      title=document.getElementById('support-title'),badge=document.getElementById('support-badge'),
+      menuItem=document.getElementById('menu-support');
+  var threadId=null,adminThread=null,poll=null,lastSend=0;
+  function session(){
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+      if(k&&k.indexOf('sb-')===0&&k.slice(-11)==='auth-token'){
+        var v=JSON.parse(localStorage.getItem(k));var ses=v&&v.access_token?v:(v&&v.currentSession);
+        if(ses&&ses.access_token)return ses;}}}catch(e){}
+    return null;
+  }
+  function me(){var s=session();return s&&s.user?s.user:null}
+  function isAdmin(){var u=me();return !!(u&&u.email&&u.email.toLowerCase()===ADMIN)}
+  function api(path,opt){
+    opt=opt||{};var s=session();
+    var h={'apikey':KEY,'Content-Type':'application/json'};
+    if(s)h['Authorization']='Bearer '+s.access_token;
+    if(opt.prefer)h['Prefer']=opt.prefer;
+    return fetch(URL_+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined})
+      .then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null}catch(e){}
+        if(!r.ok)throw new Error((d&&(d.message||d.hint))||('Lỗi '+r.status));return d})});
+  }
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML}
+  function time(t){try{return new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}catch(e){return ''}}
+  function note(html){body.innerHTML='<div class="support-note">'+html+'</div>';foot.hidden=true}
+  function openPanel(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');refresh();
+    clearInterval(poll);poll=setInterval(function(){if(panel.classList.contains('open'))refresh(true)},8000)}
+  function closePanel(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');clearInterval(poll)}
+  btn.addEventListener('click',function(){panel.classList.contains('open')?closePanel():openPanel()});
+  document.getElementById('support-close').addEventListener('click',closePanel);
+  menuItem.addEventListener('click',function(){adminThread=null;openPanel();
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open')});
+  function refresh(quiet){
+    var u=me();
+    menuItem.hidden=!isAdmin();
+    if(!u){title.textContent='Nhắn tin hỗ trợ';
+      note('Đăng nhập Tài khoản Acloud để nhắn tin với admin và nhận trả lời ngay tại đây nha.<br><button type="button" id="support-login">Đăng nhập / Tạo tài khoản</button>');
+      document.getElementById('support-login').addEventListener('click',function(){closePanel();
+        document.getElementById('menu-auth').click()});
+      return}
+    if(isAdmin()&&!adminThread)return loadThreads(quiet);
+    return loadChat(quiet);
+  }
+  function loadThreads(quiet){
+    title.textContent='Tin hỗ trợ của mọi người';foot.hidden=true;
+    return api('support_threads?select=*&order=last_message_at.desc&limit=100').then(function(rows){
+      var unread=rows.filter(function(r){return r.admin_unread}).length;
+      badge.hidden=!unread;badge.textContent=unread;
+      if(!rows.length){note('Chưa có ai nhắn hỗ trợ.');return}
+      body.innerHTML=rows.map(function(r){
+        var nm=r.username||r.email||'Người dùng';return '<button class="support-thread" type="button" data-id="'+r.id+'" data-name="'+esc(nm)+'"><span class="support-avatar">'+esc(nm.charAt(0).toUpperCase())+'</span><span class="support-thread-info"><strong>'+esc(nm)+'</strong><span>'+esc(r.last_preview||'')+' · '+time(r.last_message_at)+'</span></span>'+(r.admin_unread?'<span class="support-dot"></span>':'')+'</button>'}).join('');
+      body.querySelectorAll('.support-thread').forEach(function(el){
+        el.addEventListener('click',function(){adminThread={id:el.dataset.id,name:el.dataset.name};loadChat()})});
+    }).catch(function(e){if(!quiet)note('Chưa tải được danh sách. Chủ web cần chạy SQL tạo bảng hỗ trợ một lần.<br>'+esc(e.message))});
+  }
+  function ensureThread(){
+    var u=me();
+    if(isAdmin())return Promise.resolve(adminThread.id);
+    if(threadId)return Promise.resolve(threadId);
+    var name=(u.user_metadata&&u.user_metadata.username)||u.email;
+    return api('support_threads?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=representation',
+      body:{user_id:u.id,username:name,email:u.email}}).then(function(rows){threadId=rows[0].id;return threadId});
+  }
+  function loadChat(quiet){
+    var admin=isAdmin();
+    title.textContent=admin?(adminThread?adminThread.name:''):'Nhắn tin với admin';
+    return ensureThread().then(function(id){
+      return api('support_messages?thread_id=eq.'+id+'&select=*&order=created_at.asc&limit=200').then(function(rows){
+        var html=admin?'<button class="support-back" type="button" id="support-back">‹ Danh sách</button>':'';
+        if(!rows.length)html+='<div class="support-note">Chào bạn 👋 Nhắn nội dung cần hỗ trợ, admin sẽ trả lời tại đây.</div>';
+        html+=rows.map(function(m){
+          var mine=admin?m.is_admin:!m.is_admin;
+          return '<div class="support-msg '+(mine?'mine':'theirs')+'">'+esc(m.body)+'<small>'+(m.is_admin?'Admin · ':'')+time(m.created_at)+'</small></div>'}).join('');
+        var nearBottom=body.scrollHeight-body.scrollTop-body.clientHeight<120;
+        body.innerHTML=html;foot.hidden=false;
+        var back=document.getElementById('support-back');
+        if(back)back.addEventListener('click',function(){adminThread=null;loadThreads()});
+        if(!quiet||nearBottom)body.scrollTop=body.scrollHeight;
+        /* danh dau da doc */
+        var patch=admin?{admin_unread:false}:{user_unread:false};
+        api('support_threads?id=eq.'+id,{method:'PATCH',body:patch}).catch(function(){});
+        if(!admin)badge.hidden=true;
+      });
+    }).catch(function(e){if(!quiet)note('Chưa mở được khung nhắn tin. Chủ web cần chạy SQL tạo bảng hỗ trợ một lần.<br>'+esc(e.message))});
+  }
+  function send(){
+    var text=input.value.trim();if(!text)return;
+    if(Date.now()-lastSend<2000){return}
+    lastSend=Date.now();sendBtn.disabled=true;
+    var admin=isAdmin(),u=me();
+    ensureThread().then(function(id){
+      return api('support_messages',{method:'POST',body:{thread_id:id,sender_id:u.id,is_admin:admin,body:text.slice(0,1000)}})
+      .then(function(){return api('support_threads?id=eq.'+id,{method:'PATCH',body:{
+        last_message_at:new Date().toISOString(),last_preview:text.slice(0,120),
+        admin_unread:!admin,user_unread:admin}})});
+    }).then(function(){input.value='';sendBtn.disabled=false;loadChat()})
+    .catch(function(e){sendBtn.disabled=false;alert('Gửi chưa được: '+e.message)});
+  }
+  sendBtn.addEventListener('click',send);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+  /* huy hieu tin chua doc cho nguoi dung/admin */
+  function checkBadge(){
+    var u=me();menuItem.hidden=!isAdmin();
+    if(!u){badge.hidden=true;return}
+    var q=isAdmin()?'support_threads?admin_unread=eq.true&select=id'
+                   :'support_threads?user_id=eq.'+u.id+'&user_unread=eq.true&select=id';
+    api(q).then(function(rows){badge.hidden=!rows.length;badge.textContent=rows.length}).catch(function(){});
+  }
+  checkBadge();setInterval(checkBadge,30000);
+  window.addEventListener('storage',checkBadge);
 })();
 </script>
 </body>
