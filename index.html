@@ -567,7 +567,7 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
     <button class="files-back" id="auth-back" type="button">← Quay lại hồ sơ</button>
     <div class="auth-card">
       <h2 id="auth-title">☁️ Đăng nhập Tài khoản Acloud</h2>
-      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Tạo tài khoản phải xác minh email. Đăng nhập trên máy/trình duyệt mới cũng phải nhập mã gửi về email; máy đã xác minh sẽ được nhớ 90 ngày.</p>
+      <p class="auth-sub">Tài khoản này dùng để đăng nhập app Acloud. Tạo tài khoản phải xác minh email, máy tạo tài khoản được nhớ luôn. Chỉ khi đăng nhập trên máy/trình duyệt hoàn toàn mới mới phải nhập mã gửi về email; máy đã xác minh được nhớ 90 ngày.</p>
       <div class="auth-tabs">
         <button type="button" id="auth-tab-login" class="on">Đăng nhập</button>
         <button type="button" id="auth-tab-signup">Tạo tài khoản</button>
@@ -1665,6 +1665,24 @@ setInterval(function(){
   function trustDevice(email){
     try{localStorage.setItem(trustedKey(email),JSON.stringify({until:Date.now()+90*24*60*60*1000}))}catch(e){}
   }
+  /* May vua tao tai khoan duoc ghi nho rieng: xac minh email xong
+     (ke ca bam link tren dien thoai) quay lai may nay dang nhap thi
+     khong bi hoi xac minh may moi nua. Chi may/trinh duyet hoan toan
+     moi, khong co dau nay va chua duoc tin, moi phai nhap ma email. */
+  function signupDeviceKey(email){return 'bmt-signup-device-v1:'+String(email||'').trim().toLowerCase()}
+  function markSignupDevice(email){
+    try{localStorage.setItem(signupDeviceKey(email),JSON.stringify({until:Date.now()+90*24*60*60*1000}))}catch(e){}
+  }
+  function hasSignupDevice(email){
+    try{
+      var raw=localStorage.getItem(signupDeviceKey(email));if(!raw)return false;
+      var data=JSON.parse(raw);
+      return !!(data&&data.until&&Date.now()<data.until);
+    }catch(e){return false}
+  }
+  function clearSignupDevice(email){
+    try{localStorage.removeItem(signupDeviceKey(email))}catch(e){}
+  }
   function startResendCooldown(){
     var left=60;otpResend.disabled=true;otpResend.textContent='Gửi lại sau '+left+'s';
     if(resendTimer)clearInterval(resendTimer);
@@ -1818,7 +1836,9 @@ setInterval(function(){
     if(mode==='login'){
       var wrongLogin='Sai tên tài khoản/email hoặc mật khẩu rồi, kiểm tra lại nha.';
       var doLogin=function(loginEmail,displayName){
-        var trusted=isTrustedDevice(loginEmail);
+        /* May tao tai khoan thi khong tinh la may moi: dang nhap dung
+           mat khau (email da xac minh) la tin may nay luon. */
+        var trusted=isTrustedDevice(loginEmail)||hasSignupDevice(loginEmail);
         /* May moi: chan hien phien dang nhap tam thoi, kiem tra mat khau
            xong dang xuat ngay roi moi gui ma email. Chi nhap dung ma
            moi co phien that va duoc nho may 90 ngay. */
@@ -1834,7 +1854,7 @@ setInterval(function(){
           }
           var greet=metaUsername(res.data.user)||displayName||'bạn';
           if(trusted){
-            done();
+            done();trustDevice(loginEmail);clearSignupDevice(loginEmail);
             window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
             renderUser(res.data.user,true);
             showMsg('Đăng nhập Tài khoản Acloud thành công ✓ Chào '+greet+'!',true);
@@ -1887,11 +1907,15 @@ setInterval(function(){
         sb.auth.signUp({email:email,password:pass,options:{data:{username:username},emailRedirectTo:authRedirectUrl()}}).then(function(res){
           if(res.error){suppressAuthRender=false;done();showMsg(friendlyError(res.error));return}
           var user=res.data&&res.data.user;
+          /* Email da co tai khoan thi Supabase tra user gia, identities rong:
+             khong ghi nho may trong truong hop do, tranh lan may moi. */
+          var isNewSignup=!!(user&&user.identities&&user.identities.length);
           var finishSignup=function(){
             /* Bat buoc xac minh email: du Supabase co tra phien ngay
                (khi chu web quen bat Confirm email) cung khong cho vao,
                dang xuat phien tam roi bat xac minh. */
             var showSignupVerify=function(){
+              if(isNewSignup)markSignupDevice(email);
               suppressAuthRender=false;done();renderUser(null,true);setMode('login');
               emailEl.value=email;
               showVerify('signup',email,username,'Tài khoản đã tạo nhưng chưa dùng được. Mở hộp thư '+email+' bấm link xác minh, hoặc nhập mã xác minh trong thư vào đây. Kiểm tra cả mục Spam/Quảng cáo nha.');
@@ -1929,7 +1953,7 @@ setInterval(function(){
       otpSubmit.disabled=false;otpSubmit.textContent='Xác minh';
       if(res.error){showMsg(friendlyError(res.error));return}
       var user=res.data&&res.data.user;
-      trustDevice(pending.email);
+      trustDevice(pending.email);clearSignupDevice(pending.email);
       hideVerify();
       window.__bmtAccessToken=(res.data.session&&res.data.session.access_token)||'';
       renderUser(user,true);
@@ -1974,7 +1998,7 @@ setInterval(function(){
           /* Link xac minh email vua quay ve web, hoac phien dang nhap
              co tu truoc khi bat tinh nang nay (may chinh cua admin):
              tin may nay luon, khong khoa cung tai khoan dang dung. */
-          trustDevice(session.user.email);
+          trustDevice(session.user.email);clearSignupDevice(session.user.email);
           try{localStorage.setItem('bmt-device-trust-migrated-v1','1')}catch(e){}
         }else{
           /* Phien con trong trinh duyet nhung may chua xac minh va
