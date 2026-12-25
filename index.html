@@ -353,6 +353,21 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
 .admin-balance-add{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 0 16px rgba(52,211,153,.4)}
 .admin-balance-subtract{background:linear-gradient(135deg,#dc2626,#fb7185);box-shadow:0 0 16px rgba(251,113,133,.4)}
 .admin-balance-set{background:linear-gradient(135deg,#f59e0b,#ff5fd2);box-shadow:0 0 16px rgba(245,158,11,.45)}
+.admin-stats-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.admin-stats-view #profile,body.admin-stats-view .files-screen,body.admin-stats-view .auth-screen,body.admin-stats-view .topup-screen,body.admin-stats-view .admin-balance-screen{display:none}
+body.admin-stats-view .admin-stats-screen{display:block}
+body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
+.admin-stats-box{padding:14px 10px;border-radius:17px;text-align:center;background:linear-gradient(130deg,rgba(245,158,11,.28),rgba(255,95,210,.26) 55%,rgba(124,58,237,.32));border:1px solid rgba(253,230,138,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.admin-stats-box small{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:#fde68a;text-transform:uppercase}
+.admin-stats-box strong{display:block;margin-top:3px;font-size:25px;font-weight:900;color:#fff;text-shadow:0 0 16px rgba(251,191,36,.75)}
+.admin-stats-list{margin-top:10px;display:flex;flex-direction:column;gap:7px;max-height:430px;overflow-y:auto;scrollbar-width:none}
+.admin-stats-list::-webkit-scrollbar{display:none}
+.admin-stats-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+.admin-stats-user-info{flex:1;min-width:0}
+.admin-stats-user-info strong{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-stats-user-info span{display:block;margin-top:2px;font-size:11.5px;color:#d8ccff;line-height:1.5}
+.admin-stats-user-balance{flex:none;font-size:13.5px;font-weight:900;color:#6ee7b7}
 
 
 @keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -430,6 +445,7 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
     <button class="menu-item" type="button" data-file-tab="paid"><span class="menu-icon">💰</span><span>Trả phí</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-topup"><span class="menu-icon">💳</span><span>Nạp tiền</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-admin-balance" hidden><span class="menu-icon">👑</span><span>Chỉnh số dư</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" id="menu-admin-stats" hidden><span class="menu-icon">📊</span><span>Thống kê người dùng</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
     <button class="menu-item" type="button" id="menu-support" hidden><span class="menu-icon">💬</span><span>Tin hỗ trợ</span><span class="menu-arrow">›</span></button>
@@ -686,6 +702,44 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
       </div>
       <p class="topup-note">📌 Mọi lần chỉnh đều ghi vào lịch sử biến động của tài khoản đó với nội dung <b>Admin chỉnh số dư</b>.</p>
       <p class="topup-msg" id="admin-balance-msg"></p>
+    </div>
+  </section>
+  <section class="admin-stats-screen" id="admin-stats-screen" aria-label="Admin thống kê người dùng và nạp tiền">
+    <button class="files-back" id="admin-stats-back" type="button">← Quay lại hồ sơ</button>
+    <div class="topup-card">
+      <h2>📊 Thống kê người dùng</h2>
+      <p class="topup-sub">Chỉ admin xem được. Số liệu lấy thẳng từ máy chủ, không hiện email của người khác.</p>
+      <div class="admin-stats-grid">
+        <div class="admin-stats-box"><small>Tổng tài khoản</small><strong id="admin-stats-total">…</strong></div>
+        <div class="admin-stats-box"><small>Tổng số dư</small><strong id="admin-stats-balance">…</strong></div>
+        <div class="admin-stats-box"><small>Mới hôm nay</small><strong id="admin-stats-today">…</strong></div>
+        <div class="admin-stats-box"><small>Mới 7 ngày qua</small><strong id="admin-stats-week">…</strong></div>
+      </div>
+      <h3 class="topup-history-title">💳 Nạp tiền</h3>
+      <div class="admin-stats-grid">
+        <div class="admin-stats-box"><small>Tổng tiền nạp</small><strong id="admin-stats-topup-total">…</strong></div>
+        <div class="admin-stats-box"><small>Số lần nạp</small><strong id="admin-stats-topup-count">…</strong></div>
+        <div class="admin-stats-box"><small>Nạp hôm nay</small><strong id="admin-stats-topup-today">…</strong></div>
+        <div class="admin-stats-box"><small>Nạp 7 ngày qua</small><strong id="admin-stats-topup-week">…</strong></div>
+      </div>
+      <span class="topup-label">Tìm theo tên tài khoản</span>
+      <div class="admin-balance-row">
+        <input class="topup-input" id="admin-stats-search" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
+        <button class="admin-balance-search" id="admin-stats-search-btn" type="button">Tìm</button>
+      </div>
+      <button class="topup-refresh" id="admin-stats-refresh" type="button">↻ Tải lại số liệu</button>
+      <p class="topup-msg" id="admin-stats-msg"></p>
+      <h3 class="topup-history-title">👥 Tài khoản mới nhất</h3>
+      <div class="admin-stats-list" id="admin-stats-users"><div class="topup-empty">Đang tải…</div></div>
+      <h3 class="topup-history-title">🧾 Lịch sử nạp / giao dịch</h3>
+      <div class="topup-amounts" id="admin-stats-type-filter" style="grid-template-columns:repeat(4,1fr)">
+        <button type="button" data-type="" class="on">Tất cả</button>
+        <button type="button" data-type="topup">Nạp tiền</button>
+        <button type="button" data-type="purchase">Mua file</button>
+        <button type="button" data-type="adjust">Admin chỉnh</button>
+      </div>
+      <div class="admin-stats-list" id="admin-stats-topups"><div class="topup-empty">Đang tải…</div></div>
+      <button class="topup-refresh" id="admin-stats-more" type="button" hidden>Xem thêm</button>
     </div>
   </section>
 </main>
@@ -2514,7 +2568,7 @@ setInterval(function(){
   document.getElementById('admin-balance-back').addEventListener('click',function(){
     closeScreen();window.scrollTo({top:0,behavior:'smooth'});
   });
-  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance').forEach(function(item){
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-stats').forEach(function(item){
     item.addEventListener('click',closeScreen);
   });
   usernameInput.addEventListener('input',function(){
@@ -2600,6 +2654,181 @@ setInterval(function(){
 
   window.addEventListener('bmt-auth',function(){
     if(!isAdmin()){closeScreen();clearTarget();usernameInput.value='';amountInput.value='';noteInput.value='';showMsg('')}
+    paint();
+  });
+  paint();
+})();
+</script>
+<script>
+(function(){
+  /* ===== Admin thong ke nguoi dung va nap tien =====
+     Menu chi hien voi admin, nhung quyen that nam o may chu Supabase:
+     ham admin_user_stats kiem tra email dang nhap, tai khoan thuong
+     goi thang cung bi tu choi. Khong lay/hien email cua nguoi khac. */
+  var menuItem=document.getElementById('menu-admin-stats');
+  var searchInput=document.getElementById('admin-stats-search');
+  var searchBtn=document.getElementById('admin-stats-search-btn');
+  var refreshBtn=document.getElementById('admin-stats-refresh');
+  var usersEl=document.getElementById('admin-stats-users');
+  var topupsEl=document.getElementById('admin-stats-topups');
+  var msg=document.getElementById('admin-stats-msg');
+  if(!menuItem||!searchInput||!usersEl||!topupsEl)return;
+  var busy=false,loaded=false;
+
+  function fmt(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+  function num(n){return Number(n||0).toLocaleString('vi-VN')}
+  function isAdmin(){return !!window.__bmtIsAdmin}
+  function showMsg(text,ok){
+    msg.textContent=text||'';
+    msg.classList.toggle('show',!!text);
+    msg.classList.toggle('ok',!!ok);
+  }
+  function fmtDate(iso){
+    if(!iso)return 'chưa có';
+    var d=new Date(iso);
+    if(isNaN(d.getTime()))return 'chưa có';
+    return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function setText(id,text){var el=document.getElementById(id);if(el)el.textContent=text}
+  function friendly(err){
+    var m=String((err&&err.message)||err||'');
+    if(/admin_only/i.test(m))return 'Chỉ tài khoản admin mới xem thống kê được nha.';
+    if(/admin_user_stats|admin_wallet_history|schema cache|does not exist/i.test(m))
+      return 'Chủ web cần chạy SQL bật thống kê người dùng một lần trước nha.';
+    return 'Chưa tải được số liệu: '+m;
+  }
+  function render(data){
+    setText('admin-stats-total',num(data.total));
+    setText('admin-stats-balance',fmt(data.total_balance));
+    setText('admin-stats-today',num(data.today));
+    setText('admin-stats-week',num(data.week));
+    setText('admin-stats-topup-total',fmt(data.topup_total));
+    setText('admin-stats-topup-count',num(data.topup_count));
+    setText('admin-stats-topup-today',fmt(data.topup_today_amount)+' · '+num(data.topup_today_count)+' lần');
+    setText('admin-stats-topup-week',fmt(data.topup_week_amount)+' · '+num(data.topup_week_count)+' lần');
+    var users=Array.isArray(data.users)?data.users:[];
+    usersEl.innerHTML=users.length?users.map(function(u){
+      return '<div class="admin-stats-user"><div class="admin-stats-user-info"><strong>'+esc(u.username)+'</strong>'
+        +'<span>Tạo: '+esc(fmtDate(u.created_at))+(u.email_confirmed?' · đã xác minh email':' · chưa xác minh email')
+        +'<br>Đăng nhập cuối: '+esc(fmtDate(u.last_sign_in_at))+'</span></div>'
+        +'<div class="admin-stats-user-balance">'+esc(fmt(u.balance))+'</div></div>';
+    }).join(''):'<div class="topup-empty">Không tìm thấy tài khoản nào.</div>';
+  }
+  var historyType='',historyOffset=0,historyTotal=0,historyBusy=false;
+  var moreBtn=document.getElementById('admin-stats-more');
+  var typeLabels={topup:'💳 Nạp tiền',purchase:'🛒 Mua file',adjust:'👑 Admin chỉnh'};
+  function historyRow(t){
+    var amount=Number(t.amount)||0;
+    return '<div class="admin-stats-user"><div class="admin-stats-user-info"><strong>'+esc(t.username)+'</strong>'
+      +'<span>'+esc(typeLabels[t.type]||t.type)+' · '+esc(fmtDate(t.created_at))
+      +(t.note?'<br>'+esc(t.note):'')
+      +'<br>Số dư sau: '+esc(fmt(t.balance_after))+'</span></div>'
+      +'<div class="admin-stats-user-balance"'+(amount<0?' style="color:#fca5a5"':'')+'>'+(amount>=0?'+':'−')+esc(fmt(Math.abs(amount)))+'</div></div>';
+  }
+  function loadHistory(reset){
+    var client=window.__bmtSupabase;
+    if(!isAdmin()||!client||historyBusy)return;
+    if(reset){historyOffset=0;historyTotal=0;topupsEl.innerHTML='<div class="topup-empty">Đang tải lịch sử…</div>'}
+    historyBusy=true;moreBtn.disabled=true;
+    client.rpc('admin_wallet_history',{
+      p_search:searchInput.value.trim()||null,
+      p_type:historyType||null,
+      p_limit:30,
+      p_offset:historyOffset
+    }).then(function(res){
+      if(res.error)throw res.error;
+      var data=res.data||{};
+      var items=Array.isArray(data.items)?data.items:[];
+      historyTotal=Number(data.total_count)||0;
+      if(reset)topupsEl.innerHTML='';
+      if(items.length){
+        topupsEl.insertAdjacentHTML('beforeend',items.map(historyRow).join(''));
+        historyOffset+=items.length;
+      }else if(reset){
+        topupsEl.innerHTML='<div class="topup-empty">Không có giao dịch nào khớp.</div>';
+      }
+      moreBtn.hidden=historyOffset>=historyTotal;
+      moreBtn.textContent='Xem thêm ('+num(historyOffset)+'/'+num(historyTotal)+' giao dịch)';
+    }).catch(function(err){
+      if(reset)topupsEl.innerHTML='<div class="topup-empty">'+esc(friendly(err))+'</div>';
+      else showMsg(friendly(err));
+      moreBtn.hidden=true;
+    }).then(function(){
+      historyBusy=false;moreBtn.disabled=false;
+    });
+  }
+  function load(){
+    var client=window.__bmtSupabase;
+    if(!isAdmin()){showMsg('Chỉ tài khoản admin mới xem thống kê được nha.');return}
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    if(busy)return;
+    busy=true;searchBtn.disabled=true;refreshBtn.disabled=true;
+    showMsg('Đang tải số liệu…');
+    client.rpc('admin_user_stats',{
+      p_search:searchInput.value.trim()||null,
+      p_limit:200
+    }).then(function(res){
+      if(res.error)throw res.error;
+      render(res.data||{});
+      loaded=true;
+      showMsg('Đã tải số liệu mới nhất ✓',true);
+      loadHistory(true);
+    }).catch(function(err){
+      showMsg(friendly(err));
+    }).then(function(){
+      busy=false;searchBtn.disabled=false;refreshBtn.disabled=false;
+    });
+  }
+  function paint(){menuItem.hidden=!isAdmin()}
+  function closeMenu(){
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+  }
+  function closeScreen(){document.body.classList.remove('admin-stats-view')}
+  function openScreen(){
+    if(!isAdmin())return;
+    document.body.classList.remove('files-view','auth-view','topup-view','admin-balance-view');
+    document.body.classList.add('admin-stats-view');
+    closeMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+    paint();
+    load();
+  }
+  menuItem.addEventListener('click',openScreen);
+  document.getElementById('admin-stats-back').addEventListener('click',function(){
+    closeScreen();window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-balance').forEach(function(item){
+    item.addEventListener('click',closeScreen);
+  });
+  searchBtn.addEventListener('click',load);
+  refreshBtn.addEventListener('click',load);
+  moreBtn.addEventListener('click',function(){loadHistory(false)});
+  document.querySelectorAll('#admin-stats-type-filter button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#admin-stats-type-filter button').forEach(function(b){b.classList.remove('on')});
+      btn.classList.add('on');
+      historyType=btn.getAttribute('data-type')||'';
+      loadHistory(true);
+    });
+  });
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();load()}
+  });
+  window.addEventListener('bmt-auth',function(){
+    if(!isAdmin()){
+      closeScreen();searchInput.value='';loaded=false;
+      usersEl.innerHTML='<div class="topup-empty">Đang tải…</div>';
+      topupsEl.innerHTML='<div class="topup-empty">Đang tải…</div>';
+      moreBtn.hidden=true;historyOffset=0;historyTotal=0;
+      showMsg('');
+    }
     paint();
   });
   paint();
