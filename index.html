@@ -3359,8 +3359,8 @@ setInterval(function(){
   function fmt(n){
     n=Number(n);
     if(!isFinite(n)||n<0)return '—';
-    try{return new Intl.NumberFormat('vi-VN',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n)}
-    catch(e){return String(Math.round(n))}
+    if(n>=1000)return (Math.round(n/100)/10).toString().replace('.',',').replace(/,0$/,'')+'K';
+    return String(Math.round(n));
   }
   function paint(data){
     if(!data)return;
