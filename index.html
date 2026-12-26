@@ -360,7 +360,7 @@ body.topup-view .stage{align-items:flex-start;padding-top:76px}
 .topup-tx-amount.minus{color:#fca5a5}
 .topup-empty{font-size:13px;color:rgba(233,213,255,.75);text-align:center;padding:14px 6px}
 .admin-balance-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
-body.admin-balance-view #profile,body.admin-balance-view .files-screen,body.admin-balance-view .auth-screen,body.admin-balance-view .topup-screen{display:none}
+body.admin-balance-view #profile,body.admin-balance-view .files-screen,body.admin-balance-view .auth-screen,body.admin-balance-view .topup-screen,body.admin-balance-view .admin-stats-screen,body.admin-balance-view .admin-manage-screen{display:none}
 body.admin-balance-view .admin-balance-screen{display:block}
 body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
 .admin-balance-result{margin-top:16px;padding:16px;border-radius:19px;text-align:center;background:linear-gradient(130deg,rgba(245,158,11,.3),rgba(255,95,210,.28) 55%,rgba(124,58,237,.34));border:1px solid rgba(253,230,138,.55);box-shadow:0 0 24px rgba(245,158,11,.22),inset 0 1px 0 rgba(255,255,255,.32)}
@@ -378,7 +378,7 @@ body.admin-balance-view .stage{align-items:flex-start;padding-top:76px}
 .admin-balance-subtract{background:linear-gradient(135deg,#dc2626,#fb7185);box-shadow:0 0 16px rgba(251,113,133,.4)}
 .admin-balance-set{background:linear-gradient(135deg,#f59e0b,#ff5fd2);box-shadow:0 0 16px rgba(245,158,11,.45)}
 .admin-stats-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
-body.admin-stats-view #profile,body.admin-stats-view .files-screen,body.admin-stats-view .auth-screen,body.admin-stats-view .topup-screen,body.admin-stats-view .admin-balance-screen{display:none}
+body.admin-stats-view #profile,body.admin-stats-view .files-screen,body.admin-stats-view .auth-screen,body.admin-stats-view .topup-screen,body.admin-stats-view .admin-balance-screen,body.admin-stats-view .admin-manage-screen{display:none}
 body.admin-stats-view .admin-stats-screen{display:block}
 body.admin-stats-view .stage{align-items:flex-start;padding-top:76px}
 .admin-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
@@ -418,6 +418,25 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
 .admin-account-meta .wide{grid-column:1/-1}
 .admin-history-panel{margin-top:20px;padding:16px 14px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(240,171,252,.42)}
 .admin-history-panel>h3{margin-top:0}
+.admin-manage-screen{display:none;width:min(420px,100%);animation:rise .5s ease both}
+body.admin-manage-view #profile,body.admin-manage-view .files-screen,body.admin-manage-view .auth-screen,body.admin-manage-view .topup-screen,body.admin-manage-view .admin-balance-screen,body.admin-manage-view .admin-stats-screen{display:none}
+body.admin-manage-view .admin-manage-screen{display:block}
+body.admin-manage-view .stage{align-items:flex-start;padding-top:76px}
+.admin-manage-grant{flex:none;border:none;cursor:pointer;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:0 16px;border-radius:13px;background:linear-gradient(135deg,#f59e0b,#ff5fd2);box-shadow:0 0 16px rgba(245,158,11,.45)}
+.admin-manage-grant:disabled{opacity:.5;cursor:wait}
+.admin-manage-list{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.admin-manage-card{display:flex;align-items:center;gap:11px;padding:13px;border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(168,85,247,.14));border:1px solid rgba(240,171,252,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.admin-manage-card.owner{border-color:rgba(253,230,138,.75);background:linear-gradient(135deg,rgba(245,158,11,.3),rgba(255,95,210,.24) 55%,rgba(124,58,237,.3));box-shadow:0 0 22px rgba(245,158,11,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+.admin-manage-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(145deg,#ff7ad9,#7c3aed);border:2px solid rgba(255,255,255,.55)}
+.admin-manage-info{flex:1;min-width:0}
+.admin-manage-info strong{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;color:#fff;overflow-wrap:anywhere}
+.admin-manage-info span{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:#e9d5ff;overflow-wrap:anywhere}
+.admin-role-badge{display:inline-flex;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ff5fd2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.35px;white-space:nowrap}
+.admin-role-badge.admin{background:linear-gradient(135deg,#ff5fd2,#a855f7)}
+.admin-manage-revoke{flex:none;border:1px solid rgba(252,165,165,.65);background:rgba(220,38,38,.22);color:#fecaca;font-family:inherit;font-size:12.5px;font-weight:900;padding:9px 11px;border-radius:12px;cursor:pointer}
+.admin-manage-revoke:active{transform:scale(.96)}
+.admin-manage-revoke:disabled{opacity:.5;cursor:wait}
+@media (max-width:380px){.admin-manage-card{align-items:flex-start}.admin-manage-revoke{padding:8px 9px}}
 
 
 @keyframes supportFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -498,6 +517,7 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
     <button class="menu-item" type="button" id="menu-topup"><span class="menu-icon">💳</span><span>Nạp tiền</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-admin-balance" hidden><span class="menu-icon">👑</span><span>Chỉnh số dư</span><span class="menu-arrow">›</span></button>
     <button class="menu-item" type="button" id="menu-admin-stats" hidden><span class="menu-icon">📊</span><span>Thống kê người dùng</span><span class="menu-arrow">›</span></button>
+    <button class="menu-item" type="button" id="menu-admin-manage" hidden><span class="menu-icon">👑</span><span>Quản lý admin</span><span class="menu-arrow">›</span></button>
     <a class="menu-item" href="https://zypage.com/tienlonton" target="_blank" rel="noopener"><span class="menu-icon">♥</span><span>Donate</span><span class="menu-arrow">›</span></a>
     <a class="menu-item" href="https://discord.com/users/1233295912839675983" target="_blank" rel="noopener"><span class="menu-icon"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.6 4l-.2.4a13.3 13.3 0 0 1 3.4 1.7 12.9 12.9 0 0 0-11.6 0A13.3 13.3 0 0 1 9.6 4.4L9.4 4a16.6 16.6 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.4a16.8 16.8 0 0 0 5.1 2.6l.4-.6a10.8 10.8 0 1 1-1.7-.8l.4-.3a12 12 0 0 0 10.6 0l.4.3c-.6.3-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.6-7.8-2.9-11.1zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span>Discord</span><span class="menu-arrow">›</span></a>
     <button class="menu-item" type="button" id="menu-support" hidden><span class="menu-icon">💬</span><span>Tin hỗ trợ</span><span class="menu-arrow">›</span></button>
@@ -795,6 +815,23 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
         <div class="admin-stats-list" id="admin-stats-topups"><div class="topup-empty">Đang tải…</div></div>
         <button class="topup-refresh" id="admin-stats-more" type="button" hidden>Xem thêm</button>
       </section>
+    </div>
+  </section>
+  <section class="admin-manage-screen" id="admin-manage-screen" aria-label="Owner quản lý admin">
+    <button class="files-back" id="admin-manage-back" type="button">← Quay lại hồ sơ</button>
+    <div class="topup-card">
+      <h2>👑 Quản lý admin</h2>
+      <p class="topup-sub">Chỉ <b>OWNER/Chủ web</b> mới thấy và dùng được mục này. Admin được cấp dùng được quản lý file, chỉnh số dư, thống kê và tin hỗ trợ, nhưng không cấp/thu admin được.</p>
+      <span class="topup-label">Tên đăng nhập cần cấp admin</span>
+      <div class="admin-balance-row">
+        <input class="topup-input" id="admin-manage-username" type="text" maxlength="20" autocomplete="off" placeholder="Vd: ten_dang_nhap">
+        <button class="admin-manage-grant" id="admin-manage-grant" type="button">Cấp admin</button>
+      </div>
+      <p class="topup-note">📌 Quyền <b>OWNER</b> của tài khoản gốc là cố định, không thu được. Thu admin có hiệu lực ngay ở lần kiểm tra quyền tiếp theo của tài khoản đó.</p>
+      <p class="topup-msg" id="admin-manage-msg"></p>
+      <h3 class="topup-history-title">👑 Danh sách OWNER / admin</h3>
+      <button class="topup-refresh" id="admin-manage-refresh" type="button">↻ Tải lại danh sách</button>
+      <div class="admin-manage-list" id="admin-manage-list"><div class="topup-empty">Đang tải danh sách admin…</div></div>
     </div>
   </section>
 </main>
@@ -1884,9 +1921,8 @@ setInterval(function(){
      bằng RLS phía Supabase). Tuyệt đối KHÔNG dán khóa "service_role" vào đây. */
   var SUPABASE_URL='https://wdilafiribsxszdnuwkx.supabase.co';
   var SUPABASE_ANON_KEY='sb_publishable_ZCW6kKQr56wZo-G4Bmh7_g_IBaSOT1r';
-  /* Email tài khoản ADMIN: chỉ tài khoản đăng nhập bằng đúng email này
-     mới thấy và dùng được phần "Chủ web: tải file lên".
-     Muốn đổi admin thì sửa email ở dòng dưới. */
+  /* Email OWNER/Chủ web cố định: chỉ tài khoản này cấp/thu admin được.
+     Admin được cấp được máy chủ xác nhận riêng, không ghi cứng ở đây. */
   var ADMIN_EMAIL='buimanhtien201209@gmail.com';
   /* ============================================================ */
 
@@ -2012,12 +2048,69 @@ setInterval(function(){
     item.addEventListener('click',closeAuth);
   });
 
-  function isAdmin(user){
+  function isOwnerEmail(user){
     return !!(user&&user.email&&ADMIN_EMAIL&&user.email.trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
   }
-  function renderUser(user,accountReady){
-    var logged=!!user,admin=isAdmin(user);
+  /* Trang thai admin lay tu may chu theo dung tai khoan. Owner goc duoc
+     nhan ngay theo email de web van dung truoc khi chay SQL quan ly admin;
+     admin duoc cap chi hien sau khi may chu xac nhan. Doi tai khoan la
+     xoa trang thai cu ngay, phan hoi cham cua tai khoan truoc bi bo qua. */
+  var adminState={userId:'',isAdmin:false,isOwner:false,role:'user',checked:false};
+  var adminCheckSeq=0;
+  function adminUserKey(user){
+    return user?String(user.id||(user.email||'').trim().toLowerCase()):'';
+  }
+  function paintAdminState(user){
+    var key=adminUserKey(user);
+    var admin=!!(user&&adminState.userId===key&&adminState.isAdmin);
+    var owner=!!(user&&adminState.userId===key&&adminState.isOwner);
     window.__bmtIsAdmin=admin;
+    window.__bmtIsOwner=owner;
+    window.__bmtAdminRole=owner?'owner':(admin?'admin':'user');
+    adminBadge.hidden=!admin;
+    adminBadge.textContent=owner?'👑 OWNER':'👑 ADMIN';
+    if(user){
+      menuStatus.textContent=owner?'👑 Owner · Chủ web · Tài khoản Acloud · Đã đăng nhập ✓':
+        (admin?'👑 Admin · Tài khoản Acloud · Đã đăng nhập ✓':
+        (metaUsername(user)&&user.email?'Tài khoản Acloud · '+user.email:'Tài khoản Acloud · Đã đăng nhập ✓'));
+    }
+    if(ownerCard)ownerCard.classList.toggle('show',admin);
+    if(window.__bmtRenderFiles)window.__bmtRenderFiles();
+    if(!admin){
+      var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
+      if(panel)panel.classList.remove('open');
+      if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='➕ Thêm tệp · Chủ web tải file lên ▾'}
+    }
+  }
+  function refreshAdminState(user,seq){
+    if(!sb||!user)return;
+    var key=adminUserKey(user);
+    sb.rpc('my_admin_status').then(function(res){
+      if(seq!==adminCheckSeq||adminUserKey(window.__bmtUser)!==key)return;
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      if(!row)throw new Error('missing_admin_status');
+      var owner=isOwnerEmail(user)||!!row.is_owner;
+      var admin=owner||!!row.is_admin;
+      adminState={userId:key,isAdmin:admin,isOwner:owner,role:owner?'owner':(admin?'admin':'user'),checked:true};
+      paintAdminState(user);
+      try{window.dispatchEvent(new CustomEvent('bmt-auth'))}catch(e){}
+      try{window.dispatchEvent(new CustomEvent('bmt-admin'))}catch(e){}
+    }).catch(function(){
+      /* Chua chay SQL hoac mat mang: giu owner goc theo email, tai khoan
+         khac khong duoc cap quyen chi vi khong kiem tra duoc. */
+    });
+  }
+  function renderUser(user,accountReady){
+    var logged=!!user;
+    var seq=++adminCheckSeq;
+    var key=adminUserKey(user);
+    if(!user){
+      adminState={userId:'',isAdmin:false,isOwner:false,role:'user',checked:false};
+    }else if(adminState.userId!==key||!adminState.checked){
+      var owner=isOwnerEmail(user);
+      adminState={userId:key,isAdmin:owner,isOwner:owner,role:owner?'owner':'user',checked:false};
+    }
     /* Danh tinh de gan trang thai mo khoa file tra phi theo tung tai khoan;
        khach chua dang nhap la nhom rieng, khong thua huong mo khoa cua
        tai khoan nao. accountReady=false luc moi mo trang, chua biet phien
@@ -2029,22 +2122,14 @@ setInterval(function(){
        theo dinh dang cu roi tuong chua dang nhap. */
     window.__bmtUser=user||null;
     if(!user)window.__bmtAccessToken='';
-    try{window.dispatchEvent(new CustomEvent('bmt-auth'))}catch(e){}
     menuUser.classList.toggle('show',logged);
     menuAuth.style.display=logged?'none':'';
     if(logged)menuEmail.textContent=metaUsername(user)||user.email||'Tài khoản Acloud của bạn';
-    adminBadge.hidden=!admin;
-    menuStatus.textContent=admin?'👑 Admin · Tài khoản Acloud · Đã đăng nhập ✓':(metaUsername(user)&&user.email?'Tài khoản Acloud · '+user.email:'Tài khoản Acloud · Đã đăng nhập ✓');
+    paintAdminState(user);
+    try{window.dispatchEvent(new CustomEvent('bmt-auth'))}catch(e){}
+    try{window.dispatchEvent(new CustomEvent('bmt-admin'))}catch(e){}
     if(logged)syncProfile(user);else profileCheckedFor='';
-    /* Phần chủ web tải file lên chỉ hiện với tài khoản admin;
-       chưa đăng nhập / tài khoản khác / đăng xuất là ẩn hoàn toàn. */
-    if(ownerCard)ownerCard.classList.toggle('show',admin);
-    if(window.__bmtRenderFiles)window.__bmtRenderFiles();
-    if(!admin){
-      var panel=document.getElementById('owner-panel'),toggle=document.getElementById('owner-toggle');
-      if(panel)panel.classList.remove('open');
-      if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='➕ Thêm tệp · Chủ web tải file lên ▾'}
-    }
+    refreshAdminState(user,seq);
   }
   function isProfilesMissing(err){
     var m=((err&&err.message)||'').toLowerCase(),code=(err&&err.code)||'';
@@ -2350,7 +2435,11 @@ setInterval(function(){
     return null;
   }
   function me(){var s=session();return s&&s.user?s.user:null}
-  function isAdmin(){var u=me();return !!(u&&u.email&&u.email.toLowerCase()===ADMIN)}
+  function isAdmin(){
+    var u=me();if(!u)return false;
+    if(window.__bmtUser&&window.__bmtUser.id===u.id)return !!window.__bmtIsAdmin;
+    return !!(u.email&&u.email.toLowerCase()===ADMIN);
+  }
   function api(path,opt){
     opt=opt||{};var s=session();
     var h={'apikey':KEY,'Content-Type':'application/json'};
@@ -2458,6 +2547,7 @@ setInterval(function(){
   checkBadge();setInterval(checkBadge,30000);
   window.addEventListener('storage',onAuth);
   window.addEventListener('bmt-auth',onAuth);
+  window.addEventListener('bmt-admin',onAuth);
 })();
 </script>
 
@@ -2767,7 +2857,7 @@ setInterval(function(){
   function closeScreen(){document.body.classList.remove('admin-balance-view')}
   function openScreen(){
     if(!isAdmin())return;
-    document.body.classList.remove('files-view','auth-view','topup-view');
+    document.body.classList.remove('files-view','auth-view','topup-view','admin-stats-view','admin-manage-view');
     document.body.classList.add('admin-balance-view');
     closeMenu();
     window.scrollTo({top:0,behavior:'smooth'});
@@ -2786,7 +2876,7 @@ setInterval(function(){
   document.getElementById('admin-balance-back').addEventListener('click',function(){
     closeScreen();window.scrollTo({top:0,behavior:'smooth'});
   });
-  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-stats').forEach(function(item){
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-stats,#menu-admin-manage').forEach(function(item){
     item.addEventListener('click',closeScreen);
   });
   usernameInput.addEventListener('input',function(){
@@ -2870,10 +2960,12 @@ setInterval(function(){
   buttons.subtract.addEventListener('click',function(){adjust('subtract')});
   buttons.set.addEventListener('click',function(){adjust('set')});
 
-  window.addEventListener('bmt-auth',function(){
+  function onAdminAuth(){
     if(!isAdmin()){closeScreen();clearTarget();usernameInput.value='';amountInput.value='';noteInput.value='';showMsg('')}
     paint();
-  });
+  }
+  window.addEventListener('bmt-auth',onAdminAuth);
+  window.addEventListener('bmt-admin',onAdminAuth);
   paint();
 })();
 </script>
@@ -3019,7 +3111,7 @@ setInterval(function(){
   function closeScreen(){document.body.classList.remove('admin-stats-view')}
   function openScreen(){
     if(!isAdmin())return;
-    document.body.classList.remove('files-view','auth-view','topup-view','admin-balance-view');
+    document.body.classList.remove('files-view','auth-view','topup-view','admin-balance-view','admin-manage-view');
     document.body.classList.add('admin-stats-view');
     closeMenu();
     window.scrollTo({top:0,behavior:'smooth'});
@@ -3030,11 +3122,11 @@ setInterval(function(){
   document.getElementById('admin-stats-back').addEventListener('click',function(){
     closeScreen();window.scrollTo({top:0,behavior:'smooth'});
   });
-  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-balance').forEach(function(item){
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-balance,#menu-admin-manage').forEach(function(item){
     item.addEventListener('click',closeScreen);
   });
   searchBtn.addEventListener('click',load);
-  refreshBtn.addEventListener('click',load);
+  refreshBtn.addEventListener('click',function(){load()});
   moreBtn.addEventListener('click',function(){loadHistory(false)});
   document.querySelectorAll('#admin-stats-type-filter button').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -3047,7 +3139,7 @@ setInterval(function(){
   searchInput.addEventListener('keydown',function(e){
     if(e.key==='Enter'){e.preventDefault();load()}
   });
-  window.addEventListener('bmt-auth',function(){
+  function onAdminAuth(){
     if(!isAdmin()){
       closeScreen();searchInput.value='';loaded=false;
       usersEl.innerHTML='<div class="topup-empty">Đang tải danh sách tài khoản…</div>';
@@ -3057,7 +3149,178 @@ setInterval(function(){
       showMsg('');
     }
     paint();
+  }
+  window.addEventListener('bmt-auth',onAdminAuth);
+  window.addEventListener('bmt-admin',onAdminAuth);
+  paint();
+})();
+</script>
+<script>
+(function(){
+  /* ===== Owner quan ly admin =====
+     Menu chi hien voi OWNER goc. May chu van kiem tra lai owner trong
+     moi ham cap/thu/danh sach, admin duoc cap goi thang cung bi tu choi. */
+  var menuItem=document.getElementById('menu-admin-manage');
+  var usernameInput=document.getElementById('admin-manage-username');
+  var grantBtn=document.getElementById('admin-manage-grant');
+  var refreshBtn=document.getElementById('admin-manage-refresh');
+  var listEl=document.getElementById('admin-manage-list');
+  var msg=document.getElementById('admin-manage-msg');
+  if(!menuItem||!usernameInput||!grantBtn||!refreshBtn||!listEl)return;
+  var busy=false;
+
+  function isOwner(){return !!(window.__bmtUser&&window.__bmtIsOwner)}
+  function esc(v){
+    return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtDate(iso){
+    if(!iso)return '';
+    var d=new Date(iso);
+    if(isNaN(d.getTime()))return '';
+    return d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  function showMsg(text,ok){
+    msg.textContent=text||'';
+    msg.classList.toggle('show',!!text);
+    msg.classList.toggle('ok',!!ok);
+  }
+  function friendly(err){
+    var m=String((err&&err.message)||err||'');
+    if(/owner_only/i.test(m))return 'Chỉ OWNER/Chủ web mới quản lý admin được nha.';
+    if(/owner_cannot_be_revoked/i.test(m))return 'Quyền OWNER của tài khoản gốc không thu được nha.';
+    if(/user_not_found/i.test(m))return 'Không tìm thấy tài khoản với tên đăng nhập này.';
+    if(/invalid_username/i.test(m))return 'Tên đăng nhập gồm 3–20 ký tự chữ, số hoặc dấu gạch dưới nha.';
+    if(/admin_list_admins|grant_admin_by_username|revoke_admin_by_username|my_admin_status|schema cache|does not exist|could not find/i.test(m))
+      return 'Chủ web cần chạy toàn bộ SQL quản lý admin một lần trong Supabase trước nha.';
+    return 'Chưa làm được: '+m;
+  }
+  function paint(){
+    menuItem.hidden=!isOwner();
+    grantBtn.disabled=busy||!isOwner();
+    refreshBtn.disabled=busy||!isOwner();
+    listEl.querySelectorAll('[data-revoke-admin]').forEach(function(btn){btn.disabled=busy});
+  }
+  function render(rows){
+    rows=Array.isArray(rows)?rows:[];
+    if(!rows.length){
+      listEl.innerHTML='<div class="topup-empty">Chưa tải được danh sách OWNER/admin.</div>';
+      paint();return;
+    }
+    listEl.innerHTML=rows.map(function(r){
+      var owner=!!r.is_owner||r.role==='owner';
+      var name=String(r.username||'(chưa có tên)');
+      var meta=esc(r.email||'');
+      if(owner)meta+=(meta?'<br>':'')+'Chủ web từ đầu · quyền cố định';
+      else{
+        var when=fmtDate(r.granted_at);
+        if(when)meta+=(meta?'<br>':'')+'Cấp lúc '+esc(when);
+        if(r.granted_by_username)meta+='<br>Cấp bởi '+esc(r.granted_by_username);
+      }
+      return '<article class="admin-manage-card'+(owner?' owner':'')+'">'
+        +'<div class="admin-manage-avatar">'+(owner?'👑':'🛡️')+'</div>'
+        +'<div class="admin-manage-info"><strong>'+esc(name)
+        +'<span class="admin-role-badge'+(owner?'':' admin')+'">'+(owner?'👑 OWNER':'ADMIN')+'</span></strong>'
+        +'<span>'+meta+'</span></div>'
+        +(owner?'':'<button class="admin-manage-revoke" type="button" data-revoke-admin="'+esc(name)+'">Thu quyền</button>')
+        +'</article>';
+    }).join('');
+    listEl.querySelectorAll('[data-revoke-admin]').forEach(function(btn){
+      btn.addEventListener('click',function(){revoke(btn.getAttribute('data-revoke-admin')||'')});
+    });
+    paint();
+  }
+  function load(preserveMsg){
+    var client=window.__bmtSupabase;
+    if(!isOwner()){showMsg('Chỉ OWNER/Chủ web mới quản lý admin được nha.');return}
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    if(busy)return;
+    busy=true;paint();if(!preserveMsg)showMsg('Đang tải danh sách OWNER/admin…');
+    listEl.innerHTML='<div class="topup-empty">Đang tải danh sách admin…</div>';
+    client.rpc('admin_list_admins').then(function(res){
+      if(res.error)throw res.error;
+      render(res.data||[]);
+      if(!preserveMsg)showMsg('Đã tải danh sách OWNER/admin ✓',true);
+    }).catch(function(err){
+      listEl.innerHTML='<div class="topup-empty">'+esc(friendly(err))+'</div>';
+      showMsg(friendly(err));
+    }).then(function(){busy=false;paint()});
+  }
+  function grant(){
+    var client=window.__bmtSupabase;
+    var username=usernameInput.value.trim();
+    if(!isOwner()){showMsg('Chỉ OWNER/Chủ web mới quản lý admin được nha.');return}
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+      showMsg('Tên đăng nhập gồm 3–20 ký tự chữ, số hoặc dấu gạch dưới nha.');return;
+    }
+    if(!window.confirm('Cấp quyền ADMIN cho tài khoản '+username+'?\nAdmin dùng được quản lý file, chỉnh số dư, thống kê và tin hỗ trợ, nhưng không quản lý admin được.'))return;
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    busy=true;paint();showMsg('Đang cấp admin…');
+    client.rpc('grant_admin_by_username',{p_username:username}).then(function(res){
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      if(!row)throw new Error('Chưa nhận được kết quả');
+      var name=String(row.username||username);
+      if(row.status==='owner')showMsg(name+' là OWNER/Chủ web rồi, quyền này cố định ✓',true);
+      else if(row.status==='already_admin')showMsg(name+' đã là ADMIN rồi ✓',true);
+      else showMsg('Đã cấp ADMIN cho '+name+' ✓',true);
+      usernameInput.value='';
+    }).catch(function(err){
+      showMsg(friendly(err));
+    }).then(function(){busy=false;paint();if(isOwner())load(true)});
+  }
+  function revoke(username){
+    var client=window.__bmtSupabase;
+    if(!isOwner()||!username)return;
+    if(!window.confirm('Thu quyền ADMIN của tài khoản '+username+'?\nTài khoản này sẽ trở lại tài khoản thường.'))return;
+    if(!client){showMsg('Chưa kết nối được máy chủ, thử lại sau nha.');return}
+    busy=true;paint();showMsg('Đang thu quyền admin…');
+    client.rpc('revoke_admin_by_username',{p_username:username}).then(function(res){
+      if(res.error)throw res.error;
+      var row=Array.isArray(res.data)?res.data[0]:res.data;
+      var name=String((row&&row.username)||username);
+      if(row&&row.status==='not_admin')showMsg(name+' không còn là ADMIN nữa ✓',true);
+      else showMsg('Đã thu quyền ADMIN của '+name+' ✓',true);
+    }).catch(function(err){
+      showMsg(friendly(err));
+    }).then(function(){busy=false;paint();if(isOwner())load(true)});
+  }
+  function closeMenu(){
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-backdrop').classList.remove('show');
+    document.getElementById('menu-btn').classList.remove('open');
+  }
+  function closeScreen(){document.body.classList.remove('admin-manage-view')}
+  function openScreen(){
+    if(!isOwner())return;
+    document.body.classList.remove('files-view','auth-view','topup-view','admin-balance-view','admin-stats-view');
+    document.body.classList.add('admin-manage-view');
+    closeMenu();
+    window.scrollTo({top:0,behavior:'smooth'});
+    paint();load();
+  }
+  menuItem.addEventListener('click',openScreen);
+  document.getElementById('admin-manage-back').addEventListener('click',function(){
+    closeScreen();window.scrollTo({top:0,behavior:'smooth'});
   });
+  document.querySelectorAll('.menu-item[data-target],[data-file-tab],#menu-auth,#menu-support,#menu-topup,#menu-balance,#menu-admin-balance,#menu-admin-stats').forEach(function(item){
+    item.addEventListener('click',closeScreen);
+  });
+  grantBtn.addEventListener('click',grant);
+  refreshBtn.addEventListener('click',load);
+  usernameInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();grant()}
+  });
+  function onAdminAuth(){
+    if(!isOwner()){
+      closeScreen();usernameInput.value='';showMsg('');
+      listEl.innerHTML='<div class="topup-empty">Đang tải danh sách admin…</div>';
+    }
+    paint();
+  }
+  window.addEventListener('bmt-auth',onAdminAuth);
+  window.addEventListener('bmt-admin',onAdminAuth);
   paint();
 })();
 </script>
