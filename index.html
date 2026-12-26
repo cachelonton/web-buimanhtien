@@ -24,13 +24,17 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;colo
 .top-btn .sound-off{display:none;fill:none;stroke:#ffd7f2;stroke-width:2.2;stroke-linecap:round}
 .top-btn.muted .sound-waves{display:none}
 .top-btn.muted .sound-off{display:block}
-".top-btn:active{transform:scale(.94)}
-.top-pill{height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;gap:6px;padding:0 13px;font-size:14px;font-weight:800;text-shadow:0 1px 8px rgba(190,24,93,.65)}
-.top-pill .top-count{min-width:12px;text-align:center;font-variant-numeric:tabular-nums}
-button.top-pill{cursor:pointer;font-family:inherit;line-height:1}
+.top-btn:active{transform:scale(.94)}
+.top-pill{height:42px;border-radius:999px;border:1px solid rgba(255,183,229,.55);background:linear-gradient(135deg,rgba(190,24,93,.42),rgba(124,58,237,.38));box-shadow:0 6px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;font-size:14px;font-weight:800;line-height:1;text-shadow:0 1px 8px rgba(190,24,93,.65)}
+.top-pill svg{width:20px;height:20px;flex:none;display:block}
+.top-pill .icon-eye{fill:none;stroke:#ffd7f2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,143,216,.85))}
+.top-pill .icon-eye-dot{fill:#ff8fd8;stroke:none}
+.top-pill .top-count{min-width:10px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+button.top-pill{appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit}
 button.top-pill:active{transform:scale(.94)}
-button.top-pill .icon-heart{width:20px;height:20px;fill:none;stroke:#ffd7f2;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,143,216,.8))}
-button.top-pill.loved .icon-heart{fill:#ff5fa2;stroke:#ff8fd8}
+button.top-pill .icon-heart{fill:#ff315f;stroke:#ffe4f3;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(255,49,95,.9))}
+button.top-pill.loved{background:linear-gradient(135deg,rgba(225,29,72,.58),rgba(168,85,247,.48));border-color:rgba(255,205,235,.8)}
+button.top-pill.loved .icon-heart{fill:#ff174f;stroke:#fff;transform:scale(1.12)}
 button.top-pill:disabled{opacity:.65;cursor:wait}
 @media (max-width:420px){.topbar{gap:7px;right:10px}.top-pill{padding:0 10px;font-size:13px}.top-btn{width:42px;height:42px}}
 .stage{position:relative;z-index:5;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
@@ -468,7 +472,7 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
 <div class="overlay"></div>
 <canvas id="particles"></canvas>
 <header class="topbar">
-  <div class="top-pill" id="views-pill" title="Số lượt xem web" aria-label="Số lượt xem web"><span aria-hidden="true">👁</span><span class="top-count" id="views-count">—</span></div>
+  <div class="top-pill" id="views-pill" title="Số lượt xem web" aria-label="Số lượt xem web"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-eye" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="icon-eye-dot" cx="12" cy="12" r="3"/></svg><span class="top-count" id="views-count">—</span></div>
   <button class="top-pill" id="heart-btn" type="button" aria-label="Thả tim cho trang web" aria-pressed="false" title="Thả tim cho trang web"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-heart" d="M12 20.7l-1.3-1.18C5.9 15.2 3 12.4 3 9.1 3 6.4 5 4.5 7.6 4.5c1.6 0 3.2.85 4.4 2.25 1.2-1.4 2.8-2.25 4.4-2.25C19 4.5 21 6.4 21 9.1c0 3.3-2.9 6.1-7.7 10.42L12 20.7z"/></svg><span class="top-count" id="hearts-count">—</span></button>
   <button class="top-btn" id="sound-btn" type="button" aria-label="Bật hoặc tắt tiếng nhạc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-sound" d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sound-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
 </header>
