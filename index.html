@@ -2226,15 +2226,21 @@ setInterval(function(){
         doLogin(email,'');
       }else{
         if(!/^[A-Za-z0-9_]{3,20}$/.test(email)){done();showMsg(wrongLogin);return}
-        /* Tra email theo tên tài khoản (không phân biệt hoa thường).
-           Không hiện email ra giao diện; tên không tồn tại cũng báo
-           chung một câu như sai mật khẩu. */
-        var loginPattern=email.replace(/[%_\\]/g,'\\$&');
-        sb.from('profiles').select('username,email').ilike('username',loginPattern).limit(5).then(function(check){
-          if(check.error){done();showMsg(friendlyError(check.error));return}
-          var row=(check.data||[]).filter(function(r){return r.username&&r.username.toLowerCase()===email.toLowerCase()&&r.email})[0];
-          if(!row){done();showMsg(wrongLogin);return}
-          doLogin(row.email,row.username);
+        /* Tra email theo đúng một tên tài khoản qua hàm máy chủ.
+           Bảng profiles không còn đọc công khai nên không ai liệt kê
+           được email của mọi tài khoản. Không hiện email ra giao diện;
+           tên không tồn tại cũng báo chung một câu như sai mật khẩu. */
+        sb.rpc('email_for_username',{p_username:email}).then(function(check){
+          if(check.error){
+            done();
+            var m=String((check.error&&check.error.message)||'').toLowerCase();
+            if(m.indexOf('email_for_username')>-1||m.indexOf('schema cache')>-1||m.indexOf('could not find')>-1)
+              showMsg('Đăng nhập bằng tên tài khoản chưa bật xong. Bạn đăng nhập bằng email trước nha.');
+            else showMsg(friendlyError(check.error));
+            return;
+          }
+          if(!check.data){done();showMsg(wrongLogin);return}
+          doLogin(check.data,email);
         }).catch(function(err){done();showMsg(friendlyError(err))});
       }
     }else{
@@ -2244,12 +2250,18 @@ setInterval(function(){
         showMsg('Tên tài khoản phải 3–20 ký tự, chỉ chữ, số và dấu gạch dưới (_), không dấu cách nha.');
         return;
       }
-      /* Kiểm tra trùng tên (không phân biệt hoa thường) trước khi tạo.
-         Dấu _ là ký tự đại diện trong LIKE nên phải thoát trước khi ilike. */
-      var pattern=username.replace(/[%_\\]/g,'\\$&');
-      sb.from('profiles').select('username').ilike('username',pattern).limit(5).then(function(check){
-        if(check.error){done();showMsg(friendlyError(check.error));return}
-        var taken=(check.data||[]).some(function(r){return r.username&&r.username.toLowerCase()===username.toLowerCase()});
+      /* Kiểm tra trùng tên qua hàm máy chủ, hàm chỉ trả true/false
+         nên không lộ email của ai. */
+      sb.rpc('username_taken',{p_username:username}).then(function(check){
+        if(check.error){
+          done();
+          var m=String((check.error&&check.error.message)||'').toLowerCase();
+          if(m.indexOf('username_taken')>-1||m.indexOf('schema cache')>-1||m.indexOf('could not find')>-1)
+            showMsg('Tạo tài khoản chưa bật xong. Chủ web cần chạy SQL giấu email một lần, quay lại sau nha!');
+          else showMsg(friendlyError(check.error));
+          return;
+        }
+        var taken=check.data===true;
         if(taken){done();showMsg('Tên tài khoản đã có người dùng, chọn tên khác nha.');return}
         suppressAuthRender=true;
         sb.auth.signUp({email:email,password:pass,options:{data:{username:username},emailRedirectTo:authRedirectUrl()}}).then(function(res){
