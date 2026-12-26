@@ -24,7 +24,15 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;colo
 .top-btn .sound-off{display:none;fill:none;stroke:#ffd7f2;stroke-width:2.2;stroke-linecap:round}
 .top-btn.muted .sound-waves{display:none}
 .top-btn.muted .sound-off{display:block}
-.top-btn:active{transform:scale(.94)}
+".top-btn:active{transform:scale(.94)}
+.top-pill{height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;gap:6px;padding:0 13px;font-size:14px;font-weight:800;text-shadow:0 1px 8px rgba(190,24,93,.65)}
+.top-pill .top-count{min-width:12px;text-align:center;font-variant-numeric:tabular-nums}
+button.top-pill{cursor:pointer;font-family:inherit;line-height:1}
+button.top-pill:active{transform:scale(.94)}
+button.top-pill .icon-heart{width:20px;height:20px;fill:none;stroke:#ffd7f2;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,143,216,.8))}
+button.top-pill.loved .icon-heart{fill:#ff5fa2;stroke:#ff8fd8}
+button.top-pill:disabled{opacity:.65;cursor:wait}
+@media (max-width:420px){.topbar{gap:7px;right:10px}.top-pill{padding:0 10px;font-size:13px}.top-btn{width:42px;height:42px}}
 .stage{position:relative;z-index:5;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
 .card{width:min(420px,100%);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:28px;overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(255,95,210,.18);text-align:center;padding-bottom:24px;animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -460,7 +468,8 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
 <div class="overlay"></div>
 <canvas id="particles"></canvas>
 <header class="topbar">
-  <button class="top-btn" id="heart-btn" type="button" aria-label="Thả tim"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-heart" d="M12 20.7l-1.3-1.18C5.9 15.2 3 12.4 3 9.1 3 6.4 5 4.5 7.6 4.5c1.6 0 3.2.85 4.4 2.25 1.2-1.4 2.8-2.25 4.4-2.25C19 4.5 21 6.4 21 9.1c0 3.3-2.9 6.1-7.7 10.42L12 20.7z"/></svg></button>
+  <div class="top-pill" id="views-pill" title="Số lượt xem web" aria-label="Số lượt xem web"><span aria-hidden="true">👁</span><span class="top-count" id="views-count">—</span></div>
+  <button class="top-pill" id="heart-btn" type="button" aria-label="Thả tim cho trang web" aria-pressed="false" title="Thả tim cho trang web"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-heart" d="M12 20.7l-1.3-1.18C5.9 15.2 3 12.4 3 9.1 3 6.4 5 4.5 7.6 4.5c1.6 0 3.2.85 4.4 2.25 1.2-1.4 2.8-2.25 4.4-2.25C19 4.5 21 6.4 21 9.1c0 3.3-2.9 6.1-7.7 10.42L12 20.7z"/></svg><span class="top-count" id="hearts-count">—</span></button>
   <button class="top-btn" id="sound-btn" type="button" aria-label="Bật hoặc tắt tiếng nhạc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-sound" d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path class="sound-waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sound-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
 </header>
 
@@ -843,14 +852,6 @@ button.admin-stats-box:focus-visible{outline:2px solid #fde68a;outline-offset:2p
 })();
 var toast=document.getElementById('toast'),toastTimer;
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200)}
-var heart=document.getElementById('heart-btn');
-function paintHeart(){var loved=localStorage.getItem('bmt-loved')==='1';heart.classList.toggle('loved',loved)}
-paintHeart();
-heart.addEventListener('click',function(){
-  var loved=localStorage.getItem('bmt-loved')==='1';
-  localStorage.setItem('bmt-loved',loved?'0':'1');paintHeart();
-  if(!loved)showToast('Cảm ơn m đã thả tim ♥');
-});
 var SONGS=[
  {title:'baby...',artist:'Terror Jr',track:'3 Strikes',videoId:'yJu4MD2hagI',duration:176,cover:'avatar.jpg'},
  {title:'Mất Kết Nối',artist:'Dương Domic',track:'Mất Kết Nối',videoId:'lRsaDQtYqAo',duration:208},
@@ -3054,6 +3055,94 @@ setInterval(function(){
     paint();
   });
   paint();
+})();
+</script>
+<script>
+(function(){
+  var heartBtn=document.getElementById('heart-btn');
+  var viewsEl=document.getElementById('views-count');
+  var heartsEl=document.getElementById('hearts-count');
+  if(!heartBtn||!viewsEl||!heartsEl)return;
+  function makeId(){
+    try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}
+    return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,10);
+  }
+  function storedId(storage,key){
+    try{
+      var v=storage.getItem(key);
+      if(!v||!/^[A-Za-z0-9_-]{16,80}$/.test(v)){v=makeId();storage.setItem(key,v)}
+      return v;
+    }catch(e){return makeId()}
+  }
+  var deviceId=storedId(localStorage,'bmt-device-id-v1');
+  var sessionId=storedId(sessionStorage,'bmt-view-session-v1');
+  var busy=false,loaded=false;
+  function fmt(n){
+    n=Number(n);
+    if(!isFinite(n)||n<0)return '—';
+    try{return new Intl.NumberFormat('vi-VN',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(n)}
+    catch(e){return String(Math.round(n))}
+  }
+  function paint(data){
+    if(!data)return;
+    viewsEl.textContent=fmt(data.views);
+    heartsEl.textContent=fmt(data.hearts);
+    var loved=!!data.loved;
+    heartBtn.classList.toggle('loved',loved);
+    heartBtn.setAttribute('aria-pressed',loved?'true':'false');
+    heartBtn.setAttribute('aria-label',loved?'Bỏ tim trang web':'Thả tim cho trang web');
+    try{localStorage.setItem('bmt-loved',loved?'1':'0')}catch(e){}
+    loaded=true;
+  }
+  function paintLocal(){
+    var loved=false;
+    try{loved=localStorage.getItem('bmt-loved')==='1'}catch(e){}
+    heartBtn.classList.toggle('loved',loved);
+    heartBtn.setAttribute('aria-pressed',loved?'true':'false');
+  }
+  paintLocal();
+  function client(){return window.__bmtSupabase||null}
+  function load(countView){
+    var sb=client();
+    if(!sb)return Promise.resolve(false);
+    return sb.rpc('web_stats_get',{p_session_id:sessionId,p_device_id:deviceId,p_count_view:!!countView})
+      .then(function(res){
+        if(res.error)throw res.error;
+        paint(res.data);return true;
+      })
+      .catch(function(){
+        if(!loaded){viewsEl.textContent='—';heartsEl.textContent='—'}
+        return false;
+      });
+  }
+  heartBtn.addEventListener('click',function(){
+    if(busy)return;
+    var sb=client();
+    if(!sb){
+      var loved=heartBtn.classList.toggle('loved');
+      heartBtn.setAttribute('aria-pressed',loved?'true':'false');
+      try{localStorage.setItem('bmt-loved',loved?'1':'0')}catch(e){}
+      return;
+    }
+    busy=true;heartBtn.disabled=true;
+    sb.rpc('web_heart_toggle',{p_device_id:deviceId})
+      .then(function(res){
+        if(res.error)throw res.error;
+        var wasLoved=heartBtn.classList.contains('loved');
+        paint(res.data);
+        if(!wasLoved&&res.data&&res.data.loved&&typeof showToast==='function')showToast('Cảm ơn m đã thả tim ♥');
+      })
+      .catch(function(){
+        /* Chưa chạy SQL hoặc mất mạng: web vẫn dùng được, tim chỉ nhớ trên máy này. */
+        var loved=heartBtn.classList.toggle('loved');
+        heartBtn.setAttribute('aria-pressed',loved?'true':'false');
+        try{localStorage.setItem('bmt-loved',loved?'1':'0')}catch(e){}
+        if(!loaded){viewsEl.textContent='—';heartsEl.textContent='—'}
+      })
+      .then(function(){busy=false;heartBtn.disabled=false});
+  });
+  load(true);
+  window.addEventListener('bmt-auth',function(){load(false)});
 })();
 </script>
 </body>
